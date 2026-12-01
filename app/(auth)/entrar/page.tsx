@@ -1,4 +1,5 @@
 import { signIn } from "@/lib/auth/actions";
+import { safeOAuthReturnPath } from "@/lib/integrations/oauth";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -9,6 +10,7 @@ type SignInPageProps = {
     error?: string;
     reset?: string;
     cadastro?: string;
+    next?: string;
   }>;
 };
 
@@ -19,6 +21,7 @@ const errorMessages: Record<string, string> = {
 
 export default async function SignInPage({ searchParams }: SignInPageProps) {
   const params = await searchParams;
+  const next = safeOAuthReturnPath(params.next);
   const errorMessage = params.error ? errorMessages[params.error] : null;
   const resetMessage = params.reset === "enviado" ? "Se o e-mail existir, enviaremos um link de recuperação. Abra-o neste mesmo navegador." : params.reset === "concluido" ? "Senha atualizada. Entre com sua nova senha." : null;
   const signUpMessage =
@@ -50,6 +53,12 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
               {signUpMessage}
             </p>
           ) : null}
+          {next ? (
+            <p className="rounded-md border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-sm text-[var(--foreground)]">
+              Entre com sua conta para autorizar a conexão pedida pelo aplicativo.
+            </p>
+          ) : null}
+          {next ? <input name="next" type="hidden" value={next} /> : null}
           <input
             autoComplete="off"
             className="hidden"

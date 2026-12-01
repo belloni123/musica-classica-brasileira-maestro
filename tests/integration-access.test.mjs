@@ -19,6 +19,8 @@ const schemas = load('../lib/integrations/schemas.ts', {
   '@/lib/validators/composer': load('../lib/validators/composer.ts'),
 });
 
+const oauth = load('../lib/integrations/oauth.ts');
+
 // Replace only Supabase I/O; exercise the real authorization, routes, and MCP transport.
 function fixture() {
   const state = {
@@ -59,6 +61,7 @@ function fixture() {
   });
   const dependencies = {
     '@/lib/integrations/catalog': catalog, '@/lib/integrations/http': http, '@/lib/integrations/schemas': schemas,
+    '@/lib/integrations/oauth': oauth,
   };
   const rest = load('../app/api/v1/catalog/[entity]/route.ts', dependencies);
   const mcp = load('../app/api/mcp/route.ts', dependencies);
@@ -209,4 +212,45 @@ test('OpenAPI declares account authentication and 401/403 for catalog queries', 
   assert.ok(query.responses['401']);
   assert.ok(query.responses['403']);
   assert.equal(spec.components.securitySchemes.accountToken.scheme, 'bearer');
+});
+
+test('MCP 401 points clients to OAuth discovery; 403 does not', async () => {
+  const f = fixture();
+  for (const token of [undefined, 'invalid-token']) {
+    const response = await f.mcp(token);
+    assert.equal(response.status, 401);
+    assert.equal(response.headers.get('www-authenticate'),
+      'Bearer resource_metadata="https://example.test/.well-known/oauth-protected-resource/api/mcp"');
+  }
+  f.state.profile = { role: 'admin', status: 'suspended' };
+  const denied = await f.mcp('valid-token');
+  assert.equal(denied.status, 403);
+  assert.equal(denied.headers.get('www-authenticate'), null);
+});
+
+test('protected resource metadata names Supabase Auth as the authorization server', async () => {
+  const previous = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://projeto.supabase.co';
+  try {
+    const response = oauth.metadataResponse(new Request('https://example.test/.well-known/oauth-protected-resource/api/mcp'));
+    assert.equal(response.status, 200);
+    assert.deepEqual((await response.json()), {
+      resource: 'https://example.test/api/mcp',
+      authorization_servers: ['https://projeto.supabase.co/auth/v1'],
+      bearer_methods_supported: ['header'],
+      resource_name: 'Brasil Orquestral',
+      resource_documentation: 'https://example.test/integracoes',
+    });
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    else process.env.NEXT_PUBLIC_SUPABASE_URL = previous;
+  }
+});
+
+test('sign-in only returns to the OAuth consent screen', () => {
+  assert.equal(oauth.safeOAuthReturnPath('/oauth/autorizar?authorization_id=abc-123_X'), '/oauth/autorizar?authorization_id=abc-123_X');
+  for (const value of ['https://evil.test/oauth/autorizar?authorization_id=a', '//evil.test', '/admin',
+    '/oauth/autorizar?authorization_id=a&x=1', '/oauth/autorizar?authorization_id=', null, 42]) {
+    assert.equal(oauth.safeOAuthReturnPath(value), null);
+  }
 });
