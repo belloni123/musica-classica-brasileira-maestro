@@ -44,6 +44,7 @@ function quantityCode(rows: InstrumentationRow[]) {
 const stringNames = ["violino", "viola", "violoncelo", "contrabaixo", "cordas", "strings"];
 function isStrings(row: InstrumentationRow) { return stringNames.includes(normalized(instrumentName(row))); }
 function isTimpani(row: InstrumentationRow) { return ["timpanos", "timpano", "timpani"].includes(normalized(instrumentName(row))); }
+function isPercussion(row: InstrumentationRow) { return ["percussao", "percussion"].includes(normalized(instrumentName(row))); }
 const matching = (rows: InstrumentationRow[], name: string) => rows.filter(row => normalized(instrumentName(row)) === normalized(name));
 
 const codeOrder = orchestralInstruments.map(instrument => normalized(instrument.name));
@@ -74,9 +75,11 @@ export function instrumentationCode(rows: InstrumentationRow[]) {
   if (!rows.length) return null;
   const quantities = orchestralInstruments.map(instrument => quantityCode(matching(rows, instrument.name)));
   const suffixes: string[] = [];
-  if (rows.some(isTimpani)) suffixes.push("Tmp");
+  // Formula abbreviations used by the platform: timp, perc and Cordas (never English "Tmp"/"Str").
+  if (rows.some(isTimpani)) suffixes.push("timp");
+  if (rows.some(isPercussion)) suffixes.push("perc");
   if (rows.some(isStrings)) suffixes.push("Cordas");
-  const extras = rows.filter(row => !isTimpani(row) && !isStrings(row) &&
+  const extras = rows.filter(row => !isTimpani(row) && !isPercussion(row) && !isStrings(row) &&
     !orchestralInstruments.some(instrument => normalized(instrument.name) === normalized(instrumentName(row))));
   // Other instruments are never discarded or mistaken for one of the eight wind slots.
   for (const row of extras) suffixes.push(`${instrumentName(row)} (${quantityCode([row])})`);
@@ -86,7 +89,7 @@ export function instrumentationCode(rows: InstrumentationRow[]) {
 /** Instruments offered in the advanced search, each with an operator and a number. */
 export const searchInstruments = [
   ...orchestralInstruments,
-  { key: "timpanos", name: "Tímpanos", label: "Tímpano" },
+  { key: "timpanos", name: "Tímpanos", label: "Tímpanos" },
   { key: "percussao", name: "Percussão", label: "Percussão" },
 ] as const;
 

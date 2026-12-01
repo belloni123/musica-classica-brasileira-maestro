@@ -13,7 +13,10 @@ export function compositionYearLabel(start?: number | null, end?: number | null,
   return String(start ?? end ?? (text?.trim() || "s/d"));
 }
 
-/** The platform never shows the English abbreviation "str"; the formula uses "Cordas". */
+/** Formula abbreviations used by the platform: "Cordas" (never "str") and "timp" (never "tmp" or "tp"). */
 export function portugueseInstrumentationText<T extends string | null>(value: T): T {
-  return (value === null ? value : value.replace(/(?<![\p{L}\d])str(?![\p{L}\d])/giu, "Cordas")) as T;
+  if (value === null) return value;
+  return value
+    .replace(/(?<![\p{L}\d])str(?![\p{L}\d])/giu, "Cordas")
+    .replace(/(?<![\p{L}\d])(?:tmp|tp|timp)(?![\p{L}\d])/giu, "timp") as T;
 }
