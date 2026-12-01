@@ -31,7 +31,7 @@ test('birthplace displays city and UF without making up absent data', () => {
   assert.equal(composerBirthplace(null, ''), 'Naturalidade não informada');
 });
 test('orchestral code follows user example, regardless of input order', () => {
-  assert.equal(instrumentationCode([...orchestra, row('Tímpanos'), row('Violino'), row('Viola')].reverse()), '2 2 2 2 - 4 2 3 1 - Tmp - Str');
+  assert.equal(instrumentationCode([...orchestra, row('Tímpanos'), row('Violino'), row('Viola')].reverse()), '2 2 2 2 - 4 2 3 1 - Tmp - Cordas');
   assert.equal(instrumentationCode([]), null);
   assert.equal(instrumentationCode([row('Flauta'),row('Clarinete'),row('Trompa'),row('Trompete')]), '2 0 2 0 - 2 2 0 0');
 });
@@ -44,19 +44,46 @@ test('instrument lists follow orchestral code order regardless of insertion orde
 test('summary preserves ranges, unknowns, extras and optional/doubling markers', () => {
   const code = instrumentationCode([row('Flauta', 2, {maximum_quantity:3}), row('Oboé', null), row('Clarinete',2,{doubling:true}), row('Piano',1)]);
   assert.equal(code, '2–3 ? 2* 0 - 0 0 0 0 - Piano (1)');
-  assert.ok(!instrumentationCode([row('Violão')]).includes('Str'));
+  assert.ok(!instrumentationCode([row('Violão')]).includes('Cordas'));
 });
-test('quantity filters combine with AND and accept numeric ranges', () => {
-  assert.ok(matchesInstrumentation(orchestra, instrumentationCriteria({qtd_flautas:'2',qtd_oboes:'2',qtd_trompas:'4'})));
-  assert.ok(!matchesInstrumentation(orchestra, instrumentationCriteria({qtd_flautas:'2',qtd_oboes:'3'})));
-  assert.ok(matchesInstrumentation([row('Flauta',2,{maximum_quantity:3})], instrumentationCriteria({qtd_flautas:'3'})));
-  assert.ok(!matchesInstrumentation(orchestra, instrumentationCriteria({timpanos:'on'})));
-  assert.ok(matchesInstrumentation([...orchestra,row('Tímpanos'),row('Violoncelo')], instrumentationCriteria({timpanos:'on',cordas:'on'})));
+test('each instrument filters with menor, igual or maior and combines with AND', () => {
+  const c = params => instrumentationCriteria(params);
+  assert.ok(matchesInstrumentation(orchestra, c({qtd_flautas:'2',qtd_oboes:'2',qtd_trompas:'4'})));
+  assert.ok(!matchesInstrumentation(orchestra, c({qtd_flautas:'2',qtd_oboes:'3'})));
+  assert.ok(matchesInstrumentation(orchestra, c({qtd_flautas:'3',op_flautas:'menor'})));
+  assert.ok(!matchesInstrumentation(orchestra, c({qtd_flautas:'2',op_flautas:'menor'})));
+  assert.ok(matchesInstrumentation(orchestra, c({qtd_trompas:'3',op_trompas:'maior'})));
+  assert.ok(!matchesInstrumentation(orchestra, c({qtd_trompas:'4',op_trompas:'maior'})));
 });
-test('blank is no filter; missing or unquantified instruments are not numeric matches', () => {
-  assert.deepEqual(instrumentationCriteria({qtd_flautas:' '}), {quantities:{},timpani:false,strings:false});
-  assert.ok(!matchesInstrumentation([], instrumentationCriteria({qtd_flautas:'0'})));
-  assert.ok(!matchesInstrumentation([row('Flauta',null)], instrumentationCriteria({qtd_flautas:'2'})));
-  assert.ok(matchesInstrumentation([row('Flauta',0)], instrumentationCriteria({qtd_flautas:'0'})));
+test('timpani and percussion are quantities; absence counts as zero only with registered instrumentation', () => {
+  const c = params => instrumentationCriteria(params);
+  assert.ok(matchesInstrumentation(orchestra, c({qtd_timpanos:'0'})));
+  assert.ok(!matchesInstrumentation(orchestra, c({qtd_timpanos:'0',op_timpanos:'maior'})));
+  assert.ok(matchesInstrumentation([...orchestra,row('Tímpanos',1)], c({qtd_timpanos:'0',op_timpanos:'maior'})));
+  assert.ok(matchesInstrumentation([...orchestra,row('Percussão',2)], c({qtd_percussao:'2'})));
+  assert.ok(!matchesInstrumentation([], c({qtd_timpanos:'0'})));
+});
+test('ranges and open quantities only match when the condition is certain', () => {
+  const c = params => instrumentationCriteria(params);
+  const open = [row('Percussão',1,{maximum_quantity:null})];
+  assert.ok(!matchesInstrumentation(open, c({qtd_percussao:'1'})));
+  assert.ok(!matchesInstrumentation(open, c({qtd_percussao:'3',op_percussao:'menor'})));
+  assert.ok(matchesInstrumentation(open, c({qtd_percussao:'0',op_percussao:'maior'})));
+  const range = [row('Flauta',2,{maximum_quantity:3})];
+  assert.ok(!matchesInstrumentation(range, c({qtd_flautas:'2'})));
+  assert.ok(matchesInstrumentation(range, c({qtd_flautas:'4',op_flautas:'menor'})));
+  assert.ok(!matchesInstrumentation(range, c({qtd_flautas:'3',op_flautas:'menor'})));
+  assert.ok(!matchesInstrumentation([row('Flauta',null)], c({qtd_flautas:'2'})));
+});
+test('blank quantity is no filter; invalid numbers and operators are handled', () => {
+  assert.deepEqual(instrumentationCriteria({qtd_flautas:' ',op_flautas:'maior'}), []);
+  assert.deepEqual(instrumentationCriteria({qtd_flautas:'2',op_flautas:'xyz'}), [{instrument:'Flauta',operator:'igual',quantity:2}]);
   for(const value of ['-1','2.5','abc','1001']) assert.throws(() => instrumentationCriteria({qtd_flautas:value}));
+});
+test('instrumentation formula never keeps the English abbreviation str', () => {
+  const { portugueseInstrumentationText } = load('../lib/catalog/options.ts');
+  assert.equal(portugueseInstrumentationText('3(pic) 2 2 2 — 4 2 3 1 — tmp — str'), '3(pic) 2 2 2 — 4 2 3 1 — tmp — Cordas');
+  assert.equal(portugueseInstrumentationText('2 2 2 2 - Str'), '2 2 2 2 - Cordas');
+  assert.equal(portugueseInstrumentationText('strings, estrela, str.'), 'strings, estrela, Cordas.');
+  assert.equal(portugueseInstrumentationText(null), null);
 });

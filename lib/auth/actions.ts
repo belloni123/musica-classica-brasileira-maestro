@@ -8,6 +8,7 @@ import { isHoneypotFilled, normalizeEmail } from "@/lib/security/request";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentProfile, hasEditorialAccess } from "@/lib/auth/session";
 import { publicEnv } from "@/lib/env";
+import { safeOAuthReturnPath } from "@/lib/integrations/oauth";
 
 const signInSchema = z.object({
   email: z.string().email().max(254),
@@ -20,9 +21,11 @@ const resetPasswordSchema = z.object({
 
 export async function signIn(formData: FormData) {
   const startedAt = Date.now();
+  const next = safeOAuthReturnPath(formData.get("next"));
+  const failure = (code: string) => `/entrar?error=${code}${next ? `&next=${encodeURIComponent(next)}` : ""}`;
   if (isHoneypotFilled(formData)) {
     await keepMinimumAuthResponseTime(startedAt);
-    redirect("/entrar?error=credenciais");
+    redirect(failure("credenciais"));
   }
 
   const parsed = signInSchema.safeParse({
@@ -32,13 +35,13 @@ export async function signIn(formData: FormData) {
 
   if (!parsed.success) {
     await keepMinimumAuthResponseTime(startedAt);
-    redirect("/entrar?error=credenciais");
+    redirect(failure("credenciais"));
   }
 
   const rateLimit = await enforceAuthRateLimit("sign-in", parsed.data.email);
   if (!rateLimit.allowed) {
     await keepMinimumAuthResponseTime(startedAt);
-    redirect("/entrar?error=limite");
+    redirect(failure("limite"));
   }
 
   const supabase = await createClient();
@@ -50,10 +53,11 @@ export async function signIn(formData: FormData) {
 
   if (error) {
     await keepMinimumAuthResponseTime(startedAt);
-    redirect("/entrar?error=credenciais");
+    redirect(failure("credenciais"));
   }
 
   revalidatePath("/", "layout");
+  if (next) redirect(next);
   const profile = await getCurrentProfile();
   redirect(hasEditorialAccess(profile) ? "/admin/dashboard" : "/minha-conta");
 }

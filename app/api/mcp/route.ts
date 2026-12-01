@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { activeAccount, bearer, editorialClient, importCatalog, readCatalog } from "@/lib/integrations/catalog";
 import { ApiError, readJson, validate } from "@/lib/integrations/http";
+import { wwwAuthenticate } from "@/lib/integrations/oauth";
 import { batchInput, catalogQuery, importRequest, planField } from "@/lib/integrations/schemas";
 
 const headers = { "Cache-Control": "private, no-store", Vary: "Authorization" };
@@ -32,7 +33,10 @@ export async function POST(request: Request) {
     account = await activeAccount(bearer(request));
   } catch (error) {
     const failure = error instanceof ApiError ? error : new ApiError(503, "Autenticação temporariamente indisponível.");
-    return mcpError(failure.status, -32000, failure.message);
+    const response = mcpError(failure.status, -32000, failure.message);
+    // Tells Claude and other MCP clients where to start the OAuth login.
+    if (failure.status === 401) response.headers.set("WWW-Authenticate", wwwAuthenticate(request));
+    return response;
   }
 
   let body: unknown;

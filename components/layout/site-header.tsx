@@ -8,7 +8,6 @@ const publicLinks = [
   { href: "/buscar", label: "Pesquisa simples" },
   { href: "/busca-avancada", label: "Pesquisa avançada" },
   { href: "/compositores", label: "Compositores" },
-  { href: "/maestros", label: "Maestros" },
 ];
 
 const resourceLinks = [

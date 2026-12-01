@@ -14,7 +14,19 @@ corepack pnpm install --frozen-lockfile --ignore-scripts
 
 Felipe pode habilitar a conta pessoal do Thiago como **Editor** em `/admin/usuarios`. Para alterar o software, Thiago também precisa de acesso de colaborador ao repositório. O acesso à gestão do Supabase é necessário para criar ambientes de desenvolvimento hospedados ou publicar migrações como operador.
 
-### Autenticar para consultar o catálogo
+### Conectar pelo chat do Claude (recomendado)
+
+O MCP aceita login OAuth 2.1. O Supabase Auth emite os tokens e o Brasil Orquestral exibe a tela de consentimento em `/oauth/autorizar`. Não há token para copiar nem terminal.
+
+1. No claude.ai, abra **Configurações → Conectores → Adicionar conector personalizado**.
+2. Dê o nome `Brasil Orquestral` e cole a URL `https://obras.maestrothiagosantos.com.br/api/mcp`. Deixe os campos de OAuth em branco.
+3. Clique em **Conectar**. O Claude abre o site. Entre com a sua conta e clique em **Autorizar**.
+
+O Claude renova o acesso sozinho. As permissões são as da conta: qualquer conta ativa consulta, e só Editor ou Administrador ativo vê `prever_importacao` e `aplicar_importacao`. Desativar a conta bloqueia o conector na chamada seguinte. Para encerrar o acesso, remova o conector no Claude.
+
+**Configuração única no Supabase**, feita por quem tem acesso às configurações de Auth do projeto: em **Authentication → OAuth Server**, ative o OAuth 2.1 server, informe o caminho de autorização `/oauth/autorizar` e ative o registro dinâmico de clientes (*dynamic client registration*). A **Site URL** em **Authentication → URL Configuration** deve ser `https://obras.maestrothiagosantos.com.br`. A descoberta fica em `/.well-known/oauth-protected-resource/api/mcp`.
+
+### Autenticar pelo terminal (alternativa)
 
 Toda consulta pela API REST ou pelo MCP exige um token de acesso válido do Supabase e um perfil com `status=active`. Qualquer papel de usuário ativo pode consultar; importar continua restrito a Editor ou Administrador ativo. “Conta ativa” refere-se ao status do perfil, sem acrescentar uma exigência de assinatura paga. O login no navegador não configura o token do Claude Code automaticamente.
 
