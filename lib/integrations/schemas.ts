@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { orchestraTypes } from "@/lib/catalog/options";
+import { orchestraTypes, portugueseInstrumentationText } from "@/lib/catalog/options";
 import { composerReliabilityLevels } from "@/lib/validators/composer";
 
 export const entities = ["composers", "conductors", "works"] as const;
@@ -70,7 +70,7 @@ export const importRows = {
     has_choir: z.boolean(), has_electronics: z.boolean(), has_brazilian_instruments: z.boolean(),
     educational_work: z.boolean(), youth_work: z.boolean(), public_domain: z.boolean(),
     rights_status: text, work_status: text, public_summary: text, subscriber_notes: text,
-    performance_notes: text, editorial_notes: text, main_source: text, instrumentation_text: text,
+    performance_notes: text, editorial_notes: text, main_source: text, instrumentation_text: text.transform(portugueseInstrumentationText),
     instrumentation: z.array(importedInstrument).max(40),
     reliability_level: reliability,
   }).partial().extend(rowKey).strict(),

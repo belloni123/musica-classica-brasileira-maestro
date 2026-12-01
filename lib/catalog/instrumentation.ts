@@ -75,7 +75,7 @@ export function instrumentationCode(rows: InstrumentationRow[]) {
   const quantities = orchestralInstruments.map(instrument => quantityCode(matching(rows, instrument.name)));
   const suffixes: string[] = [];
   if (rows.some(isTimpani)) suffixes.push("Tmp");
-  if (rows.some(isStrings)) suffixes.push("Str");
+  if (rows.some(isStrings)) suffixes.push("Cordas");
   const extras = rows.filter(row => !isTimpani(row) && !isStrings(row) &&
     !orchestralInstruments.some(instrument => normalized(instrument.name) === normalized(instrumentName(row))));
   // Other instruments are never discarded or mistaken for one of the eight wind slots.
@@ -83,31 +83,61 @@ export function instrumentationCode(rows: InstrumentationRow[]) {
   return [quantities.slice(0, 4).join(" "), quantities.slice(4).join(" "), ...suffixes].join(" - ");
 }
 
-export type InstrumentationCriteria = { quantities: Record<string, number>; timpani: boolean; strings: boolean };
+/** Instruments offered in the advanced search, each with an operator and a number. */
+export const searchInstruments = [
+  ...orchestralInstruments,
+  { key: "timpanos", name: "Tímpanos", label: "Tímpano" },
+  { key: "percussao", name: "Percussão", label: "Percussão" },
+] as const;
+
+export const quantityOperators = [
+  { value: "menor", label: "menor que" },
+  { value: "igual", label: "igual a" },
+  { value: "maior", label: "maior que" },
+] as const;
+export type QuantityOperator = (typeof quantityOperators)[number]["value"];
+export type InstrumentCriterion = { instrument: string; operator: QuantityOperator; quantity: number };
+export type InstrumentationCriteria = InstrumentCriterion[];
+
 export function instrumentationCriteria(params: Record<string, string | undefined>): InstrumentationCriteria {
-  const quantities: Record<string, number> = {};
-  for (const instrument of orchestralInstruments) {
+  const criteria: InstrumentationCriteria = [];
+  for (const instrument of searchInstruments) {
     const raw = params[`qtd_${instrument.key}`]?.trim();
     if (!raw) continue;
     if (!/^\d+$/.test(raw) || Number(raw) > 1000) throw new Error("Informe quantidades inteiras de 0 a 1000 para os instrumentos.");
-    quantities[instrument.name] = Number(raw);
+    const operator = quantityOperators.find(option => option.value === params[`op_${instrument.key}`])?.value ?? "igual";
+    criteria.push({ instrument: instrument.name, operator, quantity: Number(raw) });
   }
-  return { quantities, timpani: params.timpanos === "on", strings: params.cordas === "on" };
+  return criteria;
 }
 export function hasInstrumentationCriteria(criteria: InstrumentationCriteria) {
-  return Object.keys(criteria.quantities).length > 0 || criteria.timpani || criteria.strings;
+  return criteria.length > 0;
 }
+
+const groupNames = (name: string) => {
+  const key = normalized(name);
+  return timpaniNames.includes(key) ? timpaniNames : [key];
+};
+
+/**
+ * Mirrors the database search. A work matches only when its registered quantity
+ * certainly satisfies the condition: ranges must lie entirely inside it, and an
+ * open-ended quantity ("1+") never satisfies "menor que" or "igual a".
+ * An instrument absent from a work that has structured instrumentation counts as 0;
+ * a work without structured instrumentation never matches.
+ */
 export function matchesInstrumentation(rows: InstrumentationRow[], criteria: InstrumentationCriteria) {
-  if (criteria.timpani && !rows.some(isTimpani)) return false;
-  if (criteria.strings && !rows.some(isStrings)) return false;
-  return Object.entries(criteria.quantities).every(([name, requested]) => {
-    const selected = matching(rows, name);
-    // Missing data is not evidence that the piece requires zero players.
-    if (!selected.length) return false;
+  if (!criteria.length) return true;
+  if (!rows.length) return false;
+  return criteria.every(({ instrument, operator, quantity }) => {
+    const names = groupNames(instrument);
+    const selected = rows.filter(row => names.includes(normalized(instrumentName(row))));
     const quantities = selected.map(bounds);
     if (quantities.some(value => !value)) return false;
     const min = quantities.reduce((sum, value) => sum + value![0], 0);
     const max = quantities.reduce((sum, value) => sum + value![1], 0);
-    return requested >= min && requested <= max;
+    if (operator === "menor") return max < quantity;
+    if (operator === "maior") return min > quantity;
+    return min === quantity && max === quantity;
   });
 }

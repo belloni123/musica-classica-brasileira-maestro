@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/server";
-import { hasInstrumentationCriteria, instrumentationCriteria, orchestralInstruments } from "@/lib/catalog/instrumentation";
+import { hasInstrumentationCriteria, instrumentationCriteria, quantityOperators, searchInstruments } from "@/lib/catalog/instrumentation";
 import { brazilianStates } from "@/lib/catalog/composers";
 import { brazilianRegions, orchestraTypes, compositionYearLabel } from "@/lib/catalog/options";
 
@@ -45,7 +45,8 @@ function composerName(value: WorkResult["composers"]) {
 }
 
 function hasAnySearch(params: Record<string, string | undefined>) {
-  return Object.entries(params).filter(([key]) => key !== "pagina").some(([, value]) => cleanText(value).length > 0 || isChecked(value));
+  // Operators always arrive with the form; only a quantity makes them a criterion.
+  return Object.entries(params).filter(([key]) => key !== "pagina" && !key.startsWith("op_")).some(([, value]) => cleanText(value).length > 0 || isChecked(value));
 }
 
 async function runAdvancedSearch(params: Record<string, string | undefined>) {
@@ -55,7 +56,7 @@ async function runAdvancedSearch(params: Record<string, string | undefined>) {
 
   try {
     validateSearchRanges(params);
-    const quantities = instrumentationCriteria(params);
+    const instruments = instrumentationCriteria(params);
     const supabase = await createClient();
     const title = cleanText(params.titulo);
     const compositionFrom = cleanNumber(params.composicao_de);
@@ -63,20 +64,36 @@ async function runAdvancedSearch(params: Record<string, string | undefined>) {
     const durationFrom = cleanNumber(params.duracao_de);
     const durationTo = cleanNumber(params.duracao_ate);
     const formation = cleanText(params.formacao);
-    const instrumentation = cleanText(params.instrumentacao);
     const instrumentalSolo = cleanText(params.solista_instrumental);
     const vocalSolo = cleanText(params.solista_vocal);
 
-    const filtersInstrumentation = hasInstrumentationCriteria(quantities) ||
-      Boolean(instrumentation || instrumentalSolo || vocalSolo);
+    const composer = cleanText(params.compositor);
+    const nationality = cleanText(params.nacionalidade);
+    const birthState = brazilianStates.find(([, code]) => code === params.estado_nascimento);
+    const region = brazilianRegions.find((candidate) => candidate === params.regiao_brasileira);
+    const gender = cleanText(params.genero);
+    const birthFrom = cleanNumber(params.nascimento_de);
+    const birthTo = cleanNumber(params.nascimento_ate);
+    const deathFrom = cleanNumber(params.falecimento_de);
+    const deathTo = cleanNumber(params.falecimento_ate);
+
+    const filtersInstrumentation = hasInstrumentationCriteria(instruments) || Boolean(instrumentalSolo || vocalSolo);
+    // PostgREST cannot filter embedded composers on an RPC result, so the
+    // instrumentation search receives the composer filters as arguments.
     const source = filtersInstrumentation
-      ? supabase.rpc("search_catalog_instrumentation", {
-          quantities: quantities.quantities,
-          require_timpani: quantities.timpani,
-          require_strings: quantities.strings,
-          instrument_query: instrumentation,
+      ? supabase.rpc("search_catalog_works", {
+          instruments,
           solo_query: instrumentalSolo,
           voice_query: vocalSolo,
+          composer_pattern: composer ? searchPattern(composer) : "",
+          nationality,
+          birth_states: birthState ? [birthState[0], birthState[1]] : [],
+          region: region ?? "",
+          gender,
+          birth_from: birthFrom,
+          birth_to: birthTo,
+          death_from: deathFrom,
+          death_to: deathTo,
         })
       : supabase.from("works");
     let request = source
@@ -88,24 +105,17 @@ async function runAdvancedSearch(params: Record<string, string | undefined>) {
       .order("id", { ascending: true })
       .range((pageNumber(params.pagina) - 1) * RESULT_LIMIT, pageNumber(params.pagina) * RESULT_LIMIT);
 
-    const composer = cleanText(params.compositor);
-    const nationality = cleanText(params.nacionalidade);
-    const birthState = brazilianStates.find(([, code]) => code === params.estado_nascimento);
-    const region = brazilianRegions.find((candidate) => candidate === params.regiao_brasileira);
-    const gender = cleanText(params.genero);
-    if (composer) request = request.ilike("composers.search_document", searchPattern(composer));
-    if (nationality) request = request.or(`nationality.ilike.%${nationality}%,ethnicity_identity.ilike.%${nationality}%`, { referencedTable: "composers" });
-    if (birthState) request = request.in("composers.birth_state", [birthState[0], birthState[1]]);
-    if (region) request = request.eq("composers.brazil_region", region);
-    if (gender) request = request.ilike("composers.gender", `%${gender}%`);
-    const birthFrom = cleanNumber(params.nascimento_de);
-    const birthTo = cleanNumber(params.nascimento_ate);
-    const deathFrom = cleanNumber(params.falecimento_de);
-    const deathTo = cleanNumber(params.falecimento_ate);
-    if (birthFrom !== null) request = request.gte("composers.birth_year", birthFrom);
-    if (birthTo !== null) request = request.lte("composers.birth_year", birthTo);
-    if (deathFrom !== null) request = request.gte("composers.death_year", deathFrom);
-    if (deathTo !== null) request = request.lte("composers.death_year", deathTo);
+    if (!filtersInstrumentation) {
+      if (composer) request = request.ilike("composers.search_document", searchPattern(composer));
+      if (nationality) request = request.or(`nationality.ilike.%${nationality}%,ethnicity_identity.ilike.%${nationality}%`, { referencedTable: "composers" });
+      if (birthState) request = request.in("composers.birth_state", [birthState[0], birthState[1]]);
+      if (region) request = request.eq("composers.brazil_region", region);
+      if (gender) request = request.ilike("composers.gender", `%${gender}%`);
+      if (birthFrom !== null) request = request.gte("composers.birth_year", birthFrom);
+      if (birthTo !== null) request = request.lte("composers.birth_year", birthTo);
+      if (deathFrom !== null) request = request.gte("composers.death_year", deathFrom);
+      if (deathTo !== null) request = request.lte("composers.death_year", deathTo);
+    }
     if (title) request = request.ilike("search_document", searchPattern(title));
     if (compositionFrom !== null) request = request.or(`composition_year_start.gte.${compositionFrom},and(composition_year_start.is.null,composition_year_end.gte.${compositionFrom})`);
     if (compositionTo !== null) request = request.or(`composition_year_start.lte.${compositionTo},and(composition_year_start.is.null,composition_year_end.lte.${compositionTo})`);
@@ -115,8 +125,6 @@ async function runAdvancedSearch(params: Record<string, string | undefined>) {
     if (isChecked(params.coro)) request = request.eq("has_choir", true);
     if (isChecked(params.sem_coro)) request = request.eq("has_choir", false);
     if (isChecked(params.solista)) request = request.eq("has_soloist", true);
-    if (isChecked(params.obra_didatica)) request = request.eq("educational_work", true);
-    if (isChecked(params.orquestra_jovem)) request = request.eq("youth_work", true);
 
     const { data, error } = await request;
     if (error) {
@@ -260,27 +268,19 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
 
           <details className="bg-[var(--panel-blue)] p-3">
             <summary className="cursor-pointer text-sm font-semibold">Instrumentação</summary>
-            <p className="mt-3 text-xs leading-5">Combine quantidades por instrumento. Campos vazios não filtram; intervalos cadastrados aceitam quantidades entre o mínimo e o máximo. Dados ausentes não contam como zero.</p>
-            <div className="mt-3 grid grid-cols-2 gap-2 text-sm">
-              {orchestralInstruments.map(instrument => <label className="grid gap-1" key={instrument.key}>
-                {instrument.label}
-                <Input className="rounded-sm bg-white" type="number" min={0} max={1000} step={1}
-                  placeholder="Qualquer" name={`qtd_${instrument.key}`} defaultValue={value(params, `qtd_${instrument.key}`)} />
-              </label>)}
-            </div>
+            <p className="mt-3 text-xs leading-5">Escolha a condição e o número para cada instrumento. Campos vazios não filtram. A busca mostra apenas obras cuja quantidade cadastrada atende exatamente à condição; obras sem instrumentação cadastrada ficam de fora.</p>
             <div className="mt-3 grid gap-2 text-sm">
-              <label className="flex items-center gap-2"><input name="timpanos" type="checkbox" defaultChecked={params.timpanos === "on"} />Com tímpanos (Tmp)</label>
-              <label className="flex items-center gap-2"><input name="cordas" type="checkbox" defaultChecked={params.cordas === "on"} />Com cordas (Str)</label>
+              {searchInstruments.map(instrument => <fieldset className="grid grid-cols-[1fr_8rem_5rem] items-center gap-2" key={instrument.key}>
+                <legend className="sr-only">{instrument.label}</legend>
+                <span>{instrument.label}</span>
+                <select aria-label={`Condição para ${instrument.label}`} className="h-10 rounded-sm border border-[var(--border)] bg-white px-2"
+                  name={`op_${instrument.key}`} defaultValue={value(params, `op_${instrument.key}`) || "igual"}>
+                  {quantityOperators.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+                </select>
+                <Input aria-label={`Quantidade de ${instrument.label}`} className="rounded-sm bg-white" type="number" min={0} max={1000} step={1}
+                  placeholder="—" name={`qtd_${instrument.key}`} defaultValue={value(params, `qtd_${instrument.key}`)} />
+              </fieldset>)}
             </div>
-            <label className="mt-4 grid gap-1 text-sm">
-              Instrumento ou família
-              <Input
-                className="rounded-sm bg-white"
-                defaultValue={value(params, "instrumentacao")}
-                name="instrumentacao"
-                placeholder="Madeiras, berimbau, harpa..."
-              />
-            </label>
           </details>
 
           <details className="bg-[var(--panel-blue)] p-3">
@@ -317,19 +317,6 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
             </div>
           </details>
 
-          <details className="bg-[var(--panel-blue)] p-3">
-            <summary className="cursor-pointer text-sm font-semibold">Obras jovens / educacionais</summary>
-            <div className="mt-4 grid gap-2 text-sm">
-              <label className="flex items-center gap-2">
-                <input defaultChecked={isChecked(params.obra_didatica)} name="obra_didatica" type="checkbox" />
-                Obra didática
-              </label>
-              <label className="flex items-center gap-2">
-                <input defaultChecked={isChecked(params.orquestra_jovem)} name="orquestra_jovem" type="checkbox" />
-                Orquestra jovem
-              </label>
-            </div>
-          </details>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Button type="submit" variant="primary">

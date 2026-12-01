@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { composerReliabilityLevels } from "@/lib/validators/composer";
-import { choirVoices, orchestraTypes } from "@/lib/catalog/options";
+import { choirVoices, orchestraTypes, portugueseInstrumentationText } from "@/lib/catalog/options";
 
 const optionalText = z
   .string()
@@ -69,7 +69,7 @@ export const workFormSchema = z.object({
   performance_notes: optionalText,
   editorial_notes: optionalText,
   main_source: optionalText,
-  instrumentation_text: optionalText,
+  instrumentation_text: optionalText.transform(portugueseInstrumentationText),
   reliability_level: z.enum(composerReliabilityLevels),
 });
 
