@@ -31,9 +31,12 @@ test('birthplace displays city and UF without making up absent data', () => {
   assert.equal(composerBirthplace(null, ''), 'Naturalidade não informada');
 });
 test('orchestral code follows user example, regardless of input order', () => {
-  assert.equal(instrumentationCode([...orchestra, row('Tímpanos'), row('Violino'), row('Viola')].reverse()), '2 2 2 2 - 4 2 3 1 - Tmp - Cordas');
+  assert.equal(instrumentationCode([...orchestra, row('Tímpanos'), row('Violino'), row('Viola')].reverse()), '2 2 2 2 - 4 2 3 1 - timp - Cordas');
   assert.equal(instrumentationCode([]), null);
   assert.equal(instrumentationCode([row('Flauta'),row('Clarinete'),row('Trompa'),row('Trompete')]), '2 0 2 0 - 2 2 0 0');
+});
+test('orchestral code abbreviates percussion as perc', () => {
+  assert.equal(instrumentationCode([...orchestra, row('Tímpanos', 1), row('Percussão', 1, {maximum_quantity:null}), row('Violino')]), '2 2 2 2 - 4 2 3 1 - timp - perc - Cordas');
 });
 test('instrument lists follow orchestral code order regardless of insertion order', () => {
   const entered = [row('Trompa', 4), row('Flauta', 2), row('Piano', 1), row('Violoncelo', 2), row('Tímpanos', 1), row('Oboé', 2), row('Violino', 2)];
@@ -80,9 +83,10 @@ test('blank quantity is no filter; invalid numbers and operators are handled', (
   assert.deepEqual(instrumentationCriteria({qtd_flautas:'2',op_flautas:'xyz'}), [{instrument:'Flauta',operator:'igual',quantity:2}]);
   for(const value of ['-1','2.5','abc','1001']) assert.throws(() => instrumentationCriteria({qtd_flautas:value}));
 });
-test('instrumentation formula never keeps the English abbreviation str', () => {
+test('instrumentation formula uses Cordas and timp, never str, tmp or tp', () => {
   const { portugueseInstrumentationText } = load('../lib/catalog/options.ts');
-  assert.equal(portugueseInstrumentationText('3(pic) 2 2 2 — 4 2 3 1 — tmp — str'), '3(pic) 2 2 2 — 4 2 3 1 — tmp — Cordas');
+  assert.equal(portugueseInstrumentationText('3(pic) 2 2 2 — 4 2 3 1 — tmp+1(prat) — str'), '3(pic) 2 2 2 — 4 2 3 1 — timp+1(prat) — Cordas');
+  assert.equal(portugueseInstrumentationText('2 2 2 2 — tp — Timp — perc'), '2 2 2 2 — timp — timp — perc');
   assert.equal(portugueseInstrumentationText('2 2 2 2 - Str'), '2 2 2 2 - Cordas');
   assert.equal(portugueseInstrumentationText('strings, estrela, str.'), 'strings, estrela, Cordas.');
   assert.equal(portugueseInstrumentationText(null), null);
