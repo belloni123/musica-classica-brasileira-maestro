@@ -6,7 +6,7 @@ Projeto: `Brasil Orquestral`
 
 ## Publicação das melhorias de novembro no ambiente existente
 
-O Coolify acompanha a branch `main` com deploy automático. A versão anterior confirmada é `11edb95`. Mantenha o pacote local até a autorização para publicar. A ordem é **backup, migrações, atualização do esquema do backup e publicação da aplicação**.
+O Coolify publica a branch `main`, mas **não há deploy automático**: a aplicação está ligada ao repositório sem webhook. Depois do merge, dispare o deploy pela API ou pelo botão **Deploy** do painel (veja `CLAUDE.md`). A versão anterior confirmada é `11edb95`. Mantenha o pacote local até a autorização para publicar. A ordem é **backup, migrações, atualização do esquema do backup e publicação da aplicação**.
 
 ### 1. Confirmar o backup anterior à publicação
 
@@ -39,7 +39,7 @@ install -m 600 sql/migrations/20261119200206_import_structured_instrumentation.s
 
 ### 4. Publicar a aplicação no Coolify
 
-Com o banco verificado, integre a versão revisada à `main` remota e acompanhe o deploy automático do Coolify até concluir. Confirme o commit publicado.
+Com o banco verificado, integre a versão revisada à `main` remota, dispare o deploy no Coolify e acompanhe até concluir. Confirme o commit publicado.
 
 Confira, após a publicação:
 

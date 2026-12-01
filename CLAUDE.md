@@ -1,0 +1,16 @@
+# Brasil Orquestral — instruções para o Claude
+
+Leia `docs/claude-code.md` antes de trabalhar. Fale com o Thiago em português do Brasil, em linguagem simples.
+
+## "Publique" / "faça o deploy"
+
+Quando o Thiago pedir para publicar, faça tudo, sem pedir comandos a ele:
+
+1. Na branch de trabalho, rode `corepack pnpm install --frozen-lockfile --ignore-scripts`, `lint`, `typecheck`, `test` e `build`.
+2. Aplique antes, no Supabase (projeto `zuurafmoyyjhtshvomey`), as migrações novas de `sql/migrations/`. Use arquivos com a mesma versão registrada no banco e faça cópia de segurança antes de mudar dados existentes.
+3. Abra ou atualize o pull request e faça o merge na `main` (squash).
+4. **Dispare a publicação no Coolify.** O merge sozinho não publica: a aplicação está ligada ao repositório sem webhook.
+   - Painel: `https://coolify.agenciab16.com.br`. Aplicação `y14mhnt5l4w78nflg4uu45i9` (domínio `obras.maestrothiagosantos.com.br`).
+   - `POST https://coolify.agenciab16.com.br/api/v1/deploy` com `{"uuid":"y14mhnt5l4w78nflg4uu45i9","force":false}`. O token fica salvo como segredo de rede do ambiente e o proxy o injeta. Nunca peça o token nem o grave em arquivo.
+   - Acompanhe `GET /api/v1/deployments/<deployment_uuid>` até `finished` ou `failed`. Um build leva de 10 a 15 minutos. Se falhar, leia os registros, corrija e publique de novo.
+5. Confirme que o commit publicado é o da `main` e diga ao Thiago o que mudou no ar.
