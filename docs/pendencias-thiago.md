@@ -14,3 +14,23 @@ Registradas em 02/12/2026. Ao retomar, leia esta lista, confirme com o Thiago e 
 6. **"Ver instrumentos" na ficha da obra:** não repetir a fórmula na 1ª linha; mostrar em formato abreviado ("2 fl, 2 ob, 2 cl, 2 fg — 4 tpa, 2 tpt, 3 tbn, 1 tba — timp — perc — hp — Cordas"); violino, viola, violoncelo e contrabaixo viram só "Cordas".
 7. **Seção "Solista(s) instrumental(is)"** da busca avançada: o Thiago achou a redação estranha (exemplo: piano). Ele vai explicar.
 8. **Domínio brasilorquestral.com:** no Supabase (Authentication → URL Configuration), trocar a Site URL para `https://brasilorquestral.com` e incluir `https://brasilorquestral.com/**` nas Redirect URLs. Ativar o OAuth Server para o conector do Claude (caminho `/oauth/autorizar`).
+
+## Acrescentado em 02–03/12/2026
+
+9. **Instrumentação no padrão Daniels: plano combinado com o Thiago** (substitui os itens 5 e 6 acima quanto à ordem de trabalho):
+   1. Combinar as regras da nossa versão em português (dobramentos `2[1.2/pic]` × `3[1.2.pic]`, `timp+2` com a linha `perc: …` abaixo, harpa e teclados antes de Cordas).
+   2. Converter automaticamente as fórmulas sem ambiguidade, com cópia de segurança.
+   3. Marcar as duvidosas (ex.: "3(pic)") como **"a revisar"** e mostrar essa lista no painel.
+   4. O Thiago revisa e corrige pelo painel, uma obra por vez. Ao salvar, a marca some.
+   5. Fazer os números da busca por instrumentação serem atualizados a partir da fórmula salva, para não corrigir em dois lugares.
+10. **Login e cadastro (período de testes, sem assinatura):**
+    - cadastro livre: o "Ainda não tem acesso? Clique aqui." do aviso de login leva a um cadastro simples;
+    - quem se cadastra recebe acesso completo durante os testes;
+    - sem login, a busca simples mostra só os títulos; ao clicar, aparece o aviso "Faça login para acessar detalhes. Mais detalhes disponíveis para usuários cadastrados. [Entrar] Ainda não tem acesso? Clique aqui.";
+    - na busca avançada sem login, a página de resultados mostra o mesmo aviso;
+    - o admin pode bloquear ou cancelar o acesso de qualquer usuário;
+    - e-mail de boas-vindas no cadastro, com o texto editável pelo Thiago no painel (exige um serviço de envio de e-mails).
+11. **"Atividade dos usuários" no painel:** registrar, por usuário, as obras abertas, as buscas (com quais filtros) e os compositores visitados, e mostrar um relatório por pessoa. O aviso de privacidade fica fora do site, porque o Thiago resolve com um termo da UFRJ.
+12. **"Fale conosco":** página com Nome, E-mail e Mensagem. No alto, um texto em português inspirado (não copiado) no do Daniels: convite para comentários, ideias, perguntas e sugestões sobre o conteúdo orquestral, pedindo que o canal seja usado para assuntos ligados às obras. Falta definir com o Thiago para onde vão as mensagens (painel, e-mail ou os dois).
+13. **Contexto de produto:** MVP gratuito para captação de contatos; meta de 350 obras catalogadas até 2028; cobrança decidida depois. A página `/planos` está guardada e redireciona para a página inicial.
+14. **Fotos de compositores:** o Thiago envia pelo painel. Ideia em aberto: um campo de crédito da imagem abaixo da foto.

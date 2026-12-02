@@ -2,9 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 const quickLinks = [
-  { href: "/planos", label: "Assinatura" },
   { href: "/recursos/editoras", label: "Editoras e acervos" },
-  { href: "/integracoes", label: "API e MCP" },
 ];
 
 export function SiteFooter() {
@@ -22,7 +20,7 @@ export function SiteFooter() {
           ))}
         </nav>
         <p className="max-w-sm leading-relaxed text-[var(--ivory)]/75">
-          Catálogo de referência. Para acessar materiais, consulte editoras, acervos e detentores de direitos.
+          Este é apenas um guia de referência. Para acessar materiais, consulte editoras, acervos e detentores de direitos.
         </p>
       </div>
     </footer>

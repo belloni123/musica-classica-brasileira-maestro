@@ -7,7 +7,6 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/server";
 
-import { PrintButton } from "@/components/ui/print-button";
 import { SearchPagination } from "@/components/ui/search-pagination";
 import { cleanText as sanitizeSearchQuery, searchPattern, pageNumber } from "@/lib/search/input";
 
@@ -135,12 +134,12 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                 />
               </label>
               <label className="grid gap-1 text-sm font-medium">
-                e/ou título da obra
+                Título da obra
                 <Input
                   className="rounded-sm bg-white"
                   defaultValue={titleQuery}
                   name="titulo"
-                  placeholder="Título, apelido, opus ou catálogo"
+                  placeholder="Título ou opus"
                 />
               </label>
               <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -153,24 +152,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                     <RotateCcw size={18} aria-hidden="true" />
                   </Link>
                 </Button>
-                <PrintButton />
               </div>
             </form>
           </Card>
         </div>
 
-        <div className="rounded-md border border-[var(--foreground)] bg-[var(--help-blue)] p-4 text-sm leading-6">
-          <h2 className="text-xl font-semibold">Informações úteis</h2>
-          <p className="mt-2 font-medium">
-            A pesquisa simples foi pensada para ser rápida: ela compara o que você digita com nomes
-            de compositores e títulos publicados.
-          </p>
-          <ul className="mt-3 list-disc space-y-2 pl-5 font-medium">
-            <li>Use palavras distintivas do título, apelidos ou números de catálogo.</li>
-            <li>Evite títulos genéricos quando puder buscar por algo mais específico.</li>
-            <li>Quando precisar cruzar duração, formação, coro ou solistas, use a pesquisa avançada.</li>
-          </ul>
-        </div>
       </div>
 
       {error ? <Card className="text-sm text-[var(--muted-foreground)]">{error}</Card> : null}

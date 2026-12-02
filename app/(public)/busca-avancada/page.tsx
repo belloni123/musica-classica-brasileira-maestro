@@ -10,7 +10,6 @@ import { hasInstrumentationCriteria, instrumentationCriteria, quantityOperators,
 import { brazilianStates } from "@/lib/catalog/composers";
 import { brazilianRegions, orchestraTypes, compositionYearLabel } from "@/lib/catalog/options";
 
-import { PrintButton } from "@/components/ui/print-button";
 import { SearchPagination } from "@/components/ui/search-pagination";
 import { cleanText, cleanNumber, searchPattern, validateSearchRanges, pageNumber } from "@/lib/search/input";
 
@@ -328,22 +327,10 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
                 <RotateCcw size={18} aria-hidden="true" />
               </Link>
             </Button>
-            <PrintButton />
           </div>
         </div>
 
         <div className="grid content-start gap-6">
-          <div className="rounded-md border border-[var(--foreground)] bg-[var(--help-blue)] p-4 text-sm leading-6">
-            <h2 className="text-xl font-semibold">Informações úteis</h2>
-            <p className="mt-2 font-medium">
-              Use a pesquisa avançada para programação temática, seleção por duração, formação,
-              coro, solistas e recortes de compositor.
-            </p>
-            <p className="mt-2 font-medium">
-              Para resultados mais precisos, combine poucos critérios fortes em vez de preencher
-              todos os campos ao mesmo tempo.
-            </p>
-          </div>
 
           {error ? <Card className="text-sm text-[var(--muted-foreground)]">{error}</Card> : null}
           {error ? null : !searched ? (
