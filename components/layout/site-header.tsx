@@ -52,18 +52,13 @@ export async function SiteHeader() {
               ))}
             </div>
           </div>
-          <Link
-            className="my-auto flex h-10 items-center rounded-md border border-[var(--border-strong)] bg-[var(--gold)] px-4 text-xs font-semibold uppercase tracking-normal text-[var(--foreground-strong)] shadow-[var(--button-inset)] transition-colors hover:bg-[var(--nav-active)]"
-            href="/planos"
-          >
-            Assinar
-          </Link>
+          {/* Assinatura suspensa no período de testes; o botão "Assinar" (/planos) volta quando houver planos. */}
         </nav>
         <div className="flex items-center gap-2">
           <Button asChild size="sm" variant="ghost">
             <Link aria-label={user ? "Minha conta" : "Entrar"} href={user ? "/minha-conta" : "/entrar"}>
               <LogIn size={16} aria-hidden="true" />
-              <span className="hidden sm:inline">{user ? "Minha conta" : "Entrar"}</span>
+              <span>{user ? "Minha conta" : "Entrar"}</span>
             </Link>
           </Button>
           <details className="relative xl:hidden">
@@ -72,7 +67,7 @@ export async function SiteHeader() {
               <span className="sr-only">Abrir menu</span>
             </summary>
             <div className="absolute right-0 top-12 w-[min(18rem,calc(100vw-2.5rem))] border border-[var(--border)] bg-[var(--surface-strong)] p-2 shadow-lg">
-              {[...publicLinks, { href: "/recursos", label: "Recursos" }, { href: "/planos", label: "Assinar" }].map(
+              {[...publicLinks, { href: "/recursos", label: "Recursos" }].map(
                 (link) => (
                   <Link className="block px-3 py-3 text-sm font-medium" href={link.href} key={link.href}>
                     {link.label}

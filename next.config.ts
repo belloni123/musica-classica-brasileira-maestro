@@ -9,11 +9,15 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return ["ferramenta", "praticas-instrumentais", "altura-e-transposicao", "abreviaturas", "programacao"].map((slug) => ({
-      source: `/recursos/${slug}`,
-      destination: "/",
-      permanent: false,
-    }));
+    return [
+      ...["ferramenta", "praticas-instrumentais", "altura-e-transposicao", "abreviaturas", "programacao"].map((slug) => ({
+        source: `/recursos/${slug}`,
+        destination: "/",
+        permanent: false,
+      })),
+      // Assinatura suspensa no período de testes; o texto de app/(public)/planos fica guardado para voltar.
+      { source: "/planos", destination: "/", permanent: false },
+    ];
   },
   async headers() {
     return [

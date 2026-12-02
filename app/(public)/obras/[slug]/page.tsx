@@ -48,7 +48,7 @@ export default async function PublicWorkPage({ params }: PageProps) {
         </div>
         {hasCompleteCatalogAccess(profile)
           ? <CatalogWorkDetails workId={work.id} durationMinutes={work.duration_minutes} formationType={work.formation_type} />
-          : <><Card><h2 className="text-2xl">Informações para performance</h2><dl className="mt-4 grid gap-3 text-sm"><div><dt>Duração</dt><dd>{work.duration_minutes != null ? `${work.duration_minutes} min` : "Não informada"}</dd></div><div><dt>Meio de execução</dt><dd>{work.formation_type ?? "Não informado"}</dd></div></dl></Card><ContentLock /></>}
+          : <><Card><h2 className="text-2xl">Informações para performance</h2><dl className="mt-4 grid gap-3 text-sm"><div><dt>Duração</dt><dd>{work.duration_minutes != null ? `${work.duration_minutes} min` : "Não informada"}</dd></div><div><dt>Meio de execução</dt><dd>{work.formation_type ?? "Não informado"}</dd></div></dl></Card><ContentLock signedIn={Boolean(profile)} /></>}
         <Link className="underline" href="/buscar">Voltar à pesquisa</Link>
       </div>
     );
