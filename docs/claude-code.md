@@ -19,7 +19,7 @@ Felipe pode habilitar a conta pessoal do Thiago como **Editor** em `/admin/usuar
 O MCP aceita login OAuth 2.1. O Supabase Auth emite os tokens e o Brasil Orquestral exibe a tela de consentimento em `/oauth/autorizar`. Não há token para copiar nem terminal.
 
 1. No claude.ai, abra **Configurações → Conectores → Adicionar conector personalizado**.
-2. Dê o nome `Brasil Orquestral` e cole a URL `https://obras.maestrothiagosantos.com.br/api/mcp`. Deixe os campos de OAuth em branco.
+2. Dê o nome `Brasil Orquestral` e cole a URL `https://brasilorquestral.com/api/mcp`. Deixe os campos de OAuth em branco.
 3. Clique em **Conectar**. O Claude abre o site. Entre com a sua conta e clique em **Autorizar**.
 
 O Claude renova o acesso sozinho. As permissões são as da conta: qualquer conta ativa consulta, e só Editor ou Administrador ativo vê `prever_importacao` e `aplicar_importacao`. Desativar a conta bloqueia o conector na chamada seguinte. Para encerrar o acesso, remova o conector no Claude.
@@ -35,7 +35,7 @@ Na raiz do clone, crie `.env.local` a partir de `.env.example` e preencha `NEXT_
 Configure a conexão na máquina em que vai rodar o Claude Code. As aspas simples preservam a referência à variável, que o Claude Code preenche durante a sessão. Se já houver uma conexão anônima com esse nome, remova-a com `claude mcp remove brasil-orquestral` antes de adicioná-la novamente.
 
 ```bash
-claude mcp add-json brasil-orquestral '{"type":"http","url":"https://obras.maestrothiagosantos.com.br/api/mcp","headers":{"Authorization":"Bearer ${BRASIL_ORQUESTRAL_ACCESS_TOKEN}"}}'
+claude mcp add-json brasil-orquestral '{"type":"http","url":"https://brasilorquestral.com/api/mcp","headers":{"Authorization":"Bearer ${BRASIL_ORQUESTRAL_ACCESS_TOKEN}"}}'
 ```
 
 A cada sessão, execute na raiz do clone, em um terminal interativo macOS ou Linux:

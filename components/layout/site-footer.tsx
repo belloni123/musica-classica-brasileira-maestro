@@ -3,9 +3,7 @@ import Image from "next/image";
 
 const quickLinks = [
   { href: "/planos", label: "Assinatura" },
-  { href: "/recursos/ferramenta", label: "Sobre a ferramenta" },
   { href: "/recursos/editoras", label: "Editoras e acervos" },
-  { href: "/recursos/abreviaturas", label: "Abreviaturas" },
   { href: "/integracoes", label: "API e MCP" },
 ];
 

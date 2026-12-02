@@ -35,13 +35,18 @@ test('orchestral code follows user example, regardless of input order', () => {
   assert.equal(instrumentationCode([]), null);
   assert.equal(instrumentationCode([row('Flauta'),row('Clarinete'),row('Trompa'),row('Trompete')]), '2 0 2 0 - 2 2 0 0');
 });
+test('harp comes before the strings, as in the score', () => {
+  assert.equal(instrumentationCode([row('Violino'), row('Harpa', 1), ...orchestra, row('Tímpanos', 1)]), '2 2 2 2 - 4 2 3 1 - timp - Harpa (1) - Cordas');
+  assert.deepEqual(sortInstrumentationRows([row('Violino'), row('Harpa', 1), row('Percussão', 1), row('Tímpanos', 1)], item => item.instruments.name).map(item => item.instruments.name),
+    ['Tímpanos', 'Percussão', 'Harpa', 'Violino']);
+});
 test('orchestral code abbreviates percussion as perc', () => {
   assert.equal(instrumentationCode([...orchestra, row('Tímpanos', 1), row('Percussão', 1, {maximum_quantity:null}), row('Violino')]), '2 2 2 2 - 4 2 3 1 - timp - perc - Cordas');
 });
 test('instrument lists follow orchestral code order regardless of insertion order', () => {
   const entered = [row('Trompa', 4), row('Flauta', 2), row('Piano', 1), row('Violoncelo', 2), row('Tímpanos', 1), row('Oboé', 2), row('Violino', 2)];
   assert.deepEqual(sortInstrumentationRows(entered, item => item.instruments.name).map(item => item.instruments.name),
-    ['Flauta', 'Oboé', 'Trompa', 'Tímpanos', 'Violino', 'Violoncelo', 'Piano']);
+    ['Flauta', 'Oboé', 'Trompa', 'Tímpanos', 'Piano', 'Violino', 'Violoncelo']);
   assert.equal(entered[0].instruments.name, 'Trompa');
 });
 test('summary preserves ranges, unknowns, extras and optional/doubling markers', () => {

@@ -110,7 +110,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       <div className="flex items-start justify-between gap-4 border-b border-[var(--border-strong)] pb-4">
         <div>
           <h1 className="text-3xl font-semibold leading-tight text-[var(--foreground-strong)]">
-            Pesquisa simples
+            Busca simples
           </h1>
           <p className="mt-2 text-sm text-[var(--muted-foreground)]">
             Busca rápida por compositor, título de obra ou palavra distintiva.
