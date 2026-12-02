@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "6mb",
     },
   },
+  async redirects() {
+    return ["ferramenta", "praticas-instrumentais", "altura-e-transposicao", "abreviaturas", "programacao"].map((slug) => ({
+      source: `/recursos/${slug}`,
+      destination: "/",
+      permanent: false,
+    }));
+  },
   async headers() {
     return [
       {

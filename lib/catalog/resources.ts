@@ -8,7 +8,7 @@ export type CatalogResource = {
   }>;
 };
 
-export const catalogResources: CatalogResource[] = [
+const allResources: CatalogResource[] = [
   {
     slug: "editoras",
     title: "Editoras e acervos",
@@ -141,6 +141,9 @@ export const catalogResources: CatalogResource[] = [
     ],
   },
 ];
+
+// Thiago keeps only "Editoras e acervos" for now; a page on reading the instrumentation will follow.
+export const catalogResources = allResources.filter((resource) => resource.slug === "editoras");
 
 export function getCatalogResource(slug: string) {
   return catalogResources.find((resource) => resource.slug === slug) ?? null;

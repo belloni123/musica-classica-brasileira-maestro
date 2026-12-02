@@ -1,15 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const archiveSource =
   "https://commons.wikimedia.org/wiki/File:Orquestra_sinf%C3%B4nica_no_Campo_de_S%C3%A3o_Crist%C3%B3v%C3%A3o.jpg";
 
-const catalogLinks = [
-  { href: "/obras", title: "Obras", description: "Títulos, formações e duração" },
-  { href: "/compositores", title: "Compositores", description: "Biografias e repertório" },
-  { href: "/maestros", title: "Maestros", description: "Perfis de regentes" },
+const introVideo = "https://player.vimeo.com/video/1247836653?h=e53ef1da29&dnt=1";
+
+const introduction = [
+  "O Brasil Orquestral é um guia de referência do repertório orquestral brasileiro, uma ferramenta criada para auxiliar no dia a dia de regentes, arquivistas, comissões artísticas e demais profissionais que lidam com programação e planejamento de concertos e temporadas.",
+  "Cada obra vem com as informações essenciais para se montar um programa de concerto: duração, instrumentação detalhada, localização do material, entre outras. A consulta pode ser feita de diferentes maneiras. Na busca simples, pode-se pesquisar diretamente por compositor ou título de uma obra. Na busca avançada, é possível refinar a consulta a partir de vários parâmetros, como faixa de duração, instrumentação específica, período de composição, região ou estado de nascimento do compositor e muito mais.",
+  "Concebido como projeto de doutorado, o Brasil Orquestral parte de um recorte preciso. Nesta primeira etapa, estão disponíveis informações sobre obras compostas entre 1790 e as primeiras décadas do século XX. São 27 compositores e cerca de 350 títulos levantados, dos quais mais de 100 já estão disponíveis para consulta. A música sacra, abundante no período colonial brasileiro, por enquanto ficou de fora. Das óperas, foram incluídos apenas os números puramente orquestrais, como aberturas, prelúdios e intermezzos.",
+  "Esse repertório, portanto, representa uma primeira fase da produção orquestral brasileira, em muitos casos, obras e compositores pouco frequentes nos programas de concerto.",
+  "Espera-se, assim, que a ferramenta possa contribuir tanto para a inclusão de novas obras quanto para a retomada de outras nas temporadas das orquestras.",
 ];
 
 export default function HomePage() {
@@ -20,22 +24,18 @@ export default function HomePage() {
           <h1 className="max-w-[11ch] text-[clamp(2.6rem,5vw,4.6rem)] leading-[1.02] font-normal tracking-[-0.04em]">
             A música brasileira <span className="whitespace-nowrap">de concerto</span>
           </h1>
-          <p className="mt-5 max-w-[37ch] text-[1.0625rem] leading-relaxed text-[var(--muted-foreground)] sm:mt-6 sm:text-lg">
-            Explore o repertório orquestral brasileiro. Consulte formações, instrumentação e fontes
-            para planejar seu próximo concerto.
-          </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8">
             <Button asChild className="rounded-sm" size="lg">
               <Link href="/buscar">
                 <Search size={16} aria-hidden="true" />
-                Pesquisar repertório
+                Buscar repertório
               </Link>
             </Button>
             <Link
               className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-current"
               href="/busca-avancada"
             >
-              Pesquisa avançada
+              Busca avançada
               <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
@@ -66,21 +66,23 @@ export default function HomePage() {
         </figure>
       </section>
 
-      <nav aria-label="Explorar o catálogo" className="grid border-y border-[var(--border-strong)] sm:grid-cols-3">
-        {catalogLinks.map(({ href, title, description }) => (
-          <Link
-            className="group flex min-w-0 items-center justify-between gap-3 border-b border-[var(--border)] px-3 py-4 transition-colors last:border-b-0 hover:bg-[var(--muted)] sm:border-r sm:border-b-0 sm:px-5 sm:py-5 sm:last:border-r-0"
-            href={href}
-            key={href}
-          >
-            <span className="grid gap-1">
-              <span className="font-serif text-[1.65rem] leading-tight">{title}</span>
-              <span className="text-sm text-[var(--muted-foreground)]">{description}</span>
-            </span>
-            <ArrowRight aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" size={19} />
-          </Link>
-        ))}
-      </nav>
+      <section aria-labelledby="apresentacao" className="mx-auto grid w-full max-w-4xl gap-8">
+        <div className="relative aspect-video w-full overflow-hidden bg-[var(--navy)]">
+          <iframe
+            allow="fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full border-0"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            src={introVideo}
+            title="Apresentação do Brasil Orquestral"
+          />
+        </div>
+        <div className="grid gap-4 text-[1.0625rem] leading-relaxed text-[var(--foreground)]">
+          <h2 className="font-serif text-[1.9rem] leading-tight" id="apresentacao">Sobre o Brasil Orquestral</h2>
+          {introduction.map((paragraph) => <p key={paragraph.slice(0, 32)}>{paragraph}</p>)}
+        </div>
+      </section>
     </div>
   );
 }

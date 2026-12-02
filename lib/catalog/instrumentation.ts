@@ -57,9 +57,11 @@ export function sortInstrumentationRows<T>(rows: readonly T[], getName: (row: T)
     const value = normalized(name);
     const windIndex = codeOrder.indexOf(value);
     if (windIndex !== -1) return [windIndex, 0] as const;
+    // Orchestral score order: winds, brass, timpani, percussion, harp/keyboards and others, strings last.
     if (timpaniNames.includes(value)) return [codeOrder.length, 0] as const;
+    if (["percussao", "percussion"].includes(value)) return [codeOrder.length + 1, 0] as const;
     const stringIndex = stringOrder.indexOf(value);
-    if (stringIndex !== -1) return [codeOrder.length + 1, stringIndex] as const;
+    if (stringIndex !== -1) return [codeOrder.length + 3, stringIndex] as const;
     return [codeOrder.length + 2, 0] as const;
   }
   return [...rows].sort((a, b) => {
@@ -78,11 +80,11 @@ export function instrumentationCode(rows: InstrumentationRow[]) {
   // Formula abbreviations used by the platform: timp, perc and Cordas (never English "Tmp"/"Str").
   if (rows.some(isTimpani)) suffixes.push("timp");
   if (rows.some(isPercussion)) suffixes.push("perc");
-  if (rows.some(isStrings)) suffixes.push("Cordas");
   const extras = rows.filter(row => !isTimpani(row) && !isPercussion(row) && !isStrings(row) &&
     !orchestralInstruments.some(instrument => normalized(instrument.name) === normalized(instrumentName(row))));
-  // Other instruments are never discarded or mistaken for one of the eight wind slots.
+  // Other instruments (harp, keyboards...) are never discarded and come before the strings, as in the score.
   for (const row of extras) suffixes.push(`${instrumentName(row)} (${quantityCode([row])})`);
+  if (rows.some(isStrings)) suffixes.push("Cordas");
   return [quantities.slice(0, 4).join(" "), quantities.slice(4).join(" "), ...suffixes].join(" - ");
 }
 

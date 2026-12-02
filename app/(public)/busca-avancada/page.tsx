@@ -158,7 +158,7 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
       <div className="flex items-start justify-between gap-4 border-b border-[var(--border-strong)] pb-4">
         <div>
           <h1 className="text-3xl font-semibold leading-tight text-[var(--foreground-strong)]">
-            Pesquisa avançada
+            Busca avançada
           </h1>
           <p className="mt-2 text-sm text-[var(--muted-foreground)]">
             Combine critérios de programação, formação, período, duração e instrumentação.

@@ -5,17 +5,13 @@ import { ChevronDown, LogIn, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const publicLinks = [
-  { href: "/buscar", label: "Pesquisa simples" },
-  { href: "/busca-avancada", label: "Pesquisa avançada" },
+  { href: "/buscar", label: "Busca simples" },
+  { href: "/busca-avancada", label: "Busca avançada" },
   { href: "/compositores", label: "Compositores" },
 ];
 
 const resourceLinks = [
   { href: "/recursos/editoras", label: "Editoras e acervos" },
-  { href: "/recursos/ferramenta", label: "Esta ferramenta" },
-  { href: "/recursos/praticas-instrumentais", label: "Práticas instrumentais" },
-  { href: "/recursos/altura-e-transposicao", label: "Altura e transposição" },
-  { href: "/recursos/abreviaturas", label: "Abreviaturas" },
 ];
 
 export async function SiteHeader() {
