@@ -1,3 +1,4 @@
+import { plainTitle } from "@/lib/catalog/titles";
 export type SearchDocumentType = "composer" | "work";
 
 export type SearchDocument = {
@@ -57,7 +58,7 @@ export function mapWorkToSearchDocument(work: WorkSearchSource): SearchDocument 
   return {
     id: `work:${work.id}`,
     type: "work",
-    title: work.display_title,
+    title: plainTitle(work.display_title),
     slug: `/obras/${work.slug}`,
     subtitle: [composerName(work.composers), work.composition_year_start, work.formation_type]
       .filter(Boolean)

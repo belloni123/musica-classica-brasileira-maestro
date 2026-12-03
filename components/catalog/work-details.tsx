@@ -32,7 +32,7 @@ export async function CatalogWorkDetails({ workId, durationMinutes, formationTyp
         <div><dt className="text-sm text-[var(--muted-foreground)]">Duração</dt><dd>{durationMinutes != null ? `${durationMinutes} min` : "Não informada"}</dd></div>
         <div><dt className="text-sm text-[var(--muted-foreground)]">Meio de execução</dt><dd>{formationType ?? "Não informado"}</dd></div>
         <div><dt className="text-sm text-[var(--muted-foreground)]">Instrumentação</dt>
-          <dd className="mt-1">{code ? <span className="font-mono text-lg" aria-label={`Instrumentação: ${code}`}>{code}</span> : data?.instrumentation_text || "Não informada"}</dd>
+          <dd className="mt-1 whitespace-pre-wrap">{code ? <span className="font-mono text-lg" aria-label={`Instrumentação: ${code}`}>{code}</span> : data?.instrumentation_text || "Não informada"}</dd>
           {!!(visibleInstrumentation.length || data?.instrumentation_text) && <details className="mt-3"><summary className="cursor-pointer text-sm font-medium">Ver instrumentos</summary>
             {data?.instrumentation_text && <p className="mt-3 whitespace-pre-wrap">{data.instrumentation_text}</p>}
             <ul className="mt-3 grid gap-2">{visibleInstrumentation.map(row => <li key={row.id}>

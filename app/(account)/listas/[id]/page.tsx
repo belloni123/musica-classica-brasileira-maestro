@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { firstRelated } from "@/lib/catalog/types";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { WorkTitle } from "@/components/catalog/work-title";
 
 export default async function ListPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireAuthenticatedUser();
@@ -23,7 +24,7 @@ export default async function ListPage({ params }: { params: Promise<{ id: strin
     <h1 className="text-3xl font-semibold">{list.name}</h1><p>{list.description}</p>
     <p className="text-sm">Lista privada. Adicione obras a partir da página de cada obra.</p>
     {items?.map(item => { const work=firstRelated(item.works); return <Card key={item.id} className="flex items-center justify-between gap-4">
-      {work ? <Link href={`/obras/${work.slug}`} className="underline">{work.display_title}</Link> : <span>Obra indisponível</span>}
+      {work ? <Link href={`/obras/${work.slug}`} className="underline"><WorkTitle title={work.display_title} /></Link> : <span>Obra indisponível</span>}
       <form action={removeFromList.bind(null,id,item.id)}><Button type="submit" variant="secondary">Remover</Button></form>
     </Card>; })}
     {!items?.length && <p>Esta lista ainda não tem obras. <Link className="underline" href="/buscar">Pesquisar repertório</Link></p>}

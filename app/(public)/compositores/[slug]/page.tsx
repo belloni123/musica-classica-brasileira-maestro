@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { ComposerAvatar } from "@/components/catalog/composer-avatar";
 import { createClient } from "@/lib/supabase/server";
 import { composerBirthplace } from "@/lib/catalog/composers";
+import { WorkTitle } from "@/components/catalog/work-title";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -65,7 +66,7 @@ export default async function PublicComposerPage({ params }: PageProps) {
           </p>
         </Card>
         <section className="grid gap-3"><h2 className="text-2xl">Obras publicadas</h2>
-          {works?.map(work => <Link href={`/obras/${work.slug}`} key={work.id}><Card>{work.display_title}</Card></Link>)}
+          {works?.map(work => <Link href={`/obras/${work.slug}`} key={work.id}><Card><WorkTitle title={work.display_title} /></Card></Link>)}
           {!works?.length && <p>Nenhuma obra publicada deste compositor.</p>}
           <Link className="underline" href={`/buscar?compositor=${encodeURIComponent(composer.display_name)}`}>Pesquisar todas as obras</Link>
         </section>

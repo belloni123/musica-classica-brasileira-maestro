@@ -23,6 +23,8 @@ Registradas em 02/12/2026. Ao retomar, leia esta lista, confirme com o Thiago e 
    3. Marcar as duvidosas (ex.: "3(pic)") como **"a revisar"** e mostrar essa lista no painel.
    4. O Thiago revisa e corrige pelo painel, uma obra por vez. Ao salvar, a marca some.
    5. Fazer os números da busca por instrumentação serem atualizados a partir da fórmula salva, para não corrigir em dois lugares.
+
+   **Situação em 03/12/2026:** os passos 1 a 4 estão no ar. 82 fórmulas da prévia foram gravadas, com cópia em `catalog_private.backup_20261203_daniels`. As outras 22 mantêm a fórmula antiga e aparecem no painel (Obras → "Só fórmulas a revisar") com o motivo: Hosanna (dúvida dos fagotes) e mais 21 em amarelo. O campo "Fórmula de instrumentação" agora está no formulário da obra; ao salvar, a marca some. Também entraram o itálico nos títulos com `*...*` (Fosca, Il Guarany, O Contratador dos Diamantes) e "prato" como padrão. Falta o passo 5.
 10. **Login e cadastro (período de testes, sem assinatura):**
     - cadastro livre: o "Ainda não tem acesso? Clique aqui." do aviso de login leva a um cadastro simples;
     - quem se cadastra recebe acesso completo durante os testes;
@@ -34,3 +36,16 @@ Registradas em 02/12/2026. Ao retomar, leia esta lista, confirme com o Thiago e 
 12. **"Fale conosco":** página com Nome, E-mail e Mensagem. No alto, um texto em português inspirado (não copiado) no do Daniels: convite para comentários, ideias, perguntas e sugestões sobre o conteúdo orquestral, pedindo que o canal seja usado para assuntos ligados às obras. Falta definir com o Thiago para onde vão as mensagens (painel, e-mail ou os dois).
 13. **Contexto de produto:** MVP gratuito para captação de contatos; meta de 350 obras catalogadas até 2028; cobrança decidida depois. A página `/planos` está guardada e redireciona para a página inicial.
 14. **Fotos de compositores:** o Thiago envia pelo painel. Ideia em aberto: um campo de crédito da imagem abaixo da foto.
+15. **Itálico nos títulos:** permitir marcar trechos em itálico nos títulos das obras (ex.: "Cantigas e danças dos negros (de *O Contratador dos Diamantes*)"), para obras que são trechos de óperas, suítes, balés etc. O título dessa obra de Francisco Braga já foi corrigido no catálogo em 03/12, sem o itálico (cópia de segurança em `catalog_private.backup_works_title_20261203`). Padronizar também os outros títulos no formato "Trecho (de *Obra maior*)". Regra do Thiago (03/12): o nome da obra grande vai **sempre em itálico**. Já combinados: "Sinfonia (de *Il Guarany*)" e "Sinfonia (de *Fosca*)".
+
+## Regras da fórmula no padrão Daniels (combinadas em 03/12/2026)
+
+- **Dobramentos:** `2[1.2/pic]` = o 2º músico também toca flautim ("/" = mesmo músico); `3[1.2.ci]` = três músicos, o 3º só toca corne-inglês ("." = músicos diferentes). `2+1(ci)` e `3(2ob,ci)` viram `3[1.2.ci]`.
+- **Metais:** o trombone-baixo conta com os trombones (`3+1(tbn bx)` → `4[1.2.3.tbn-bx]`); as cornetas ficam com os trompetes dentro dos colchetes (`4[1.2.cnt.cnt]`); na busca, só os números contam como trompetes.
+- **Percussão:** o número depois de `timp+` é a quantidade de partes de percussão cavadas na partitura. A linha `perc:` lista todos os instrumentos de percussão pedidos, com a mesma lógica das madeiras: "." separa partes, "/" junta instrumentos tocados pela mesma parte. Ex.: duas partes, uma de bombo e outra de prato e triângulo → `timp+2` e `perc: bombo, prato/triângulo` (instrumentos por extenso, vírgula entre partes, barra para o mesmo músico). Regras de abreviatura em `docs/abreviaturas-abm.md`.
+- **Só cordas:** a fórmula fica apenas `cordas` (a ficha já diz "orquestra de cordas"), a menos que haja sopros opcionais.
+- **Ordem, como no Daniels:** solistas, coro, orquestra, cada um numa linha (`violino solo`, `coro SATB`, depois a fórmula; sempre o instrumento primeiro e depois "solo"). A obra recebe também a marca "tem solista"/"tem coro".
+- **Colchetes:** divisão dos naipes sempre com `[ ]`, nunca `( )`.
+- **Ordem da orquestra:** madeiras — metais — timp/perc — harpa e teclados — cordas; separador sempre `—`.
+- **Revisão:** as fórmulas duvidosas foram marcadas na planilha "Brasil Orquestral – base de dados (Claude)", aba "Base de Dados", coluna AI ("Revisão da fórmula – padrão Daniels"), com o motivo de cada uma: 101 linhas. A marca amarela some quando o texto da célula é apagado.
+- **Prévia:** aba "Prévia Daniels (site)" da mesma planilha, com a fórmula de hoje e a nova de cada obra do site.

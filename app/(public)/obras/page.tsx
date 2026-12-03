@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { createClient } from "@/lib/supabase/server";
+import { WorkTitle } from "@/components/catalog/work-title";
 
 type WorkRow = {
   id: string;
@@ -69,7 +70,7 @@ export default async function WorksPage() {
           {works.map((work) => (
             <Link href={`/obras/${work.slug}`} key={work.id}>
               <Card className="transition-colors hover:border-[var(--border-strong)]">
-                <h2 className="text-xl font-normal">{work.display_title}</h2>
+                <h2 className="text-xl font-normal"><WorkTitle title={work.display_title} /></h2>
                 <p className="mt-1 text-sm text-[var(--muted-foreground)]">
                   {composerName(work.composers)} · {work.composition_year_start ?? "s/d"} ·{" "}
                   {work.formation_type ?? "formação não informada"}
