@@ -47,7 +47,7 @@ Fonte: lista "Abreviaturas", p. 8 do catálogo em PDF hospedado em promus.musica
 
 ## Como usar nas fórmulas (decidido pelo Thiago em 03/12/2026)
 
-- Na fórmula, as abreviaturas vão **sem o ponto final e em minúsculas**, como no Daniels (ex.: Daniels `2 3[1.2.Eh] 2 2 — 4 2 3 1 — tmp+1 — hp — str`). Os pontos internos ficam: `cl.bx`, `tbn.bx`.
+- Na fórmula, as abreviaturas vão **sem o ponto final e em minúsculas**, como no Daniels (ex.: Daniels `2 3[1.2.Eh] 2 2 — 4 2 3 1 — tmp+1 — hp — str`). Abreviaturas compostas usam hífen no lugar do ponto interno: `cl-bx`, `tbn-bx` (ex.: `4[1.2.cl-bx.cl-bx]`). Tímpanos é `timp` e as cordas são `cordas`, tudo em minúsculas.
 - **Percussão:** na linha `perc:` os instrumentos vão **pelo nome, sem abreviatura**, porque alguns instrumentos brasileiros seriam difíceis de entender abreviados. Ex.: `perc: bombo, prato/triângulo`.
 - **Oficleide e cimbasso:** a parte é tocada pela tuba. Na fórmula, a tuba leva `*` (ex.: `4 2 3 1*`), e as Observações da obra explicam: "*originalmente, parte de oficleide" (ou "de cimbasso").
 
@@ -56,11 +56,13 @@ Fonte: lista "Abreviaturas", p. 8 do catálogo em PDF hospedado em promus.musica
 | Hoje | Nova |
 | --- | --- |
 | pic | picc |
-| clb, cln | cl.bx |
+| timp, tmp, tp | timp |
+| str, Cordas | cordas |
+| clb, cln | cl-bx |
 | cfg | cfg |
 | ci | ci |
 | cornet | cnt |
-| tbn bx | tbn.bx |
+| tbn bx | tbn-bx |
 | ofc, cimbasso | tuba com `*` + observação |
 | cel | cel |
 | org | org |
