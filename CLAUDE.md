@@ -14,3 +14,7 @@ Quando o Thiago pedir para publicar, faça tudo, sem pedir comandos a ele:
    - `POST https://coolify.agenciab16.com.br/api/v1/deploy` com `{"uuid":"y14mhnt5l4w78nflg4uu45i9","force":false}`. O token fica salvo como segredo de rede do ambiente e o proxy o injeta. Nunca peça o token nem o grave em arquivo.
    - Acompanhe `GET /api/v1/deployments/<deployment_uuid>` até `finished` ou `failed`. Um build leva de 10 a 15 minutos. Se falhar, leia os registros, corrija e publique de novo.
 5. Confirme que o commit publicado é o da `main` e diga ao Thiago o que mudou no ar.
+
+## Regras de conteúdo combinadas com o Thiago
+
+- **Nunca oferecer filtro ou opção "com cordas / sem cordas".** Repertório orquestral tem cordas, sempre. As cordas aparecem só como "cordas" na fórmula e "Cordas" na lista de instrumentos.

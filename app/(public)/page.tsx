@@ -2,6 +2,9 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth/session";
 import { Button } from "@/components/ui/button";
 
+// A chamada "Ainda não tem cadastro?" depende de quem está vendo a página.
+export const dynamic = "force-dynamic";
+
 const introVideo = "https://player.vimeo.com/video/1247836653?h=e53ef1da29&dnt=1";
 
 const introduction = [
