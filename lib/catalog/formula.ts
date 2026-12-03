@@ -91,6 +91,26 @@ export function formulaInstruments(formula: string | null | undefined): FormulaI
     if (!other || !otherNames[other[2]]) return null;
     rows.push({ name: otherNames[other[2]], quantity: other[2] === "cordas" ? null : Number(other[1] || 1) });
   }
-  if (percussion && !rows.some(row => row.name === "Percussão")) return null;
-  return rows;
+  // A "perc:" line without timp+N still names the instruments; the number of players stays open.
+  if (percussion && !rows.some(row => row.name === "Percussão")) {
+    const timpaniIndex = rows.findIndex(row => row.name === "Tímpanos");
+    rows.splice(timpaniIndex === -1 ? rows.length : timpaniIndex + 1, 0, { name: "Percussão", quantity: null, detail: percussion });
+  }
+  return scoreOrder(rows);
+}
+
+// Auxiliary instruments stay with their section, in score order: the bass trombone comes
+// after the trombones and before the tuba, even when an old formula wrote it next to the tuba.
+const sectionOf: Record<string, number> = {
+  Flauta: 0, Piccolo: 0, "Flauta em Sol": 0, Oboé: 1, "Corne-inglês": 1,
+  Clarineta: 2, Requinta: 2, "Clarineta baixo": 2, "Saxofone alto": 2, "Saxofone tenor": 2, "Saxofone barítono": 2,
+  Fagote: 3, Contrafagote: 3, Trompa: 4, Trompete: 5, Cornet: 5, Trombone: 6, "Trombone-baixo": 6, Tuba: 7, "Tuba contrabaixo": 7,
+};
+
+function scoreOrder(rows: FormulaInstrument[]) {
+  const winds = rows.filter(row => row.name in sectionOf);
+  if (winds.length < 2) return rows;
+  const sorted = winds.map((row, index) => ({ row, index })).sort((a, b) => sectionOf[a.row.name] - sectionOf[b.row.name] || a.index - b.index).map(item => item.row);
+  let next = 0;
+  return rows.map(row => (row.name in sectionOf ? sorted[next++] : row));
 }

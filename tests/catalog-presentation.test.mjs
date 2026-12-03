@@ -135,3 +135,14 @@ test('formula lists the instruments it describes, with strings as cordas', () =>
   assert.equal(formulaInstruments('2[1.2.cfg] 2 2 2 — 4 2 3 1 — timp — cordas'), null);
   assert.equal(formulaInstruments(null), null);
 });
+test('bass trombone stays before the tuba and a perc line always shows under the formula', () => {
+  const { formulaInstruments } = load('../lib/catalog/formula.ts', { '@/lib/catalog/options': load('../lib/catalog/options.ts') });
+  const hosanna = formulaInstruments('2 2 2 2 — 4 3 3 1+1(tbn-bx) — timp — hp — cordas');
+  assert.deepEqual(hosanna.map(row => row.name).filter(name => /Trombone|Tuba/.test(name)), ['Trombone', 'Trombone-baixo', 'Tuba']);
+  const cauchemar = formulaInstruments('2 2 2 2 — 4 2 3 1 — timp+1 — hp — cordas\nperc: prato');
+  assert.deepEqual(cauchemar.find(row => row.name === 'Percussão'), { name: 'Percussão', quantity: 1, detail: 'prato' });
+  const comala = formulaInstruments('3 2 2 2 — 4 2 3 1 — timp — 2hp — cordas\nperc: prats, bomb');
+  const names = comala.map(row => row.name);
+  assert.equal(names.indexOf('Percussão'), names.indexOf('Tímpanos') + 1);
+  assert.deepEqual(comala.find(row => row.name === 'Percussão'), { name: 'Percussão', quantity: null, detail: 'prato, bombo' });
+});
