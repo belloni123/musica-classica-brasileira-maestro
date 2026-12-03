@@ -8,7 +8,10 @@ import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/server";
-import { hasInstrumentationCriteria, instrumentationCriteria, quantityOperators, searchInstruments } from "@/lib/catalog/instrumentation";
+import { hasInstrumentationCriteria, instrumentationCriteria, quantityMode, quantityModes, searchInstrumentGroups, searchInstrumentLabels, searchInstruments } from "@/lib/catalog/instrumentation";
+import { OrchestraInput } from "@/components/search/orchestra-input";
+import { FilterTags } from "@/components/search/filter-tags";
+import { filterTags } from "@/lib/catalog/filter-tags";
 import { brazilianStates, composerBirthplace, sortComposers } from "@/lib/catalog/composers";
 import { brazilianRegions, orchestraTypes, compositionYearLabel } from "@/lib/catalog/options";
 
@@ -63,13 +66,13 @@ function composerName(value: WorkResult["composers"]) {
 
 function hasAnySearch(params: Record<string, string | undefined>) {
   // Operators always arrive with the form; only a quantity makes them a criterion.
-  return Object.entries(params).filter(([key]) => key !== "pagina" && !key.startsWith("op_")).some(([, value]) => cleanText(value).length > 0 || isChecked(value));
+  return Object.entries(params).filter(([key]) => key !== "pagina" && key !== "modo" && !key.startsWith("op_")).some(([, value]) => cleanText(value).length > 0 || isChecked(value));
 }
 
 /** Only composer fields filled in: the search answers with composers, not with their works. */
 function isComposerOnlySearch(params: Record<string, string | undefined>) {
   const filled = Object.entries(params)
-    .filter(([key]) => key !== "pagina" && !key.startsWith("op_"))
+    .filter(([key]) => key !== "pagina" && key !== "modo" && !key.startsWith("op_"))
     .filter(([, value]) => cleanText(value).length > 0 || isChecked(value))
     .map(([key]) => key);
   return filled.length > 0 && filled.every(key => composerKeys.includes(key));
@@ -210,6 +213,10 @@ async function runAdvancedSearch(params: Record<string, string | undefined>) {
   }
 }
 
+function instrumentationFilled(params: Record<string, string | undefined>) {
+  return searchInstruments.some(instrument => Boolean(params[`qtd_${instrument.key}`]?.trim()));
+}
+
 function value(params: Record<string, string | undefined>, key: string) {
   return params[key] ?? "";
 }
@@ -334,21 +341,30 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
             </label>
           </details>
 
-          <details className="bg-[var(--panel-blue)] p-3">
+          <details className="bg-[var(--panel-blue)] p-3" open={instrumentationFilled(params)}>
             <summary className="cursor-pointer text-sm font-semibold">Instrumentação</summary>
-            <p className="mt-3 text-xs leading-5">Escolha a condição e o número para cada instrumento. Campos vazios não filtram. A busca mostra apenas obras cuja quantidade cadastrada atende exatamente à condição; obras sem instrumentação cadastrada ficam de fora.</p>
-            <div className="mt-3 grid gap-2 text-sm">
-              {searchInstruments.map(instrument => <fieldset className="grid grid-cols-[1fr_8rem_5rem] items-center gap-2" key={instrument.key}>
-                <legend className="sr-only">{instrument.label}</legend>
-                <span>{instrument.label}</span>
-                <select aria-label={`Condição para ${instrument.label}`} className="h-10 rounded-sm border border-[var(--border)] bg-white px-2"
-                  data-reset-value="igual" name={`op_${instrument.key}`} defaultValue={value(params, `op_${instrument.key}`) || "igual"}>
-                  {quantityOperators.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-                </select>
-                <Input aria-label={`Quantidade de ${instrument.label}`} className="rounded-sm bg-white" type="number" min={0} max={1000} step={1}
-                  placeholder="—" name={`qtd_${instrument.key}`} defaultValue={value(params, `qtd_${instrument.key}`)} />
-              </fieldset>)}
+            <fieldset className="mt-3 grid gap-1 text-sm">
+              <legend className="mb-1 font-medium">Buscar obras com:</legend>
+              {quantityModes.map(mode => <label className="flex items-center gap-2" key={mode.value}>
+                <input data-reset-checked={mode.value === "exato" ? "" : undefined} defaultChecked={quantityMode(params.modo) === mode.value} name="modo" type="radio" value={mode.value} />
+                {mode.label}
+              </label>)}
+            </fieldset>
+            <p className="mt-2 text-xs leading-5 text-[var(--muted-foreground)]">Campo vazio = qualquer quantidade.</p>
+            <div className="mt-3 grid gap-4 text-sm">
+              {searchInstrumentGroups.map(group => <div className="grid gap-2" key={group.label}>
+                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">{group.label}</p>
+                {group.keys.map(key => <label className="grid grid-cols-[1fr_5rem] items-center gap-2" key={key}>
+                  <span>{searchInstrumentLabels[key].label}</span>
+                  <Input aria-label={`Quantidade de ${searchInstrumentLabels[key].label}`} autoComplete="off" className="rounded-sm bg-white text-center"
+                    defaultValue={value(params, `qtd_${key}`)} inputMode="numeric" maxLength={9} name={`qtd_${key}`} />
+                </label>)}
+              </div>)}
             </div>
+            <p className="mt-3 text-xs leading-5 text-[var(--muted-foreground)]">
+              Também vale escrever uma faixa, como 2-4 (de 2 a 4), ou 2+ (2 ou mais). Obras sem instrumentação cadastrada ficam de fora.
+            </p>
+            <OrchestraInput />
           </details>
 
           <details className="bg-[var(--panel-blue)] p-3">
@@ -397,6 +413,7 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
 
         <div className="grid content-start gap-6">
 
+          {searched ? <FilterTags tags={filterTags("/busca-avancada", params)} /> : null}
           {error ? <Card className="text-sm text-[var(--muted-foreground)]">{error}</Card> : null}
           {error ? null : !searched ? (
             <EmptyState title="Escolha um ou mais critérios" />

@@ -13,7 +13,8 @@ export function clearFormFields(form: HTMLFormElement) {
       const hasReset = Array.from(element.options).some((option) => option.value === reset);
       element.value = hasReset ? reset : (element.options[0]?.value ?? "");
     } else if (element instanceof HTMLInputElement) {
-      if (element.type === "checkbox" || element.type === "radio") element.checked = false;
+      if (element.type === "checkbox") element.checked = false;
+      else if (element.type === "radio") element.checked = element.hasAttribute("data-reset-checked");
       else if (!["hidden", "submit", "button", "reset"].includes(element.type)) element.value = "";
     } else if (element instanceof HTMLTextAreaElement) {
       element.value = "";

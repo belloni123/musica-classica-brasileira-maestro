@@ -88,13 +88,47 @@ export function instrumentationCode(rows: InstrumentationRow[]) {
   return [quantities.slice(0, 4).join(" "), quantities.slice(4).join(" "), ...suffixes].join(" - ");
 }
 
-/** Instruments offered in the advanced search, each with an operator and a number. */
+/** Instruments offered in the advanced search (one quantity field each). Strings are never a filter. */
 export const searchInstruments = [
   ...orchestralInstruments,
   { key: "timpanos", name: "Tímpanos", label: "Tímpanos" },
   { key: "percussao", name: "Percussão", label: "Percussão" },
+  { key: "harpa", name: "Harpa", label: "Harpa" },
 ] as const;
+export type SearchInstrumentKey = (typeof searchInstruments)[number]["key"];
 
+/** Names shown in the search form (ABM). */
+export const searchInstrumentLabels: Record<SearchInstrumentKey, { label: string; one: string; many: string }> = {
+  flautas: { label: "Flautas", one: "flauta", many: "flautas" },
+  oboes: { label: "Oboés", one: "oboé", many: "oboés" },
+  clarinetes: { label: "Clarinetas", one: "clarineta", many: "clarinetas" },
+  fagotes: { label: "Fagotes", one: "fagote", many: "fagotes" },
+  trompas: { label: "Trompas", one: "trompa", many: "trompas" },
+  trompetes: { label: "Trompetes", one: "trompete", many: "trompetes" },
+  trombones: { label: "Trombones", one: "trombone", many: "trombones" },
+  tubas: { label: "Tubas", one: "tuba", many: "tubas" },
+  timpanos: { label: "Tímpanos (timpanistas)", one: "timpanista", many: "timpanistas" },
+  percussao: { label: "Percussão (músicos)", one: "percussionista", many: "percussionistas" },
+  harpa: { label: "Harpas", one: "harpa", many: "harpas" },
+};
+
+export const searchInstrumentGroups: { label: string; keys: SearchInstrumentKey[] }[] = [
+  { label: "Madeiras", keys: ["flautas", "oboes", "clarinetes", "fagotes"] },
+  { label: "Metais", keys: ["trompas", "trompetes", "trombones", "tubas"] },
+  { label: "Percussão e harpa", keys: ["timpanos", "percussao", "harpa"] },
+];
+
+export const quantityModes = [
+  { value: "exato", label: "exatamente estes números", short: "exatamente" },
+  { value: "maximo", label: "no máximo estes números", short: "no máximo" },
+  { value: "minimo", label: "pelo menos estes números", short: "pelo menos" },
+] as const;
+export type QuantityMode = (typeof quantityModes)[number]["value"];
+export function quantityMode(value: string | undefined): QuantityMode {
+  return quantityModes.find(mode => mode.value === value)?.value ?? "exato";
+}
+
+/** Operators of the database search (kept for links saved before the new form). */
 export const quantityOperators = [
   { value: "menor", label: "menor que" },
   { value: "igual", label: "igual a" },
@@ -104,17 +138,76 @@ export type QuantityOperator = (typeof quantityOperators)[number]["value"];
 export type InstrumentCriterion = { instrument: string; operator: QuantityOperator; quantity: number };
 export type InstrumentationCriteria = InstrumentCriterion[];
 
+const MAX_QUANTITY = 1000;
+const fieldError = "Nos instrumentos, use um número (2), uma faixa (2-4) ou um mínimo (2+), de 0 a 1000.";
+
+/**
+ * Reads one quantity field. "2" follows the chosen mode; "2-4" and "2+" are explicit
+ * and ignore the mode. Returns null when the field is empty (any quantity).
+ */
+export function quantityBounds(raw: string | undefined, mode: QuantityMode): [number, number] | null {
+  const text = raw?.trim() ?? "";
+  if (!text) return null;
+  let bounds: [number, number];
+  const single = text.match(/^(\d{1,4})$/);
+  const range = text.match(/^(\d{1,4})\s*(?:-|–|a|até)\s*(\d{1,4})$/i);
+  const atLeast = text.match(/^(\d{1,4})\s*\+$/);
+  if (single) {
+    const n = Number(single[1]);
+    bounds = mode === "maximo" ? [0, n] : mode === "minimo" ? [n, Infinity] : [n, n];
+  } else if (range) {
+    const a = Number(range[1]);
+    const b = Number(range[2]);
+    bounds = [Math.min(a, b), Math.max(a, b)];
+  } else if (atLeast) {
+    bounds = [Number(atLeast[1]), Infinity];
+  } else {
+    throw new Error(fieldError);
+  }
+  if (bounds[0] > MAX_QUANTITY || (bounds[1] !== Infinity && bounds[1] > MAX_QUANTITY)) throw new Error(fieldError);
+  return bounds;
+}
+
+function boundsCriteria(name: string, [low, high]: [number, number]): InstrumentationCriteria {
+  if (low === high) return [{ instrument: name, operator: "igual", quantity: low }];
+  const criteria: InstrumentationCriteria = [];
+  if (low > 0) criteria.push({ instrument: name, operator: "maior", quantity: low - 1 });
+  if (high !== Infinity) criteria.push({ instrument: name, operator: "menor", quantity: high + 1 });
+  return criteria;
+}
+
 export function instrumentationCriteria(params: Record<string, string | undefined>): InstrumentationCriteria {
   const criteria: InstrumentationCriteria = [];
+  const mode = quantityMode(params.modo);
   for (const instrument of searchInstruments) {
     const raw = params[`qtd_${instrument.key}`]?.trim();
     if (!raw) continue;
-    if (!/^\d+$/.test(raw) || Number(raw) > 1000) throw new Error("Informe quantidades inteiras de 0 a 1000 para os instrumentos.");
-    const operator = quantityOperators.find(option => option.value === params[`op_${instrument.key}`])?.value ?? "igual";
-    criteria.push({ instrument: instrument.name, operator, quantity: Number(raw) });
+    // Links saved with the old form carry one operator per instrument.
+    const legacy = params[`op_${instrument.key}`];
+    if ((legacy === "menor" || legacy === "maior") && /^\d+$/.test(raw)) {
+      if (Number(raw) > MAX_QUANTITY) throw new Error(fieldError);
+      criteria.push({ instrument: instrument.name, operator: legacy, quantity: Number(raw) });
+      continue;
+    }
+    const bounds = quantityBounds(raw, mode);
+    if (bounds) criteria.push(...boundsCriteria(instrument.name, bounds));
   }
   return criteria;
 }
+
+/** Short text for the filter tags above the results, e.g. "Flautas: no máximo 2". */
+export function describeQuantity(key: SearchInstrumentKey, raw: string, mode: QuantityMode) {
+  const names = searchInstrumentLabels[key];
+  const bounds = quantityBounds(raw, mode);
+  if (!bounds) return null;
+  const [low, high] = bounds;
+  const noun = (n: number) => (n === 1 ? names.one : names.many);
+  if (low === high) return low === 0 ? `sem ${names.many}` : `${low} ${noun(low)}`;
+  if (high === Infinity) return `${low} ou mais ${names.many}`;
+  if (low === 0) return high === 0 ? `sem ${names.many}` : `até ${high} ${noun(high)}`;
+  return `de ${low} a ${high} ${names.many}`;
+}
+
 export function hasInstrumentationCriteria(criteria: InstrumentationCriteria) {
   return criteria.length > 0;
 }
