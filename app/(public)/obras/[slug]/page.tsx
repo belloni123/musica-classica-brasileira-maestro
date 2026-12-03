@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/server";
 import { compositionYearLabel } from "@/lib/catalog/options";
 import { WorkTitle } from "@/components/catalog/work-title";
+import { formatDuration } from "@/lib/catalog/duration";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -49,7 +50,7 @@ export default async function PublicWorkPage({ params }: PageProps) {
         </div>
         {hasCompleteCatalogAccess(profile)
           ? <CatalogWorkDetails workId={work.id} durationMinutes={work.duration_minutes} formationType={work.formation_type} />
-          : <><Card><h2 className="text-2xl">Informações para performance</h2><dl className="mt-4 grid gap-3 text-sm"><div><dt>Duração</dt><dd>{work.duration_minutes != null ? `${work.duration_minutes} min` : "Não informada"}</dd></div><div><dt>Meio de execução</dt><dd>{work.formation_type ?? "Não informado"}</dd></div></dl></Card><ContentLock signedIn={Boolean(profile)} /></>}
+          : <><Card><h2 className="text-2xl">Informações para performance</h2><dl className="mt-4 grid gap-3 text-sm"><div><dt>Duração</dt><dd>{formatDuration(work.duration_minutes) ?? "Não informada"}</dd></div><div><dt>Meio de execução</dt><dd>{work.formation_type ?? "Não informado"}</dd></div></dl></Card><ContentLock signedIn={Boolean(profile)} /></>}
         <Link className="underline" href="/buscar">Voltar à pesquisa</Link>
       </div>
     );

@@ -19,6 +19,7 @@ const composer = load('../lib/validators/composer.ts');
 const { parseWorkFormData, parseChoirVoices } = load('../lib/validators/work.ts', {
   '@/lib/catalog/options': options,
   '@/lib/validators/composer': composer,
+  '@/lib/catalog/duration': load('../lib/catalog/duration.ts'),
 });
 
 test('composition year uses the available endpoint', () => {

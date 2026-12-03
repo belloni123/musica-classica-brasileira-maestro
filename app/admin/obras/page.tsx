@@ -16,6 +16,7 @@ import {
 } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { WorkTitle } from "@/components/catalog/work-title";
+import { formatDuration } from "@/lib/catalog/duration";
 
 const pageSize = 10;
 
@@ -169,7 +170,7 @@ export default async function AdminWorksPage({ searchParams }: PageProps) {
                       </td>
                       <td className="px-4 py-3">{composerName(work.composers)}</td>
                       <td className="px-4 py-3 text-[var(--muted-foreground)]">
-                        {[work.composition_year_start, work.formation_type, work.duration_minutes ? `${work.duration_minutes} min` : null]
+                        {[work.composition_year_start, work.formation_type, formatDuration(work.duration_minutes)]
                           .filter(Boolean)
                           .join(" · ") || "-"}
                       </td>

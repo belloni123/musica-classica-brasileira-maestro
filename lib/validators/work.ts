@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { composerReliabilityLevels } from "@/lib/validators/composer";
 import { choirVoices, orchestraTypes, portugueseInstrumentationText } from "@/lib/catalog/options";
+import { parseDuration } from "@/lib/catalog/duration";
 
 const optionalText = z
   .string()
@@ -19,11 +20,11 @@ const optionalInteger = z
   .transform((value) => (value.length > 0 ? Number(value) : null))
   .pipe(z.number().int().min(0).max(100000).nullable());
 
-const optionalDecimal = z
+const optionalDuration = z
   .string()
   .trim()
-  .transform((value) => (value.length > 0 ? Number(value) : null))
-  .pipe(z.number().min(0).max(100000).nullable());
+  .transform((value) => parseDuration(value))
+  .pipe(z.number({ message: "Informe a duração como 8'20\"." }).min(0).max(100000).nullable());
 
 const commaSeparatedList = z
   .string()
@@ -49,7 +50,7 @@ export const workFormSchema = z.object({
   opus: optionalText,
   catalog: optionalText,
   catalog_number: optionalText,
-  duration_minutes: optionalDecimal,
+  duration_minutes: optionalDuration,
   duration_minimum: optionalInteger,
   duration_maximum: optionalInteger,
   formation_type: z.union([z.enum(orchestraTypes), z.literal("")]).transform(value => value || null),

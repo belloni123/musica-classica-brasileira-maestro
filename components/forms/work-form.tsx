@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ChoirVoiceFields } from "@/components/forms/choir-voice-fields";
 import { orchestraTypes } from "@/lib/catalog/options";
+import { formatDuration } from "@/lib/catalog/duration";
 
 export type WorkSaveFeedback = { message: string } | null;
 
@@ -79,8 +80,7 @@ export function WorkForm({ action, composers, submitLabel, work, choirVoices = [
       <label className="grid gap-2 text-sm font-medium">
         Duração
         <span className="flex items-center gap-2">
-          <Input defaultValue={work?.duration_minutes ?? ""} min={0} name="duration_minutes" step="0.01" type="number" />
-          <span>min</span>
+          <Input defaultValue={formatDuration(work?.duration_minutes, { roundUp: false }) ?? ""} name="duration_minutes" placeholder={"8'20\""} type="text" />
         </span>
       </label>
       <label className="grid gap-2 text-sm font-medium">
