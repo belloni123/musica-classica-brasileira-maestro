@@ -23,6 +23,8 @@ Registradas em 02/12/2026. Ao retomar, leia esta lista, confirme com o Thiago e 
    3. Marcar as duvidosas (ex.: "3(pic)") como **"a revisar"** e mostrar essa lista no painel.
    4. O Thiago revisa e corrige pelo painel, uma obra por vez. Ao salvar, a marca some.
    5. Fazer os números da busca por instrumentação serem atualizados a partir da fórmula salva, para não corrigir em dois lugares.
+
+   **Situação em 03/12/2026:** os passos 1 a 4 estão no ar. 82 fórmulas da prévia foram gravadas, com cópia em `catalog_private.backup_20261203_daniels`. As outras 22 mantêm a fórmula antiga e aparecem no painel (Obras → "Só fórmulas a revisar") com o motivo: Hosanna (dúvida dos fagotes) e mais 21 em amarelo. O campo "Fórmula de instrumentação" agora está no formulário da obra; ao salvar, a marca some. Também entraram o itálico nos títulos com `*...*` (Fosca, Il Guarany, O Contratador dos Diamantes) e "prato" como padrão. Falta o passo 5.
 10. **Login e cadastro (período de testes, sem assinatura):**
     - cadastro livre: o "Ainda não tem acesso? Clique aqui." do aviso de login leva a um cadastro simples;
     - quem se cadastra recebe acesso completo durante os testes;

@@ -6,6 +6,7 @@ import { ContentLock } from "@/components/ui/content-lock";
 import { Card } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/server";
 import { compositionYearLabel } from "@/lib/catalog/options";
+import { WorkTitle } from "@/components/catalog/work-title";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -40,7 +41,7 @@ export default async function PublicWorkPage({ params }: PageProps) {
         <div className="max-w-3xl">
           <p className="mb-3 text-sm text-[var(--accent)]">Obra</p>
           <h1 className="text-3xl font-semibold leading-tight text-[var(--foreground-strong)] sm:text-4xl md:text-5xl">
-            {work.display_title}
+            <WorkTitle title={work.display_title} />
           </h1>
           <p className="mt-4 text-lg text-[var(--muted-foreground)]">
             {composerName(work.composers)} · {compositionYearLabel(work.composition_year_start, work.composition_year_end, work.composition_date_text)}

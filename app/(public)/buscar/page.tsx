@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 
 import { SearchPagination } from "@/components/ui/search-pagination";
 import { cleanText as sanitizeSearchQuery, searchPattern, pageNumber } from "@/lib/search/input";
+import { WorkTitle } from "@/components/catalog/work-title";
 
 type SearchPageProps = {
   searchParams: Promise<{
@@ -191,7 +192,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               works.slice(0, SEARCH_RESULT_LIMIT).map((work) => (
                 <Link href={`/obras/${work.slug}`} key={work.id}>
                   <Card className="transition-colors hover:border-[var(--border-strong)]">
-                    <h3 className="text-xl font-normal">{work.display_title}</h3>
+                    <h3 className="text-xl font-normal"><WorkTitle title={work.display_title} /></h3>
                     <p className="mt-1 text-sm text-[var(--muted-foreground)]">
                       {composerName(work.composers)} · {work.composition_year_start ?? "s/d"} ·{" "}
                       {work.formation_type ?? "formação não informada"}

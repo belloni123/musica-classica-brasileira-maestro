@@ -11,6 +11,7 @@ import { AdminNav } from "@/components/layout/admin-nav";
 import { AdminPageHeader } from "@/components/layout/admin-page-header";
 import { Button } from "@/components/ui/button";
 import { requireEditorialWriteAccess } from "@/lib/auth/session";
+import { plainTitle } from "@/lib/catalog/titles";
 import { createClient } from "@/lib/supabase/server";
 
 type PageProps = {
@@ -91,7 +92,7 @@ export default async function EditWorkPage({ params }: PageProps) {
       <section className="grid flex-1 gap-6">
         <AdminPageHeader
           title="Editar obra"
-          description={`${work.display_title} · ${work.publication_status}`}
+          description={`${plainTitle(work.display_title)} · ${work.publication_status}`}
           action={
             <div className="flex flex-wrap gap-2">
               <form action={publishAction}>

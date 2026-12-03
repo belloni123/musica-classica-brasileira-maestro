@@ -12,6 +12,7 @@ import { brazilianRegions, orchestraTypes, compositionYearLabel } from "@/lib/ca
 
 import { SearchPagination } from "@/components/ui/search-pagination";
 import { cleanText, cleanNumber, searchPattern, validateSearchRanges, pageNumber } from "@/lib/search/input";
+import { WorkTitle } from "@/components/catalog/work-title";
 
 type AdvancedSearchPageProps = {
   searchParams: Promise<Record<string, string | undefined>>;
@@ -343,7 +344,7 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
               {works.slice(0, RESULT_LIMIT).map((work) => (
                 <Link href={`/obras/${work.slug}`} key={work.id}>
                   <Card className="transition-colors hover:border-[var(--border-strong)]">
-                    <h3 className="text-xl font-normal">{work.display_title}</h3>
+                    <h3 className="text-xl font-normal"><WorkTitle title={work.display_title} /></h3>
                     <p className="mt-1 text-sm text-[var(--muted-foreground)]">
                       {composerName(work.composers)} · {compositionYearLabel(work.composition_year_start, work.composition_year_end)} ·{" "}
                       {work.duration_minutes ? `${work.duration_minutes} min` : "duração não informada"}

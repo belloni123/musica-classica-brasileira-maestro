@@ -13,10 +13,26 @@ export function compositionYearLabel(start?: number | null, end?: number | null,
   return String(start ?? end ?? (text?.trim() || "s/d"));
 }
 
-/** Formula abbreviations used by the platform: "Cordas" (never "str") and "timp" (never "tmp" or "tp"). */
+const word = (pattern: string) => new RegExp(`(?<![\\p{L}\\d-])(?:${pattern})(?![\\p{L}\\d-])`, "giu");
+
+/**
+ * Normalizes an instrumentation formula to the platform's Daniels-style rules (docs/abreviaturas-abm.md):
+ * lowercase "cordas" and "timp", hyphenated compound abbreviations, " — " between groups and
+ * square brackets for section division (never parentheses when the content is already split).
+ */
 export function portugueseInstrumentationText<T extends string | null>(value: T): T {
   if (value === null) return value;
   return value
-    .replace(/(?<![\p{L}\d])str(?![\p{L}\d])/giu, "Cordas")
-    .replace(/(?<![\p{L}\d])(?:tmp|tp|timp)(?![\p{L}\d])/giu, "timp") as T;
+    .replace(/\r\n?/g, "\n")
+    .replace(word("str|cordas"), "cordas")
+    .replace(word("tmp|tp|timp"), "timp")
+    .replace(word("pic|picc"), "picc")
+    .replace(word("clb|cln|cl[ .]bx|clarone"), "cl-bx")
+    .replace(word("tbn[ .]bx"), "tbn-bx")
+    .replace(word("eh"), "ci")
+    .replace(word("cornet"), "cnt")
+    .replace(word("pratos"), "prato")
+    .replace(/(?<=\S) - (?=\S)/g, " — ")
+    .replace(/(\d)\(([^()\s]*[./][^()\s]*)\)/g, "$1[$2]")
+    .replace(/^perc\.?\s*:\s*/gimu, "perc: ") as T;
 }

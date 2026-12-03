@@ -24,6 +24,8 @@ export type WorkFormData = {
   has_choir?: boolean | null;
   main_source?: string | null;
   performance_notes?: string | null;
+  instrumentation_text?: string | null;
+  instrumentation_review?: string | null;
   slug?: string | null;
 };
 
@@ -100,6 +102,19 @@ export function WorkForm({ action, composers, submitLabel, work, choirVoices = [
         </select>
       </label>
       <ChoirVoiceFields hasChoir={work?.has_choir} selectedVoices={choirVoices} />
+      <label className="grid gap-2 text-sm font-medium">
+        Fórmula de instrumentação
+        {work?.instrumentation_review && <span className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-normal text-amber-900" role="note">
+          <strong>A revisar:</strong> {work.instrumentation_review} A marca some quando você salvar a obra.
+        </span>}
+        <textarea
+          className="min-h-24 rounded-md border border-[var(--border)] bg-white px-3 py-2 font-mono text-sm"
+          defaultValue={work?.instrumentation_text ?? ""}
+          name="instrumentation_text"
+          placeholder={"violino solo\n2[1.picc] 2 2 2 — 4 2 3 1 — timp+2 — hp — cordas\nperc: bombo, prato"}
+        />
+        <span className="text-xs font-normal text-[var(--muted-foreground)]">Solistas e coro em linhas acima da fórmula; a linha &quot;perc:&quot; abaixo. Regras em docs/abreviaturas-abm.md.</span>
+      </label>
       <label className="grid gap-2 text-sm font-medium">
         Observações
         <textarea

@@ -88,11 +88,24 @@ test('blank quantity is no filter; invalid numbers and operators are handled', (
   assert.deepEqual(instrumentationCriteria({qtd_flautas:'2',op_flautas:'xyz'}), [{instrument:'Flauta',operator:'igual',quantity:2}]);
   for(const value of ['-1','2.5','abc','1001']) assert.throws(() => instrumentationCriteria({qtd_flautas:value}));
 });
-test('instrumentation formula uses Cordas and timp, never str, tmp or tp', () => {
-  const { portugueseInstrumentationText } = load('../lib/catalog/options.ts');
-  assert.equal(portugueseInstrumentationText('3(pic) 2 2 2 — 4 2 3 1 — tmp+1(prat) — str'), '3(pic) 2 2 2 — 4 2 3 1 — timp+1(prat) — Cordas');
-  assert.equal(portugueseInstrumentationText('2 2 2 2 — tp — Timp — perc'), '2 2 2 2 — timp — timp — perc');
-  assert.equal(portugueseInstrumentationText('2 2 2 2 - Str'), '2 2 2 2 - Cordas');
-  assert.equal(portugueseInstrumentationText('strings, estrela, str.'), 'strings, estrela, Cordas.');
-  assert.equal(portugueseInstrumentationText(null), null);
+test('instrumentation formula follows the Daniels rules: cordas, timp, hyphens and brackets', () => {
+  const { portugueseInstrumentationText: f } = load('../lib/catalog/options.ts');
+  assert.equal(f('3(pic) 2 2 2 — 4 2 3 1 — tmp+1 — str'), '3(picc) 2 2 2 — 4 2 3 1 — timp+1 — cordas');
+  assert.equal(f('2 2 2 2 — tp — Timp — perc'), '2 2 2 2 — timp — timp — perc');
+  assert.equal(f('2 2 2 2 - Str'), '2 2 2 2 — cordas');
+  assert.equal(f('strings, estrela, str.'), 'strings, estrela, cordas.');
+  assert.equal(f('3(1.2.picc) 2 3(1.2.clb) 2 — 4 2 4[1.2.3.tbn bx] 1 — timp+2 — Cordas\nperc.: pratos/bombo'),
+    '3[1.2.picc] 2 3[1.2.cl-bx] 2 — 4 2 4[1.2.3.tbn-bx] 1 — timp+2 — cordas\nperc: prato/bombo');
+  assert.equal(f('2 3[1.2.Eh] 2 2 — 4 4[1.2.cornet.cornet] 3 1 — timp — cordas'), '2 3[1.2.ci] 2 2 — 4 4[1.2.cnt.cnt] 3 1 — timp — cordas');
+  assert.equal(f('violino solo\r\n2 2 2 2 — 2 0 0 0 — cordas'), 'violino solo\n2 2 2 2 — 2 0 0 0 — cordas');
+  assert.equal(f('perc: caixa clara, tam-tam'), 'perc: caixa clara, tam-tam');
+  assert.equal(f(null), null);
+});
+test('titles mark larger works in italics with asterisks', () => {
+  const { titleParts, plainTitle } = load('../lib/catalog/titles.ts');
+  assert.deepEqual(titleParts('Sinfonia (de *Il Guarany*)'), [{ text: 'Sinfonia (de ', italic: false }, { text: 'Il Guarany', italic: true }, { text: ')', italic: false }]);
+  assert.equal(plainTitle('Cantigas e danças dos negros (de *O Contratador dos Diamantes*)'), 'Cantigas e danças dos negros (de O Contratador dos Diamantes)');
+  assert.equal(plainTitle('Serenata'), 'Serenata');
+  assert.equal(plainTitle('5 * 3'), '5  3');
+  assert.deepEqual(titleParts(null), []);
 });

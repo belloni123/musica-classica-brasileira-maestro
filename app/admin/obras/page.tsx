@@ -15,11 +15,12 @@ import {
   requireAdminAccess,
 } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
+import { WorkTitle } from "@/components/catalog/work-title";
 
 const pageSize = 10;
 
 type PageProps = {
-  searchParams: Promise<{ q?: string; page?: string }>;
+  searchParams: Promise<{ q?: string; page?: string; revisar?: string }>;
 };
 
 type WorkRow = {
@@ -34,14 +35,22 @@ type WorkRow = {
   composers: { display_name: string } | Array<{ display_name: string }> | null;
 };
 
-function buildHref(query: string, page: number) {
+function buildHref(query: string, page: number, reviewOnly = false) {
   const params = new URLSearchParams();
   if (query) params.set("q", query);
+  if (reviewOnly) params.set("revisar", "1");
   params.set("page", String(page));
   return `/admin/obras?${params.toString()}`;
 }
 
-async function fetchWorks(query: string, page: number) {
+async function fetchInstrumentationReviews() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("list_instrumentation_reviews");
+  if (error) return new Map<string, string>();
+  return new Map(((data ?? []) as Array<{ work_id: string; note: string }>).map(row => [row.work_id, row.note]));
+}
+
+async function fetchWorks(query: string, page: number, onlyIds: string[] | null) {
   try {
     const supabase = await createClient();
     const from = (page - 1) * pageSize;
@@ -54,6 +63,8 @@ async function fetchWorks(query: string, page: number) {
       )
       .order("updated_at", { ascending: false })
       .range(from, to);
+
+    if (onlyIds) request = request.in("id", onlyIds.length ? onlyIds : ["00000000-0000-0000-0000-000000000000"]);
 
     if (query) {
       const cleaned = query.replace(/[,()]/g, " ").trim();
@@ -87,7 +98,9 @@ export default async function AdminWorksPage({ searchParams }: PageProps) {
   const currentPage = Math.max(Number(params.page ?? "1") || 1, 1);
   const profile = await getCurrentProfile();
   const canWrite = hasEditorialWriteAccess(profile);
-  const { works, total, error } = await fetchWorks(query, currentPage);
+  const reviewOnly = params.revisar === "1";
+  const reviews = await fetchInstrumentationReviews();
+  const { works, total, error } = await fetchWorks(query, currentPage, reviewOnly ? [...reviews.keys()] : null);
 
   return (
     <>
@@ -113,6 +126,10 @@ export default async function AdminWorksPage({ searchParams }: PageProps) {
             <label className="grid flex-1 gap-2 text-sm font-medium">
               Buscar
               <Input defaultValue={query} name="q" placeholder="Título ou slug" />
+            </label>
+            <label className="flex items-center gap-2 self-end pb-2 text-sm">
+              <input defaultChecked={reviewOnly} name="revisar" type="checkbox" value="1" />
+              Só fórmulas a revisar ({reviews.size})
             </label>
             <div className="flex items-end">
               <Button type="submit" variant="secondary">
@@ -146,8 +163,9 @@ export default async function AdminWorksPage({ searchParams }: PageProps) {
                   return (
                     <tr className="border-t border-[var(--border)]" key={work.id}>
                       <td className="px-4 py-3">
-                        <div className="font-medium">{work.display_title}</div>
+                        <div className="font-medium"><WorkTitle title={work.display_title} /></div>
                         <div className="text-xs text-[var(--muted-foreground)]">{work.slug}</div>
+                        {reviews.has(work.id) && <span className="mt-1 inline-block" title={reviews.get(work.id)}><Badge tone="warning">Fórmula a revisar</Badge></span>}
                       </td>
                       <td className="px-4 py-3">{composerName(work.composers)}</td>
                       <td className="px-4 py-3 text-[var(--muted-foreground)]">
@@ -195,7 +213,7 @@ export default async function AdminWorksPage({ searchParams }: PageProps) {
         )}
 
         <Pagination
-          buildHref={(page) => buildHref(query, page)}
+          buildHref={(page) => buildHref(query, page, reviewOnly)}
           currentPage={currentPage}
           pageSize={pageSize}
           totalItems={total}

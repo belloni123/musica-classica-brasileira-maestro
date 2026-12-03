@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { requireAuthenticatedUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
+import { WorkTitle } from "@/components/catalog/work-title";
 
 type FavoriteRow = {
   id: string;
@@ -76,7 +77,7 @@ export default async function FavoritesPage() {
             return (
               <div key={favorite.id}><Link href={`/obras/${work.slug}`}>
                 <Card className="transition-colors hover:border-[var(--primary)]">
-                  <h2 className="font-semibold">{work.display_title}</h2>
+                  <h2 className="font-semibold"><WorkTitle title={work.display_title} /></h2>
                   <p className="mt-1 text-sm text-[var(--muted-foreground)]">
                     {composerName(work.composers)}
                   </p>
