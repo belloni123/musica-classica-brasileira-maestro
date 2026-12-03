@@ -39,10 +39,11 @@ Registradas em 02/12/2026. Ao retomar, leia esta lista, confirme com o Thiago e 
 ## Regras da fórmula no padrão Daniels (combinadas em 03/12/2026)
 
 - **Dobramentos:** `2[1.2/pic]` = o 2º músico também toca flautim ("/" = mesmo músico); `3[1.2.ci]` = três músicos, o 3º só toca corne-inglês ("." = músicos diferentes). `2+1(ci)` e `3(2ob,ci)` viram `3[1.2.ci]`.
-- **Metais:** o trombone-baixo conta com os trombones (`3+1(tbn bx)` → `4[1.2.3.tbn-bx]`); as cornetas ficam à parte (`2+2 cnt`), para a busca não somá-las aos trompetes.
+- **Metais:** o trombone-baixo conta com os trombones (`3+1(tbn bx)` → `4[1.2.3.tbn-bx]`); as cornetas ficam com os trompetes dentro dos colchetes (`4[1.2.cnt.cnt]`); na busca, só os números contam como trompetes.
 - **Percussão:** o número depois de `timp+` é a quantidade de partes de percussão cavadas na partitura. A linha `perc:` lista todos os instrumentos de percussão pedidos, com a mesma lógica das madeiras: "." separa partes, "/" junta instrumentos tocados pela mesma parte. Ex.: duas partes, uma de bombo e outra de prato e triângulo → `timp+2` e `perc: bombo, prato/triângulo` (instrumentos por extenso, vírgula entre partes, barra para o mesmo músico). Regras de abreviatura em `docs/abreviaturas-abm.md`.
 - **Só cordas:** a fórmula fica apenas `cordas` (a ficha já diz "orquestra de cordas"), a menos que haja sopros opcionais.
-- **Ordem, como no Daniels:** solistas, coro, orquestra. Solista e coro saem da fórmula e vão para os campos próprios da obra.
+- **Ordem, como no Daniels:** solistas, coro, orquestra, cada um numa linha (`solo violino`, `coro SATB`, depois a fórmula). A obra recebe também a marca "tem solista"/"tem coro".
+- **Colchetes:** divisão dos naipes sempre com `[ ]`, nunca `( )`.
 - **Ordem da orquestra:** madeiras — metais — timp/perc — harpa e teclados — cordas; separador sempre `—`.
 - **Revisão:** as fórmulas duvidosas foram marcadas na planilha "Brasil Orquestral – base de dados (Claude)", aba "Base de Dados", coluna AI ("Revisão da fórmula – padrão Daniels"), com o motivo de cada uma: 101 linhas. A marca amarela some quando o texto da célula é apagado.
 - **Prévia:** aba "Prévia Daniels (site)" da mesma planilha, com a fórmula de hoje e a nova de cada obra do site.

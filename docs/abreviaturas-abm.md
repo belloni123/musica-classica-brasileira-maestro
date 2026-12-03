@@ -51,6 +51,15 @@ Fonte: lista "Abreviaturas", p. 8 do catálogo em PDF hospedado em promus.musica
 - **Percussão:** na linha `perc:` os instrumentos vão **pelo nome, sem abreviatura**, porque alguns instrumentos brasileiros seriam difíceis de entender abreviados. Ex.: `perc: bombo, prato/triângulo`.
 - **Oficleide e cimbasso:** a parte é tocada pela tuba. Na fórmula, a tuba leva `*` (ex.: `4 2 3 1*`), e as Observações da obra explicam: "*originalmente, parte de oficleide" (ou "de cimbasso").
 
+- **Divisão dos naipes sempre com colchetes `[ ]`, nunca com parênteses.** Ex.: `3[1.2/picc]`, `2[1.picc]`, `4[1.2.cnt.cnt]`. Parênteses das fórmulas antigas são convertidos.
+- **Cornetas:** ficam na coluna dos trompetes, dentro dos colchetes: `4[1.2.cnt.cnt]` (2 trompetes e 2 cornetas). Na busca, só os números contam como trompetes.
+- **Solistas e coro, como no Daniels:** linhas próprias acima da fórmula, nesta ordem: solistas, coro, orquestra. O solista vai por extenso: `solo violino`, `solo piano`; o coro, como `coro SATB`. A obra também recebe a marca "tem solista" ou "tem coro". Ex.:
+  ```
+  solo piano
+  2[1.picc] 2 2 2 — 2 2 0 0 — timp — cordas
+  ```
+- **Divisão das cordas**, quando importa, vai nas Observações, com as abreviaturas da ABM sem ponto: `cordas = vln 1.2.3, vla, vlc 1.2, cbx`.
+
 ## De-para das fórmulas atuais
 
 | Hoje | Nova |
