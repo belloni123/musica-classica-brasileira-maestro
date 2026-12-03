@@ -7,12 +7,21 @@ import {
   requireAuthenticatedUser,
 } from "@/lib/auth/session";
 import { roleLabels } from "@/lib/permissions/roles";
+import { getSiteText } from "@/lib/content/site-texts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
-export default async function AccountPage() {
+type AccountPageProps = {
+  searchParams: Promise<{ "bem-vindo"?: string }>;
+};
+
+const statusLabels: Record<string, string> = { active: "Ativa", blocked: "Bloqueada" };
+
+export default async function AccountPage({ searchParams }: AccountPageProps) {
   const user = await requireAuthenticatedUser();
+  const params = await searchParams;
+  const welcome = params["bem-vindo"] === "1" ? await getSiteText("welcome_message") : null;
   const profile = await getCurrentProfile();
   const canAccessCatalog = hasCompleteCatalogAccess(profile);
   const canAccessAdmin = hasEditorialAccess(profile);
@@ -25,6 +34,20 @@ export default async function AccountPage() {
           Seu acesso ao catálogo e às áreas internas da plataforma.
         </p>
       </div>
+      {welcome ? (
+        <Card className="border-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_6%,var(--surface))]" role="status">
+          <h2 className="text-xl font-semibold text-[var(--foreground-strong)]">Conta criada</h2>
+          <p className="mt-2 whitespace-pre-line text-sm leading-6">{welcome}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Button asChild size="sm">
+              <Link href="/buscar">Busca simples</Link>
+            </Button>
+            <Button asChild size="sm" variant="secondary">
+              <Link href="/busca-avancada">Busca avançada</Link>
+            </Button>
+          </div>
+        </Card>
+      ) : null}
       <Card>
         <dl className="grid gap-3 text-sm md:grid-cols-2">
           <div>
@@ -41,7 +64,7 @@ export default async function AccountPage() {
           </div>
           <div>
             <dt className="text-[var(--muted-foreground)]">Status</dt>
-            <dd>{profile?.status ?? "profile pendente"}</dd>
+            <dd>{profile?.status ? (statusLabels[profile.status] ?? profile.status) : "Perfil pendente"}</dd>
           </div>
         </dl>
         <div className="mt-5 flex flex-wrap gap-2">

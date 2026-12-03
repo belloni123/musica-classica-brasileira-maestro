@@ -6,6 +6,7 @@ import {
   FileClock,
   Gauge,
   Library,
+  MessageSquareText,
   Music2,
   Tags,
   Upload,
@@ -27,6 +28,7 @@ const adminItems = [
 
 const superAdminItems = [
   { href: "/admin/usuarios", label: "Usuários", icon: ClipboardList },
+  { href: "/admin/textos", label: "Textos do site", icon: MessageSquareText },
 ];
 
 export async function AdminNav() {

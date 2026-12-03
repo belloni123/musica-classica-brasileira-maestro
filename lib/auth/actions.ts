@@ -6,6 +6,8 @@ import { z } from "zod";
 import { enforceAuthRateLimit, keepMinimumAuthResponseTime } from "@/lib/security/auth-guards";
 import { isHoneypotFilled, normalizeEmail } from "@/lib/security/request";
 import { createClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { parseSignUpFormData, passwordRule, SELF_SIGN_UP_ROLE } from "@/lib/validators/sign-up";
 import { getCurrentProfile, hasEditorialAccess } from "@/lib/auth/session";
 import { publicEnv } from "@/lib/env";
 import { safeOAuthReturnPath } from "@/lib/integrations/oauth";
@@ -64,12 +66,66 @@ export async function signIn(formData: FormData) {
 
 export async function signUp(formData: FormData) {
   const startedAt = Date.now();
+  const failure = async (code: string): Promise<never> => {
+    await keepMinimumAuthResponseTime(startedAt);
+    redirect(`/cadastro?error=${code}`);
+  };
+
   if (isHoneypotFilled(formData)) {
     await keepMinimumAuthResponseTime(startedAt);
+    redirect("/entrar");
   }
 
+  const parsed = parseSignUpFormData(formData);
+  if (!parsed.success) {
+    const field = parsed.error.issues[0]?.path[0];
+    return failure(field === "confirmation" ? "confirmacao" : field === "password" ? "senha" : "validacao");
+  }
+  const input = parsed.data;
+
+  const rateLimit = await enforceAuthRateLimit("sign-up", input.email);
+  if (!rateLimit.allowed) return failure("limite");
+
+  let adminClient: ReturnType<typeof createSupabaseAdminClient>;
+  try {
+    adminClient = createSupabaseAdminClient();
+  } catch {
+    return failure("indisponivel");
+  }
+
+  // Sem confirmação de e-mail por enquanto: a conta já nasce confirmada.
+  const { data, error } = await adminClient.auth.admin.createUser({
+    email: input.email,
+    password: input.password,
+    email_confirm: true,
+    user_metadata: { full_name: input.fullName, signed_up_by: "self" },
+  });
+  if (error || !data.user) {
+    return failure(error?.status === 422 || /already/i.test(error?.message ?? "") ? "duplicado" : "indisponivel");
+  }
+
+  const { error: profileError } = await adminClient.from("profiles").upsert({
+    id: data.user.id,
+    email: input.email,
+    full_name: input.fullName,
+    role: SELF_SIGN_UP_ROLE,
+    status: "active",
+  });
+  if (profileError) {
+    await adminClient.auth.admin.deleteUser(data.user.id);
+    return failure("indisponivel");
+  }
+
+  const supabase = await createClient();
+  const { error: signInError } = await supabase.auth.signInWithPassword({
+    email: input.email,
+    password: input.password,
+  });
   await keepMinimumAuthResponseTime(startedAt);
-  redirect("/entrar?cadastro=admin");
+  if (signInError) redirect("/entrar?cadastro=criado");
+
+  revalidatePath("/", "layout");
+  redirect("/minha-conta?bem-vindo=1");
 }
 
 export async function signOut() {
@@ -115,7 +171,7 @@ export async function resetPassword(formData: FormData) {
 export async function updatePassword(formData: FormData) {
   const password = String(formData.get("password") ?? "");
   const confirmation = String(formData.get("confirmation") ?? "");
-  if (password !== confirmation || !z.string().min(10).max(128).regex(/[a-z]/).regex(/[A-Z]/).regex(/[0-9]/).safeParse(password).success) {
+  if (password !== confirmation || !passwordRule.safeParse(password).success) {
     redirect("/nova-senha?error=validacao");
   }
   const supabase = await createClient();

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SignInLinks } from "@/components/layout/sign-in-links";
 import { notFound } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { catalogResources, getCatalogResource } from "@/lib/catalog/resources";
@@ -64,9 +64,7 @@ export default async function ResourcePage({ params }: PageProps) {
           </h1>
           <p className="mt-2 text-sm text-[var(--muted-foreground)]">{resource.description}</p>
         </div>
-        <Link className="text-sm font-semibold text-[var(--catalog-blue)]" href="/entrar">
-          Entrar
-        </Link>
+        <SignInLinks />
       </div>
 
       <div className="grid gap-5">

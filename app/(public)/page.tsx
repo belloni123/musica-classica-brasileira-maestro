@@ -1,3 +1,7 @@
+import Link from "next/link";
+import { getCurrentUser } from "@/lib/auth/session";
+import { Button } from "@/components/ui/button";
+
 const introVideo = "https://player.vimeo.com/video/1247836653?h=e53ef1da29&dnt=1";
 
 const introduction = [
@@ -8,7 +12,8 @@ const introduction = [
   "Espera-se, assim, que a ferramenta possa contribuir tanto para a inclusão de novas obras quanto para a retomada de outras nas temporadas das orquestras.",
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const user = await getCurrentUser();
   return (
     <section aria-labelledby="apresentacao" className="mx-auto grid w-full max-w-4xl gap-8 pb-2">
       <div className="relative aspect-video w-full overflow-hidden bg-[var(--navy)]">
@@ -25,6 +30,24 @@ export default function HomePage() {
         <h1 className="font-serif text-[1.9rem] leading-tight" id="apresentacao">Sobre o Brasil Orquestral</h1>
         {introduction.map((paragraph) => <p key={paragraph.slice(0, 32)}>{paragraph}</p>)}
       </div>
+      {user ? null : (
+        <div className="flex flex-col gap-4 border border-[var(--border)] bg-[var(--panel-blue)] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-lg font-semibold text-[var(--foreground-strong)]">Ainda não tem cadastro?</h2>
+            <p className="mt-1 text-sm leading-6 text-[var(--muted-foreground)]">
+              Crie sua conta gratuita e veja todos os detalhes das obras.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <Button asChild>
+              <Link href="/cadastro">Criar conta</Link>
+            </Button>
+            <Button asChild variant="secondary">
+              <Link href="/entrar">Já tenho conta</Link>
+            </Button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

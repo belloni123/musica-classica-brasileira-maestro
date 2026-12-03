@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { SignInLinks } from "@/components/layout/sign-in-links";
+import { ClearSearchButton } from "@/components/search/clear-search-button";
 import { SaveSearch } from "@/components/catalog/save-search";
-import { RotateCcw, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -232,12 +234,10 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
             Combine critérios de programação, formação, período, duração e instrumentação.
           </p>
         </div>
-        <Link className="text-sm font-semibold text-[var(--catalog-blue)]" href="/entrar">
-          Entrar
-        </Link>
+        <SignInLinks />
       </div>
 
-      <form action="/busca-avancada" className="grid gap-6 lg:grid-cols-[360px_1fr]">
+      <form action="/busca-avancada" key={JSON.stringify(params)} className="grid gap-6 lg:grid-cols-[360px_1fr]">
         <div className="grid gap-2">
           <details className="bg-[var(--panel-blue)] p-3" open>
             <summary className="cursor-pointer text-sm font-semibold">Compositor, origem e datas</summary>
@@ -342,7 +342,7 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
                 <legend className="sr-only">{instrument.label}</legend>
                 <span>{instrument.label}</span>
                 <select aria-label={`Condição para ${instrument.label}`} className="h-10 rounded-sm border border-[var(--border)] bg-white px-2"
-                  name={`op_${instrument.key}`} defaultValue={value(params, `op_${instrument.key}`) || "igual"}>
+                  data-reset-value="igual" name={`op_${instrument.key}`} defaultValue={value(params, `op_${instrument.key}`) || "igual"}>
                   {quantityOperators.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
                 </select>
                 <Input aria-label={`Quantidade de ${instrument.label}`} className="rounded-sm bg-white" type="number" min={0} max={1000} step={1}
@@ -391,11 +391,7 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
               <Search size={19} aria-hidden="true" />
               Pesquisar
             </Button>
-            <Button asChild aria-label="Limpar" size="sm" variant="secondary">
-              <Link href="/busca-avancada">
-                <RotateCcw size={18} aria-hidden="true" />
-              </Link>
-            </Button>
+            <ClearSearchButton href="/busca-avancada" />
           </div>
         </div>
 

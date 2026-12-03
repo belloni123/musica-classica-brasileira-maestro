@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SignInLinks } from "@/components/layout/sign-in-links";
 import { Card } from "@/components/ui/card";
 import { catalogResources } from "@/lib/catalog/resources";
 
@@ -14,9 +15,7 @@ export default function ResourcesPage() {
             Páginas de apoio para busca, instrumentação, fontes e leitura dos registros.
           </p>
         </div>
-        <Link className="text-sm font-semibold text-[var(--catalog-blue)]" href="/entrar">
-          Entrar
-        </Link>
+        <SignInLinks />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
