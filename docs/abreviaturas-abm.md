@@ -45,22 +45,30 @@ Fonte: lista "Abreviaturas", p. 8 do catálogo em PDF hospedado em promus.musica
 | vib. | Vibrafone | vln. | Violino |
 | xil. | Xilofone | | |
 
+## Como usar nas fórmulas (decidido pelo Thiago em 03/12/2026)
+
+- Na fórmula, as abreviaturas vão **sem o ponto final e em minúsculas**, como no Daniels (ex.: Daniels `2 3[1.2.Eh] 2 2 — 4 2 3 1 — tmp+1 — hp — str`). Os pontos internos ficam: `cl.bx`, `tbn.bx`.
+- **Percussão:** na linha `perc:` os instrumentos vão **pelo nome, sem abreviatura**, porque alguns instrumentos brasileiros seriam difíceis de entender abreviados. Ex.: `perc: bombo, prato/triângulo`.
+- **Oficleide e cimbasso:** a parte é tocada pela tuba. Na fórmula, a tuba leva `*` (ex.: `4 2 3 1*`), e as Observações da obra explicam: "*originalmente, parte de oficleide" (ou "de cimbasso").
+
 ## De-para das fórmulas atuais
 
-| Hoje | ABM |
+| Hoje | Nova |
 | --- | --- |
-| pic | picc. |
-| clb | cl.bx. |
-| cfg | cfg. |
-| timp, tmp, tp | timp. |
-| perc | perc. |
-| hp | hp. |
-| bomb, bombo, gran cassa, bmb | bmb. |
-| prat, prats | pto. |
-| trg, trgl | trg. |
-| cx, cx cl | cx.cl. |
-| tamb | tamb. |
-| pf, pno | pno. |
-| vcl (solista) | vlc. |
-
-Sem abreviatura na tabela (aguardam definição do Thiago): corne-inglês (`ci`), corneta (`cornet`), oficleide (`ofc`), cimbasso, trombone-baixo (`tbn bx`), celesta (`cel`), órgão (`org`), harmônio, tamborim (`tbr`) e `cln`.
+| pic | picc |
+| clb, cln | cl.bx |
+| cfg | cfg |
+| ci | ci |
+| cornet | cnt |
+| tbn bx | tbn.bx |
+| ofc, cimbasso | tuba com `*` + observação |
+| cel | cel |
+| org | org |
+| harmonium | harm |
+| pf, pno | pno |
+| bomb, bmb, gran cassa | bombo (por extenso, na linha perc) |
+| prat, prats | prato |
+| trg, trgl | triângulo |
+| cx, cx cl | caixa clara |
+| tamb | tambor |
+| tbr | tamborim |
