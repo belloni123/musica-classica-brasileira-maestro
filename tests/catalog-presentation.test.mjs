@@ -109,3 +109,22 @@ test('titles mark larger works in italics with asterisks', () => {
   assert.equal(plainTitle('5 * 3'), '5  3');
   assert.deepEqual(titleParts(null), []);
 });
+test('durations show minutes and seconds rounded up to ten seconds', () => {
+  const { formatDuration } = load('../lib/catalog/duration.ts');
+  assert.deepEqual([8.18, 4.58, 8.67, 12.67, 2.5, 8, '3.83'].map(formatDuration), [`8'20"`, `4'40"`, `8'40"`, `12'40"`, `2'30"`, `8'`, `3'50"`]);
+  assert.equal(formatDuration(null), null);
+  assert.equal(formatDuration(9.99), `10'`);
+});
+test('formula lists the instruments it describes, with strings as cordas', () => {
+  const { formulaInstruments } = load('../lib/catalog/formula.ts');
+  const list = formulaInstruments('3[1.picc.picc] 2 2 2 — 4 4[1.2.cnt.cnt] 3 1 — timp+3 — hp — cordas\nperc: caixa clara, prato, bombo');
+  assert.deepEqual(list.map(row => `${row.name}:${row.quantity}`), ['Flauta:1','Piccolo:2','Oboé:2','Clarinete:2','Fagote:2','Trompa:4','Trompete:2','Cornet:2','Trombone:3','Tuba:1','Tímpanos:1','Percussão:3','Harpa:1','Cordas:null']);
+  assert.equal(list.find(row => row.name === 'Percussão').detail, 'caixa clara, prato, bombo');
+  const doubled = formulaInstruments('violino solo\n2[1.2/picc] 2 2 2 — 4 2 4[1.2.3.tbn-bx] 1* — timp — 2hp — cordas');
+  assert.deepEqual(doubled.slice(0, 2), [{ name: 'Violino solo', quantity: null }, { name: 'Flauta', quantity: 2, detail: 'a 2ª toca também piccolo' }]);
+  assert.deepEqual(doubled.filter(row => /Trombone|Tuba|Harpa/.test(row.name)), [{ name: 'Trombone', quantity: 3 }, { name: 'Trombone-baixo', quantity: 1 }, { name: 'Tuba', quantity: 1, detail: 'ver observações' }, { name: 'Harpa', quantity: 2 }]);
+  assert.deepEqual(formulaInstruments('cordas'), [{ name: 'Cordas', quantity: null }]);
+  assert.equal(formulaInstruments('1(picc) 2 2 2 — 4 3 3 1 — timp+perc — cordas'), null);
+  assert.equal(formulaInstruments('2[1.2.cfg] 2 2 2 — 4 2 3 1 — timp — cordas'), null);
+  assert.equal(formulaInstruments(null), null);
+});

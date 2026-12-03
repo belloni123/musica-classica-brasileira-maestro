@@ -2,6 +2,8 @@ import { Card } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/server";
 import { firstRelated, safeExternalUrl, type WorkDetails } from "@/lib/catalog/types";
 import { instrumentationCode, sortInstrumentationRows } from "@/lib/catalog/instrumentation";
+import { formatDuration } from "@/lib/catalog/duration";
+import { formulaInstruments } from "@/lib/catalog/formula";
 
 export async function CatalogWorkDetails({ workId, durationMinutes, formationType }: {
   workId: string; durationMinutes: number | null; formationType: string | null;
@@ -19,27 +21,33 @@ export async function CatalogWorkDetails({ workId, durationMinutes, formationTyp
   const mainSource = data?.main_source?.trim();
   const mainSourceUrl = mainSource && !/\s/.test(mainSource) ? safeExternalUrl(mainSource) : null;
   const materialSources = sources.data ?? [];
-  const visibleInstrumentation = sortInstrumentationRows((instrumentation.data ?? []).filter(row => {
-    const name = firstRelated(row.instruments)?.name?.trim().toLocaleLowerCase("pt-BR") ?? "";
-    const isStrings = name === "cordas" || name === "strings";
-    const hasQuantity = Boolean(row.quantity_text?.trim()) || row.minimum_quantity !== null || row.maximum_quantity !== null;
-    return !isStrings || hasQuantity;
-  }), row => firstRelated(row.instruments)?.name ?? "Instrumento");
+  const formula = data?.instrumentation_text?.trim() || null;
+  const fromFormula = formulaInstruments(formula);
+  // Strings are always shown as "Cordas", never split into violino, viola, violoncelo and contrabaixo.
+  const stringNames = ["cordas", "strings", "violino", "violinos", "viola", "violas", "violoncelo", "violoncelos", "contrabaixo", "contrabaixos"];
+  const isStringRow = (row: { instruments: unknown }) => stringNames.includes(firstRelated(row.instruments as { name: string } | { name: string }[] | null)?.name?.trim().toLocaleLowerCase("pt-BR") ?? "");
+  const structuredRows = instrumentation.data ?? [];
+  const visibleInstrumentation = sortInstrumentationRows(structuredRows.filter(row => !isStringRow(row)), row => firstRelated(row.instruments)?.name ?? "Instrumento");
+  const hasStrings = structuredRows.some(isStringRow);
   return <>
     <Card>
       <h2 className="text-2xl">Informações para performance</h2>
       <dl className="mt-4 grid gap-4">
-        <div><dt className="text-sm text-[var(--muted-foreground)]">Duração</dt><dd>{durationMinutes != null ? `${durationMinutes} min` : "Não informada"}</dd></div>
+        <div><dt className="text-sm text-[var(--muted-foreground)]">Duração</dt><dd>{formatDuration(durationMinutes) ?? "Não informada"}</dd></div>
         <div><dt className="text-sm text-[var(--muted-foreground)]">Meio de execução</dt><dd>{formationType ?? "Não informado"}</dd></div>
         <div><dt className="text-sm text-[var(--muted-foreground)]">Instrumentação</dt>
-          <dd className="mt-1 whitespace-pre-wrap">{code ? <span className="font-mono text-lg" aria-label={`Instrumentação: ${code}`}>{code}</span> : data?.instrumentation_text || "Não informada"}</dd>
-          {!!(visibleInstrumentation.length || data?.instrumentation_text) && <details className="mt-3"><summary className="cursor-pointer text-sm font-medium">Ver instrumentos</summary>
-            {data?.instrumentation_text && <p className="mt-3 whitespace-pre-wrap">{data.instrumentation_text}</p>}
+          <dd className="mt-1 whitespace-pre-wrap font-mono text-lg">{formula || code || "Não informada"}</dd>
+          {fromFormula ? fromFormula.length > 0 && <details className="mt-3"><summary className="cursor-pointer text-sm font-medium">Ver instrumentos</summary>
+            <ul className="mt-3 grid gap-2">{fromFormula.map((item, index) => <li key={index}>
+              {item.name}{item.quantity !== null ? `: ${item.quantity}` : ""}
+              {item.detail && <p className="text-sm text-[var(--muted-foreground)]">{item.detail}</p>}
+            </li>)}</ul>
+          </details> : !!(visibleInstrumentation.length || hasStrings) && <details className="mt-3"><summary className="cursor-pointer text-sm font-medium">Ver instrumentos</summary>
             <ul className="mt-3 grid gap-2">{visibleInstrumentation.map(row => <li key={row.id}>
               {firstRelated(row.instruments)?.name ?? "Instrumento"}: {row.quantity_text || (row.minimum_quantity === null && row.maximum_quantity === null ? "quantidade não informada" : `${row.minimum_quantity ?? row.maximum_quantity}${row.maximum_quantity !== null && row.minimum_quantity !== row.maximum_quantity ? `–${row.maximum_quantity}` : ""}`)}
               {row.optional ? " · opcional" : ""}{row.doubling ? " · dobramento" : ""}{row.role ? ` · ${row.role}` : ""}
               {row.notes && <p className="text-sm text-[var(--muted-foreground)]">{row.notes}</p>}
-            </li>)}</ul>
+            </li>)}{hasStrings && <li>Cordas</li>}</ul>
           </details>}
         </div>
       </dl>
