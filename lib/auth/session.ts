@@ -64,11 +64,15 @@ export function isAdmin(profile: CurrentProfile | null) {
 }
 
 export function hasUserManagementAccess(profile: CurrentProfile | null) {
-  return canManageUsers(profile?.role);
+  return profile?.status === "active" && canManageUsers(profile?.role);
+}
+
+function isActive(profile: CurrentProfile | null) {
+  return profile?.status === "active";
 }
 
 export function hasEditorialAccess(profile: CurrentProfile | null) {
-  return canAccessAdmin(profile?.role);
+  return isActive(profile) && canAccessAdmin(profile?.role);
 }
 
 export function hasEditorialWriteAccess(profile: CurrentProfile | null) {
@@ -76,7 +80,7 @@ export function hasEditorialWriteAccess(profile: CurrentProfile | null) {
 }
 
 export function hasCompleteCatalogAccess(profile: CurrentProfile | null) {
-  return canAccessCompleteCatalog(profile?.role);
+  return isActive(profile) && canAccessCompleteCatalog(profile?.role);
 }
 
 export async function requireAdminAccess() {

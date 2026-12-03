@@ -96,3 +96,37 @@ export async function createManagedUser(formData: FormData) {
   revalidatePath("/admin/usuarios");
   redirect("/admin/usuarios?created=1");
 }
+
+const userStatusSchema = z.object({
+  id: z.string().uuid(),
+  status: z.enum(["active", "blocked"]),
+});
+
+// Bloqueia ou libera uma conta. O bloqueio impede novo login e tira o acesso ao catálogo.
+export async function setManagedUserStatus(formData: FormData) {
+  const { user: actor } = await requireSuperAdminAccess();
+  const parsed = userStatusSchema.safeParse({
+    id: formString(formData.get("id")),
+    status: formString(formData.get("status")),
+  });
+  if (!parsed.success) redirectWithError("validacao");
+  const { id, status } = parsed.data;
+  if (id === actor.id) redirectWithError("proprio");
+
+  try {
+    const adminClient = createSupabaseAdminClient();
+    const { error: authError } = await adminClient.auth.admin.updateUserById(id, {
+      ban_duration: status === "blocked" ? "876000h" : "none",
+    });
+    if (authError) throw authError;
+    const { error } = await adminClient.from("profiles").update({ status }).eq("id", id);
+    if (error) throw error;
+    const supabase = await createClient();
+    await insertAuditLog(supabase, actor.id, status === "blocked" ? "user.blocked" : "user.unblocked", "profile", id);
+  } catch {
+    redirectWithError("status");
+  }
+
+  revalidatePath("/admin/usuarios");
+  redirect(`/admin/usuarios?status=${status}`);
+}

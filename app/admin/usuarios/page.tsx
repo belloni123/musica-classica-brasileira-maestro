@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { createManagedUser } from "@/app/admin/usuarios/actions";
+import { createManagedUser, setManagedUserStatus } from "@/app/admin/usuarios/actions";
 import { assignableRoles, roleLabels, type AppRole } from "@/lib/permissions/roles";
 import { requireSuperAdminAccess } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
@@ -12,6 +12,7 @@ type PageProps = {
   searchParams: Promise<{
     created?: string;
     error?: string;
+    status?: string;
   }>;
 };
 
@@ -30,6 +31,8 @@ const errorMessages: Record<string, string> = {
   configuracao: "Configure SUPABASE_SERVICE_ROLE_KEY para criar usuários pelo painel.",
   duplicado: "Já existe uma conta com esse e-mail.",
   inesperado: "Não foi possível criar o usuário agora.",
+  proprio: "Você não pode bloquear a sua própria conta.",
+  status: "Não foi possível mudar o acesso desse usuário agora.",
   validacao:
     "Confira nome, e-mail, papel e senha. A senha precisa ter 10 caracteres, maiúscula, minúscula e número.",
 };
@@ -67,9 +70,16 @@ function roleTone(role: AppRole): "neutral" | "success" | "warning" | "danger" |
 }
 
 export default async function AdminUsersPage({ searchParams }: PageProps) {
-  await requireSuperAdminAccess();
+  const { user: actor } = await requireSuperAdminAccess();
   const params = await searchParams;
-  const createdMessage = params.created === "1" ? "Usuário criado com sucesso." : null;
+  const createdMessage =
+    params.created === "1"
+      ? "Usuário criado com sucesso."
+      : params.status === "blocked"
+        ? "Acesso bloqueado."
+        : params.status === "active"
+          ? "Acesso liberado."
+          : null;
   const errorMessage = params.error ? errorMessages[params.error] : null;
   const { profiles, error } = await fetchProfiles();
 
@@ -80,7 +90,8 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
         <div>
           <h1 className="text-3xl font-semibold">Usuários</h1>
           <p className="mt-2 text-[var(--muted-foreground)]">
-            Gerencie assinantes, equipe editorial e administradores da plataforma.
+            Gerencie assinantes, equipe editorial e administradores da plataforma. Quem se cadastra pelo
+            site entra como Assinante individual, com acesso completo durante o período de testes.
           </p>
         </div>
 
@@ -146,6 +157,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
                 <th className="px-4 py-3">Papel</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Criado em</th>
+                <th className="px-4 py-3">Acesso</th>
               </tr>
             </thead>
             <tbody>
@@ -161,15 +173,32 @@ export default async function AdminUsersPage({ searchParams }: PageProps) {
                     <td className="px-4 py-3">
                       <Badge tone={roleTone(profile.role)}>{roleLabels[profile.role]}</Badge>
                     </td>
-                    <td className="px-4 py-3">{profile.status}</td>
+                    <td className="px-4 py-3">
+                      <Badge tone={profile.status === "active" ? "success" : "danger"}>
+                        {profile.status === "active" ? "Ativo" : profile.status === "blocked" ? "Bloqueado" : profile.status}
+                      </Badge>
+                    </td>
                     <td className="px-4 py-3 text-[var(--muted-foreground)]">
                       {new Intl.DateTimeFormat("pt-BR").format(new Date(profile.created_at))}
+                    </td>
+                    <td className="px-4 py-3">
+                      {profile.id === actor.id ? (
+                        <span className="text-xs text-[var(--muted-foreground)]">Sua conta</span>
+                      ) : (
+                        <form action={setManagedUserStatus}>
+                          <input name="id" type="hidden" value={profile.id} />
+                          <input name="status" type="hidden" value={profile.status === "active" ? "blocked" : "active"} />
+                          <Button size="sm" type="submit" variant="secondary">
+                            {profile.status === "active" ? "Bloquear" : "Liberar"}
+                          </Button>
+                        </form>
+                      )}
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td className="px-4 py-8 text-center text-[var(--muted-foreground)]" colSpan={4}>
+                  <td className="px-4 py-8 text-center text-[var(--muted-foreground)]" colSpan={5}>
                     Nenhum usuário encontrado.
                   </td>
                 </tr>

@@ -24,10 +24,16 @@ export function ContentLock({ signedIn = false }: { signedIn?: boolean }) {
         </div>
       </div>
       {signedIn ? null : (
-        <div>
+        <div className="flex flex-wrap items-center gap-3">
           <Button asChild size="sm" variant="secondary">
             <Link href="/entrar">Entrar</Link>
           </Button>
+          <span className="text-sm text-[var(--muted-foreground)]">
+            Ainda não tem acesso?{" "}
+            <Link className="font-semibold text-[var(--catalog-blue)] underline" href="/cadastro">
+              Clique aqui.
+            </Link>
+          </span>
         </div>
       )}
     </Card>

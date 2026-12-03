@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { SignInLinks } from "@/components/layout/sign-in-links";
+import { ClearSearchButton } from "@/components/search/clear-search-button";
 import { SaveSearch } from "@/components/catalog/save-search";
-import { RotateCcw, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -116,15 +118,13 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             Busca rápida por compositor, título de obra ou palavra distintiva.
           </p>
         </div>
-        <Link className="text-sm font-semibold text-[var(--catalog-blue)]" href="/entrar">
-          Entrar
-        </Link>
+        <SignInLinks />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[360px_1fr]">
         <div className="flex gap-4">
           <Card className="w-full rounded-none bg-[var(--panel-blue)] p-3">
-            <form action="/buscar" className="grid gap-3">
+            <form action="/buscar" key={`${composerQuery}|${titleQuery}`} className="grid gap-3">
               <label className="grid gap-1 text-sm font-medium">
                 Compositor
                 <Input
@@ -148,11 +148,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                   <Search size={19} aria-hidden="true" />
                   Pesquisar
                 </Button>
-                <Button asChild aria-label="Limpar" size="sm" variant="secondary">
-                  <Link href="/buscar">
-                    <RotateCcw size={18} aria-hidden="true" />
-                  </Link>
-                </Button>
+                <ClearSearchButton href="/buscar" />
               </div>
             </form>
           </Card>

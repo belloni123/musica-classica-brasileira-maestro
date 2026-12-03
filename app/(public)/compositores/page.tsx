@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SignInLinks } from "@/components/layout/sign-in-links";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ComposerAvatar } from "@/components/catalog/composer-avatar";
@@ -84,9 +85,7 @@ export default async function ComposersPage({ searchParams }: ComposersPageProps
             Compositores publicados em ordem alfabética de sobrenome.
           </p>
         </div>
-        <Link className="text-sm font-semibold text-[var(--catalog-blue)]" href="/entrar">
-          Entrar
-        </Link>
+        <SignInLinks />
       </div>
 
       <nav className="flex flex-wrap gap-x-3 gap-y-2 text-sm font-semibold" aria-label="Índice alfabético">

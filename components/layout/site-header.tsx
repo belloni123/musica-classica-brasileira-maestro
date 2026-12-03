@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getCurrentUser } from "@/lib/auth/session";
-import { ChevronDown, LogIn, Menu } from "lucide-react";
+import { ChevronDown, LogIn, Menu, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const publicLinks = [
@@ -55,6 +55,14 @@ export async function SiteHeader() {
           {/* Assinatura suspensa no período de testes; o botão "Assinar" (/planos) volta quando houver planos. */}
         </nav>
         <div className="flex items-center gap-2">
+          {user ? null : (
+            <Button asChild size="sm" variant="secondary">
+              <Link aria-label="Criar conta" href="/cadastro">
+                <UserPlus size={16} aria-hidden="true" />
+                <span className="hidden sm:inline">Criar conta</span>
+              </Link>
+            </Button>
+          )}
           <Button asChild size="sm" variant="ghost">
             <Link aria-label={user ? "Minha conta" : "Entrar"} href={user ? "/minha-conta" : "/entrar"}>
               <LogIn size={16} aria-hidden="true" />

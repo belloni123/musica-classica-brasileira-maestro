@@ -4,6 +4,7 @@ import { firstRelated, safeExternalUrl, type WorkDetails } from "@/lib/catalog/t
 import { instrumentationCode, sortInstrumentationRows } from "@/lib/catalog/instrumentation";
 import { formatDuration } from "@/lib/catalog/duration";
 import { formulaInstruments } from "@/lib/catalog/formula";
+import { portugueseInstrumentationText } from "@/lib/catalog/options";
 
 function recordingPlatform(url: string) {
   const host = new URL(url).hostname.replace(/^www\./, "");
@@ -28,7 +29,8 @@ export async function CatalogWorkDetails({ workId, durationMinutes, formationTyp
   const mainSource = data?.main_source?.trim();
   const mainSourceUrl = mainSource && !/\s/.test(mainSource) ? safeExternalUrl(mainSource) : null;
   const materialSources = sources.data ?? [];
-  const formula = data?.instrumentation_text?.trim() || null;
+  // Formulas still under review keep their old notation in the database; show them with the ABM abbreviations anyway.
+  const formula = portugueseInstrumentationText(data?.instrumentation_text?.trim() || null);
   const fromFormula = formulaInstruments(formula);
   // Strings are always shown as "Cordas", never split into violino, viola, violoncelo and contrabaixo.
   const stringNames = ["cordas", "strings", "violino", "violinos", "viola", "violas", "violoncelo", "violoncelos", "contrabaixo", "contrabaixos"];

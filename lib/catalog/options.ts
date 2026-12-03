@@ -31,7 +31,7 @@ export function portugueseInstrumentationText<T extends string | null>(value: T)
     .replace(word("tbn[ .]bx"), "tbn-bx")
     .replace(word("eh"), "ci")
     .replace(word("cornet"), "cnt")
-    .replace(word("pratos"), "prato")
+    .replace(word("pratos|prats"), "prato")
     .replace(/(?<=\S) - (?=\S)/g, " — ")
     .replace(/(\d)\(([^()\s]*[./][^()\s]*)\)/g, "$1[$2]")
     .replace(/^perc\.?\s*:\s*/gimu, "perc: ") as T;

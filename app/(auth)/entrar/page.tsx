@@ -15,7 +15,7 @@ type SignInPageProps = {
 };
 
 const errorMessages: Record<string, string> = {
-  credenciais: "Nao foi possivel entrar com esses dados.",
+  credenciais: "Não foi possível entrar com esses dados.",
   limite: "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.",
 };
 
@@ -25,7 +25,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
   const errorMessage = params.error ? errorMessages[params.error] : null;
   const resetMessage = params.reset === "enviado" ? "Se o e-mail existir, enviaremos um link de recuperação. Abra-o neste mesmo navegador." : params.reset === "concluido" ? "Senha atualizada. Entre com sua nova senha." : null;
   const signUpMessage =
-    params.cadastro === "admin" ? "Novas contas são criadas pela administração da plataforma." : null;
+    params.cadastro === "criado" ? "Sua conta foi criada. Entre com seu e-mail e senha." : null;
 
   return (
     <div className="mx-auto grid w-full max-w-md gap-6">
@@ -77,6 +77,12 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
           <Button type="submit">Entrar</Button>
           <Link href="/recuperar-senha" className="text-sm underline">Esqueci minha senha</Link>
         </form>
+      </Card>
+      <Card className="p-6">
+        <p className="text-sm leading-6 text-[var(--muted-foreground)]">Ainda não tem cadastro? É gratuito.</p>
+        <Button asChild className="mt-3" variant="secondary">
+          <Link href="/cadastro">Criar conta</Link>
+        </Button>
       </Card>
     </div>
   );
