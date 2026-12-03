@@ -53,9 +53,9 @@ Fonte: lista "Abreviaturas", p. 8 do catálogo em PDF hospedado em promus.musica
 
 - **Divisão dos naipes sempre com colchetes `[ ]`, nunca com parênteses.** Ex.: `3[1.2/picc]`, `2[1.picc]`, `4[1.2.cnt.cnt]`. Parênteses das fórmulas antigas são convertidos.
 - **Cornetas:** ficam na coluna dos trompetes, dentro dos colchetes: `4[1.2.cnt.cnt]` (2 trompetes e 2 cornetas). Na busca, só os números contam como trompetes.
-- **Solistas e coro, como no Daniels:** linhas próprias acima da fórmula, nesta ordem: solistas, coro, orquestra. O solista vai por extenso: `solo violino`, `solo piano`; o coro, como `coro SATB`. A obra também recebe a marca "tem solista" ou "tem coro". Ex.:
+- **Solistas e coro, como no Daniels:** linhas próprias acima da fórmula, nesta ordem: solistas, coro, orquestra. O solista vai por extenso, **instrumento primeiro e depois "solo"**: `violino solo`, `piano solo`; o coro, como `coro SATB`. A obra também recebe a marca "tem solista" ou "tem coro". Ex.:
   ```
-  solo piano
+  piano solo
   2[1.picc] 2 2 2 — 2 2 0 0 — timp — cordas
   ```
 - **Divisão das cordas**, quando importa, vai nas Observações, com as abreviaturas da ABM sem ponto: `cordas = vln 1.2.3, vla, vlc 1.2, cbx`.
