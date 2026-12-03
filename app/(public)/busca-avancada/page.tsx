@@ -7,7 +7,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/server";
 import { hasInstrumentationCriteria, instrumentationCriteria, quantityOperators, searchInstruments } from "@/lib/catalog/instrumentation";
-import { brazilianStates } from "@/lib/catalog/composers";
+import { brazilianStates, composerBirthplace, sortComposers } from "@/lib/catalog/composers";
 import { brazilianRegions, orchestraTypes, compositionYearLabel } from "@/lib/catalog/options";
 
 import { SearchPagination } from "@/components/ui/search-pagination";
@@ -32,7 +32,21 @@ type WorkResult = {
   composers: { display_name: string } | Array<{ display_name: string }> | null;
 };
 
+type ComposerResult = {
+  id: string;
+  display_name: string;
+  canonical_name: string;
+  surname: string | null;
+  slug: string;
+  birth_year: number | null;
+  death_year: number | null;
+  birth_city: string | null;
+  birth_state: string | null;
+};
+
 export const dynamic = "force-dynamic";
+
+const composerKeys = ["compositor", "nacionalidade", "estado_nascimento", "regiao_brasileira", "genero", "nascimento_de", "nascimento_ate", "falecimento_de", "falecimento_ate"];
 
 const RESULT_LIMIT = 50;
 
@@ -48,6 +62,55 @@ function composerName(value: WorkResult["composers"]) {
 function hasAnySearch(params: Record<string, string | undefined>) {
   // Operators always arrive with the form; only a quantity makes them a criterion.
   return Object.entries(params).filter(([key]) => key !== "pagina" && !key.startsWith("op_")).some(([, value]) => cleanText(value).length > 0 || isChecked(value));
+}
+
+/** Only composer fields filled in: the search answers with composers, not with their works. */
+function isComposerOnlySearch(params: Record<string, string | undefined>) {
+  const filled = Object.entries(params)
+    .filter(([key]) => key !== "pagina" && !key.startsWith("op_"))
+    .filter(([, value]) => cleanText(value).length > 0 || isChecked(value))
+    .map(([key]) => key);
+  return filled.length > 0 && filled.every(key => composerKeys.includes(key));
+}
+
+async function runComposerSearch(params: Record<string, string | undefined>) {
+  try {
+    validateSearchRanges(params);
+    const supabase = await createClient();
+    const composer = cleanText(params.compositor);
+    const nationality = cleanText(params.nacionalidade);
+    const birthState = brazilianStates.find(([, code]) => code === params.estado_nascimento);
+    const region = brazilianRegions.find((candidate) => candidate === params.regiao_brasileira);
+    const gender = cleanText(params.genero);
+    const birthFrom = cleanNumber(params.nascimento_de);
+    const birthTo = cleanNumber(params.nascimento_ate);
+    const deathFrom = cleanNumber(params.falecimento_de);
+    const deathTo = cleanNumber(params.falecimento_ate);
+    let request = supabase
+      .from("composers")
+      .select("id,display_name,canonical_name,surname,slug,birth_year,death_year,birth_city,birth_state")
+      .eq("publication_status", "published")
+      .order("display_name", { ascending: true })
+      .order("id", { ascending: true })
+      .range((pageNumber(params.pagina) - 1) * RESULT_LIMIT, pageNumber(params.pagina) * RESULT_LIMIT);
+    if (composer) request = request.ilike("search_document", searchPattern(composer));
+    if (nationality) request = request.or(`nationality.ilike.%${nationality}%,ethnicity_identity.ilike.%${nationality}%`);
+    if (birthState) request = request.in("birth_state", [birthState[0], birthState[1]]);
+    if (region) request = request.eq("brazil_region", region);
+    if (gender) request = request.ilike("gender", `%${gender}%`);
+    if (birthFrom !== null) request = request.gte("birth_year", birthFrom);
+    if (birthTo !== null) request = request.lte("birth_year", birthTo);
+    if (deathFrom !== null) request = request.gte("death_year", deathFrom);
+    if (deathTo !== null) request = request.lte("death_year", deathTo);
+    const { data, error } = await request;
+    if (error) throw error;
+    return { composers: (data ?? []) as ComposerResult[], error: null };
+  } catch (error) {
+    return {
+      composers: [] as ComposerResult[],
+      error: error instanceof Error ? error.message : "Não foi possível concluir a pesquisa avançada.",
+    };
+  }
 }
 
 async function runAdvancedSearch(params: Record<string, string | undefined>) {
@@ -151,8 +214,12 @@ function value(params: Record<string, string | undefined>, key: string) {
 
 export default async function AdvancedSearchPage({ searchParams }: AdvancedSearchPageProps) {
   const params = await searchParams;
-  const { works, error } = await runAdvancedSearch(params);
   const searched = hasAnySearch(params);
+  const composerOnly = isComposerOnlySearch(params);
+  const { works, error: worksError } = composerOnly ? { works: [] as WorkResult[], error: null } : await runAdvancedSearch(params);
+  const { composers, error: composersError } = composerOnly ? await runComposerSearch(params) : { composers: [] as ComposerResult[], error: null };
+  const error = worksError ?? composersError;
+  const resultCount = composerOnly ? composers.length : works.length;
 
   return (
     <div className="grid gap-7">
@@ -337,6 +404,21 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
           {error ? <Card className="text-sm text-[var(--muted-foreground)]">{error}</Card> : null}
           {error ? null : !searched ? (
             <EmptyState title="Escolha um ou mais critérios" />
+          ) : composerOnly ? (
+            composers.length === 0 ? <EmptyState title="Nenhum compositor encontrado" /> : (
+            <section className="grid gap-3">
+              <h2 className="text-2xl font-normal">Compositores</h2>
+              {sortComposers(composers).slice(0, RESULT_LIMIT).map((composer) => (
+                <Link href={`/compositores/${composer.slug}`} key={composer.id}>
+                  <Card className="transition-colors hover:border-[var(--border-strong)]">
+                    <h3 className="text-xl font-normal">{composer.display_name}</h3>
+                    <p className="mt-1 text-sm text-[var(--muted-foreground)]">
+                      {[composer.birth_year || composer.death_year ? `${composer.birth_year ?? "?"}–${composer.death_year ?? ""}` : null, composerBirthplace(composer.birth_city, composer.birth_state)].filter(Boolean).join(" · ")}
+                    </p>
+                  </Card>
+                </Link>
+              ))}
+            </section>)
           ) : works.length === 0 ? (
             <EmptyState title="Nenhuma obra encontrada" />
           ) : (
@@ -361,7 +443,7 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
         </div>
       </form>
       {searched && !error && <SaveSearch path="/busca-avancada" params={params} />}
-      {searched && !error && <SearchPagination path="/busca-avancada" params={params} page={pageNumber(params.pagina)} hasNext={works.length > RESULT_LIMIT} />}
+      {searched && !error && <SearchPagination path="/busca-avancada" params={params} page={pageNumber(params.pagina)} hasNext={resultCount > RESULT_LIMIT} />}
     </div>
   );
 }

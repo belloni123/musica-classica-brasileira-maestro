@@ -1,14 +1,17 @@
 /**
  * Reads an instrumentation formula in the platform's Daniels-style notation (docs/abreviaturas-abm.md)
  * and lists the instruments it describes, e.g. "3[1.picc.picc] 2 2 2 — 4 4[1.2.cnt.cnt] 3 1 — timp+3 — hp — cordas".
- * Returns null when the formula still uses the old, ambiguous notation, so callers can fall back.
+ * Returns null when the formula cannot be read, so callers can fall back.
  */
+import { portugueseInstrumentationText } from "@/lib/catalog/options";
+
 export type FormulaInstrument = { name: string; quantity: number | null; detail?: string };
 
-const sectionNames = ["Flauta", "Oboé", "Clarinete", "Fagote", "Trompa", "Trompete", "Trombone", "Tuba"];
+// Instrument names follow the ABM table (docs/abreviaturas-abm.md).
+const sectionNames = ["Flauta", "Oboé", "Clarineta", "Fagote", "Trompa", "Trompete", "Trombone", "Tuba"];
 
 const auxiliaryNames: Record<string, string> = {
-  picc: "Piccolo", afl: "Flauta em Sol", ci: "Corne-inglês", req: "Requinta", "cl-bx": "Clarone",
+  picc: "Piccolo", afl: "Flauta em Sol", ci: "Corne-inglês", req: "Requinta", "cl-bx": "Clarineta baixo",
   cfg: "Contrafagote", "sax-alto": "Saxofone alto", "sax-ten": "Saxofone tenor", "sax-btn": "Saxofone barítono",
   cnt: "Cornet", "tbn-bx": "Trombone-baixo", "tb-cbx": "Tuba contrabaixo",
 };
@@ -26,6 +29,14 @@ function section(token: string, name: string): FormulaInstrument[] | null {
     const quantity = Number(plain[1]);
     if (!quantity) return [];
     return [{ name, quantity, ...(plain[2] ? { detail: "ver observações" } : {}) }];
+  }
+  // Old notation still used by works awaiting review: "2(cl-bx)" or "1+1(tbn-bx)".
+  const old = token.match(/^(\d+)(?:\+(\d+))?\(([\p{L}-]+)\)$/u);
+  if (old && auxiliaryNames[old[3]]) {
+    const extra = old[2] ? Number(old[2]) : 0;
+    const rows: FormulaInstrument[] = [{ name, quantity: Number(old[1]), ...(extra ? {} : { detail: `inclui ${auxiliaryNames[old[3]].toLocaleLowerCase("pt-BR")}` }) }];
+    if (extra) rows.push({ name: auxiliaryNames[old[3]], quantity: extra });
+    return rows;
   }
   const split = token.match(/^(\d+)\[([^\]]+)\](\*?)$/);
   if (!split) return null;
@@ -50,7 +61,7 @@ function section(token: string, name: string): FormulaInstrument[] | null {
 }
 
 export function formulaInstruments(formula: string | null | undefined): FormulaInstrument[] | null {
-  const lines = (formula ?? "").split("\n").map(line => line.trim()).filter(Boolean);
+  const lines = portugueseInstrumentationText(formula ?? "").split("\n").map(line => line.trim()).filter(Boolean);
   const mainIndex = lines.findIndex(line => line.includes(" — ") || /^cordas$/.test(line));
   if (mainIndex === -1) return null;
   const rows: FormulaInstrument[] = lines.slice(0, mainIndex).map(line => ({ name: capitalize(line), quantity: null }));
@@ -70,10 +81,10 @@ export function formulaInstruments(formula: string | null | undefined): FormulaI
     rest = groups.slice(2);
   }
   for (const item of rest) {
-    const timpani = item.match(/^timp(?:\+(\d+))?$/);
+    const timpani = item.match(/^timp(?:\+(\d+|perc))?$/);
     if (timpani) {
       rows.push({ name: "Tímpanos", quantity: 1 });
-      if (timpani[1]) rows.push({ name: "Percussão", quantity: Number(timpani[1]), ...(percussion ? { detail: percussion } : {}) });
+      if (timpani[1]) rows.push({ name: "Percussão", quantity: timpani[1] === "perc" ? null : Number(timpani[1]), ...(percussion ? { detail: percussion } : {}) });
       continue;
     }
     const other = item.match(/^(\d*)([\p{L}-]+)$/u);

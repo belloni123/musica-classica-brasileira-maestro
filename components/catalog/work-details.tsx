@@ -5,17 +5,24 @@ import { instrumentationCode, sortInstrumentationRows } from "@/lib/catalog/inst
 import { formatDuration } from "@/lib/catalog/duration";
 import { formulaInstruments } from "@/lib/catalog/formula";
 
+function recordingPlatform(url: string) {
+  const host = new URL(url).hostname.replace(/^www\./, "");
+  if (host === "youtube.com" || host === "youtu.be" || host === "m.youtube.com") return "Ouvir no YouTube";
+  if (host === "open.spotify.com" || host === "spotify.com") return "Ouvir no Spotify";
+  return "Ouvir";
+}
+
 export async function CatalogWorkDetails({ workId, durationMinutes, formationType }: {
   workId: string; durationMinutes: number | null; formationType: string | null;
 }) {
   const supabase = await createClient();
-  const [details, instrumentation, sources, references] = await Promise.all([
+  const [details, instrumentation, recordings, sources] = await Promise.all([
     supabase.rpc("get_work_details", { work_id: workId }),
     supabase.from("work_instrumentation").select("id,minimum_quantity,maximum_quantity,quantity_text,optional,doubling,role,notes,instruments!work_instrumentation_instrument_id_fkey(name)").eq("work_id", workId).order("created_at"),
+    supabase.from("work_recordings").select("id,url,description").eq("work_id", workId).order("sort_order").order("created_at"),
     supabase.from("work_sources").select("id,material_type,score_available,parts_available,access_conditions,purchase_url,rental_url,perusal_score_url,source_holders(name,website)").eq("work_id", workId),
-    supabase.from("work_references").select("id,bibliographic_references(title,author,year,url)").eq("work_id", workId),
   ]);
-  if ([details, instrumentation, sources, references].some(result => result.error)) throw new Error("Não foi possível carregar os detalhes autorizados.");
+  if ([details, instrumentation, sources, recordings].some(result => result.error)) throw new Error("Não foi possível carregar os detalhes autorizados.");
   const data = details.data as WorkDetails | null;
   const code = instrumentationCode(instrumentation.data ?? []);
   const mainSource = data?.main_source?.trim();
@@ -58,6 +65,16 @@ export async function CatalogWorkDetails({ workId, durationMinutes, formationTyp
         </p>
       </div>
     </Card>
+    <Card>
+      <h2 className="text-2xl">Gravações</h2>
+      {recordings.data?.length ? <ul className="mt-3 grid gap-3">{recordings.data.map(recording => {
+        const href = safeExternalUrl(recording.url);
+        return <li key={recording.id}>
+          {href ? <a className="underline" href={href} target="_blank" rel="noopener noreferrer">{recordingPlatform(href)}</a> : null}
+          {href && recording.description ? " · " : null}{recording.description}
+        </li>;
+      })}</ul> : <p className="mt-3 text-sm text-[var(--muted-foreground)]">Não foi encontrada gravação desta obra.</p>}
+    </Card>
     {(mainSource || materialSources.length > 0) && (
       <Card>
         <h2 className="text-2xl">Disponibilidade de material</h2>
@@ -78,10 +95,5 @@ export async function CatalogWorkDetails({ workId, durationMinutes, formationTyp
         </div>)}
       </Card>
     )}
-    <Card>
-      <h2 className="text-2xl">Referências bibliográficas</h2>
-      {references.data?.map(row => { const reference = firstRelated(row.bibliographic_references); const href = safeExternalUrl(reference?.url); return <p className="mt-3" key={row.id}>{reference?.author} · {reference?.title} · {reference?.year ?? "s/d"} {href && <a href={href} className="underline" target="_blank" rel="noopener noreferrer">Consultar</a>}</p>; })}
-      {!references.data?.length && <p className="mt-3 text-sm">Nenhuma referência vinculada.</p>}
-    </Card>
   </>;
 }
