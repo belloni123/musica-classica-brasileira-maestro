@@ -33,6 +33,10 @@ test('orchestra input reads the platform formula, glued digits, words and abbrev
   assert.deepEqual(parseOrchestraInput('2 fl, 2 ob, 2 cl, 2 fg, 4 tpa, 2 tpt').values, { flautas: 2, oboes: 2, clarinetes: 2, fagotes: 2, trompas: 4, trompetes: 2 });
   assert.deepEqual(parseOrchestraInput('flauta: 2, oboé: 2, harpa').values, { flautas: 2, oboes: 2, harpa: 1 });
   assert.deepEqual(parseOrchestraInput('2 flutes, 2 horns, timpani, strings').values, { flautas: 2, trompas: 2, timpanos: 1 });
+  assert.deepEqual(parseOrchestraInput('3222-4231-timp+1-str'), { values: { ...full, flautas: 3, timpanos: 1, percussao: 1 }, unknown: [] });
+  assert.deepEqual(parseOrchestraInput('2.2.2.2 - 4.2.3.1 - tmp+perc - hp - str'), { values: { ...full, timpanos: 1, percussao: 1, harpa: 1 }, unknown: [] });
+  assert.deepEqual(parseOrchestraInput('2222/4231/timp/2hp/str').values, { ...full, timpanos: 1, harpa: 2 });
+  assert.deepEqual(parseOrchestraInput('timp-hp-str').values, { timpanos: 1, harpa: 1 });
 });
 
 test('orchestra input understands doublings and reports what it cannot read', () => {

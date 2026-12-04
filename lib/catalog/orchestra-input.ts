@@ -48,6 +48,12 @@ function normalize(text: string) {
     .replace(/(\d+)\s*\+\s*\d+\s*(?=\s|$|[—–;,])/g, "$1") // 1+1 em posição de naipe → 1
     .replace(/\b(cl|tbn|corne|english|cor|trombone)\s+(bx|baixo|ingles|horn|anglais)\b/g, "$1-$2")
     .replace(/\*/g, "")
+    // Separadores colados: "3222-4231-timp+1-str", "2.2.2.2", "4231+timp", "timp+perc", "a|b".
+    .replace(/(\d)\s*-\s*(?=\S)/g, "$1 ; ")
+    .replace(/(\S)\s*-\s*(?=\d)/g, "$1 ; ")
+    .replace(/(\d)\.(?=\d)/g, "$1 ")
+    .replace(/\+(?=[a-z])/g, " ; ")
+    .replace(/\|/g, " ; ")
     .replace(/[—–]/g, " ; ")
     .replace(/\s-\s/g, " ; ")
     .replace(/:/g, " ")
@@ -73,10 +79,14 @@ export function parseOrchestraInput(text: string): OrchestraInputResult {
 
   // Separa números grudados em nomes: "2hp" → "2", "hp"; "timp+2" fica junto.
   const tokens: string[] = [];
-  for (const token of raw) {
+  for (const rawToken of raw) {
+    // "timp-hp-str": nomes ligados por hífen que não formam uma sigla conhecida ("cl-bx").
+    const parts = rawToken.includes("-") && !instrumentOf(rawToken) && !ignored.has(rawToken) ? rawToken.split("-").filter(Boolean) : [rawToken];
+    for (const token of parts) {
     const glued = token.match(/^(\d+)([a-z][a-z-]*)$/);
     if (glued) tokens.push(glued[1], glued[2]);
     else tokens.push(token.replace(/\.$/, ""));
+    }
   }
 
   // "fl 2, ob 2": quando o texto começa por nome seguido de número, o número vem depois do nome.
