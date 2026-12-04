@@ -100,10 +100,7 @@ export function formulaInstruments(formula: string | null | undefined): FormulaI
     const timpaniIndex = rows.findIndex(row => row.name === "Tímpanos");
     rows.splice(timpaniIndex === -1 ? rows.length : timpaniIndex + 1, 0, { name: "Percussão", quantity: null, detail: percussion });
   }
-<<<<<<< HEAD
   for (const [, name, detail] of offstage) rows.push({ name: capitalize(name), quantity: null, detail });
-=======
->>>>>>> origin/main
   return scoreOrder(rows);
 }
 
