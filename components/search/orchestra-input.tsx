@@ -36,7 +36,7 @@ export function OrchestraInput() {
       <p className="text-sm font-semibold">Usar minha orquestra</p>
       <p className="text-xs leading-5 text-[var(--muted-foreground)]">
         Em vez de preencher campo por campo, escreva aqui a formação da sua orquestra, do jeito que preferir: “2 2 2 2 — 4
-        2 3 1 — timp — hp”, “2222 4231” ou “2 flautas, 2 oboés, 4 trompas”. Ao clicar em Preencher, os campos acima são
+        2 3 1 — timp — hp”, “3222-4231-timp+1-str” ou “2 flautas, 2 oboés, 4 trompas”. Ao clicar em Preencher, os campos acima são
         completados e a busca passa a ser “no máximo estes números”. Instrumentos que você não escrever ficam com 0.
       </p>
       <textarea
