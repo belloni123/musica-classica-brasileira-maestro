@@ -65,9 +65,13 @@ export function formulaInstruments(formula: string | null | undefined): FormulaI
   const mainIndex = lines.findIndex(line => line.includes(" — ") || /^cordas$/.test(line));
   if (mainIndex === -1) return null;
   const rows: FormulaInstrument[] = lines.slice(0, mainIndex).map(line => ({ name: capitalize(line), quantity: null }));
-  const percussionLine = lines.slice(mainIndex + 1).find(line => line.startsWith("perc:"));
+  // Lines below the formula: "perc: …" names the percussion; "fanfarra: …" (or "banda interna: …")
+  // lists an off-stage group, e.g. "fanfarra: 2 clarins em Fá, 2 clarins em Mi♭".
+  const below = lines.slice(mainIndex + 1);
+  const percussionLine = below.find(line => line.startsWith("perc:"));
   const percussion = percussionLine?.slice("perc:".length).trim();
-  if (lines.slice(mainIndex + 1).some(line => !line.startsWith("perc:"))) return null;
+  const offstage = below.map(line => line.match(/^(fanfarra|banda interna):\s*(.+)$/)).filter(match => match !== null);
+  if (below.length !== (percussionLine ? 1 : 0) + offstage.length) return null;
 
   const groups = lines[mainIndex].split(" — ").map(group => group.trim());
   let rest = groups;
@@ -96,6 +100,7 @@ export function formulaInstruments(formula: string | null | undefined): FormulaI
     const timpaniIndex = rows.findIndex(row => row.name === "Tímpanos");
     rows.splice(timpaniIndex === -1 ? rows.length : timpaniIndex + 1, 0, { name: "Percussão", quantity: null, detail: percussion });
   }
+  for (const [, name, detail] of offstage) rows.push({ name: capitalize(name), quantity: null, detail });
   return scoreOrder(rows);
 }
 
