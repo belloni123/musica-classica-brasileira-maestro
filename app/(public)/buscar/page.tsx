@@ -40,6 +40,7 @@ type WorkResult = {
   public_summary: string | null;
   composition_year_start: number | null;
   formation_type: string | null;
+  performing_forces: string | null;
   composers: { display_name: string } | Array<{ display_name: string }> | null;
 };
 
@@ -67,7 +68,7 @@ async function runSearch(composerQuery: string, titleQuery: string, page: number
     let workRequest = supabase
       .from("works")
       .select(
-        "id,display_title,slug,public_summary,composition_year_start,formation_type,composers!inner(display_name,search_document)",
+        "id,display_title,slug,public_summary,composition_year_start,formation_type,performing_forces,composers!inner(display_name,search_document)",
       )
       .eq("publication_status", "published")
       .limit(SEARCH_RESULT_LIMIT);
@@ -191,7 +192,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                     <h3 className="text-xl font-normal"><WorkTitle title={work.display_title} /></h3>
                     <p className="mt-1 text-sm text-[var(--muted-foreground)]">
                       {composerName(work.composers)} · {work.composition_year_start ?? "s/d"} ·{" "}
-                      {work.formation_type ?? "formação não informada"}
+                      {work.performing_forces ?? work.formation_type ?? "formação não informada"}
                     </p>
                     <p className="mt-2 text-sm text-[var(--muted-foreground)]">
                       {work.public_summary ?? "Sem resumo público."}

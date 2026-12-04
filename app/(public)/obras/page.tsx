@@ -12,6 +12,7 @@ type WorkRow = {
   composition_year_start: number | null;
   duration_minutes: number | null;
   formation_type: string | null;
+  performing_forces: string | null;
   public_summary: string | null;
   composers: { display_name: string } | Array<{ display_name: string }> | null;
 };
@@ -29,7 +30,7 @@ async function fetchPublishedWorks() {
     const { data, error } = await supabase
       .from("works")
       .select(
-        "id,display_title,canonical_title,slug,composition_year_start,duration_minutes,formation_type,public_summary,composers(display_name)",
+        "id,display_title,canonical_title,slug,composition_year_start,duration_minutes,formation_type,performing_forces,public_summary,composers(display_name)",
       )
       .eq("publication_status", "published")
       .order("display_title", { ascending: true })
@@ -73,7 +74,7 @@ export default async function WorksPage() {
                 <h2 className="text-xl font-normal"><WorkTitle title={work.display_title} /></h2>
                 <p className="mt-1 text-sm text-[var(--muted-foreground)]">
                   {composerName(work.composers)} · {work.composition_year_start ?? "s/d"} ·{" "}
-                  {work.formation_type ?? "formação não informada"}
+                  {work.performing_forces ?? work.formation_type ?? "formação não informada"}
                 </p>
                 {work.public_summary ? (
                   <p className="mt-3 text-sm leading-6 text-[var(--muted-foreground)]">
