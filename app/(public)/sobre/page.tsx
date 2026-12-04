@@ -6,8 +6,8 @@ export default function AboutPage() {
       <h1 className="text-3xl font-semibold">Sobre</h1>
       <Card>
         <p className="text-sm leading-6 text-[var(--muted-foreground)]">
-          Brasil Orquestral é uma plataforma de catalogação, pesquisa e difusão da música
-          brasileira de concerto, com metodologia própria e base relacional estruturada.
+          Brasil Orquestral é um guia de referência para performance de repertório brasileiro
+          para orquestra.
         </p>
       </Card>
     </div>

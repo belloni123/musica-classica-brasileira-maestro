@@ -146,3 +146,11 @@ test('bass trombone stays before the tuba and a perc line always shows under the
   assert.equal(names.indexOf('Percussão'), names.indexOf('Tímpanos') + 1);
   assert.deepEqual(comala.find(row => row.name === 'Percussão'), { name: 'Percussão', quantity: null, detail: 'prato, bombo' });
 });
+test('formula reads voices above and a fanfarra line below', () => {
+  const { formulaInstruments } = load('../lib/catalog/formula.ts', { '@/lib/catalog/options': load('../lib/catalog/options.ts') });
+  const miguez = formulaInstruments('mezzo-soprano solo\ncoro SSAATTBB\n3[1.2.picc] 2 2 2 — 4 2 3[1.2.tbn-bx] 1 — timp+2 — hp — org — cordas\nperc: bombo, prato\nfanfarra: 2 clarins em Fá, 2 clarins em Mi♭');
+  assert.deepEqual(miguez.slice(0, 2).map(row => row.name), ['Mezzo-soprano solo', 'Coro SSAATTBB']);
+  assert.deepEqual(miguez.find(row => row.name === 'Percussão'), { name: 'Percussão', quantity: 2, detail: 'bombo, prato' });
+  assert.deepEqual(miguez.at(-1), { name: 'Fanfarra', quantity: null, detail: '2 clarins em Fá, 2 clarins em Mi♭' });
+  assert.equal(formulaInstruments('2 2 2 2 — 4 2 3 1 — timp — cordas\nobservação solta'), null);
+});

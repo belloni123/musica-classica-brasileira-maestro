@@ -32,6 +32,7 @@ type WorkResult = {
   composition_year_end: number | null;
   duration_minutes: number | null;
   formation_type: string | null;
+  performing_forces: string | null;
   instrumentation_text: string | null;
   public_summary: string | null;
   composers: { display_name: string } | Array<{ display_name: string }> | null;
@@ -167,7 +168,7 @@ async function runAdvancedSearch(params: Record<string, string | undefined>) {
       : supabase.from("works");
     let request = source
       .select(
-        "id,display_title,slug,composition_year_start,composition_year_end,duration_minutes,formation_type,public_summary,composers!inner(display_name)",
+        "id,display_title,slug,composition_year_start,composition_year_end,duration_minutes,formation_type,performing_forces,public_summary,composers!inner(display_name)",
       )
       .eq("publication_status", "published")
       .order("display_title", { ascending: true })
@@ -446,7 +447,7 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
                       {formatDuration(work.duration_minutes) ?? "duração não informada"}
                     </p>
                     <p className="mt-2 text-sm text-[var(--muted-foreground)]">
-                      {work.formation_type ?? "formação não informada"}
+                      {work.performing_forces ?? work.formation_type ?? "formação não informada"}
                     </p>
                   </Card>
                 </Link>

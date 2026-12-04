@@ -28,7 +28,7 @@ export default async function PublicWorkPage({ params }: PageProps) {
     const { data: work, error } = await supabase
       .from("works")
       .select(
-        "id,display_title,composition_year_start,composition_year_end,composition_date_text,formation_type,duration_minutes,composers(display_name)",
+        "id,display_title,composition_year_start,composition_year_end,composition_date_text,formation_type,performing_forces,duration_minutes,composers(display_name)",
       )
       .eq("slug", slug)
       .eq("publication_status", "published")
@@ -49,8 +49,8 @@ export default async function PublicWorkPage({ params }: PageProps) {
           </p>
         </div>
         {hasCompleteCatalogAccess(profile)
-          ? <CatalogWorkDetails workId={work.id} durationMinutes={work.duration_minutes} formationType={work.formation_type} />
-          : <><Card><h2 className="text-2xl">Informações para performance</h2><dl className="mt-4 grid gap-3 text-sm"><div><dt>Duração</dt><dd>{formatDuration(work.duration_minutes) ?? "Não informada"}</dd></div><div><dt>Meio de execução</dt><dd>{work.formation_type ?? "Não informado"}</dd></div></dl></Card><ContentLock signedIn={Boolean(profile)} /></>}
+          ? <CatalogWorkDetails workId={work.id} durationMinutes={work.duration_minutes} formationType={work.performing_forces ?? work.formation_type} />
+          : <><Card><h2 className="text-2xl">Informações para performance</h2><dl className="mt-4 grid gap-3 text-sm"><div><dt>Duração</dt><dd>{formatDuration(work.duration_minutes) ?? "Não informada"}</dd></div><div><dt>Meio de execução</dt><dd>{work.performing_forces ?? work.formation_type ?? "Não informado"}</dd></div></dl></Card><ContentLock signedIn={Boolean(profile)} /></>}
         <Link className="underline" href="/buscar">Voltar à pesquisa</Link>
       </div>
     );

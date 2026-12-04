@@ -18,3 +18,4 @@ Quando o Thiago pedir para publicar, faça tudo, sem pedir comandos a ele:
 ## Regras de conteúdo combinadas com o Thiago
 
 - **Nunca oferecer filtro ou opção "com cordas / sem cordas".** Repertório orquestral tem cordas, sempre. As cordas aparecem só como "cordas" na fórmula e "Cordas" na lista de instrumentos.
+- **Toda correção vale nos dois lugares: plataforma e planilha.** Título, duração, observações, gravações, links de material, fórmula ou retirada de obra: atualize o Supabase **e** a linha da obra na aba "Base de Dados" da planilha (`1ppUFSkFjlpehXG3xtXM9dcziFFaI1tRx_CF2c17GS_M`). Colunas úteis: B título, C subtítulo, K fórmula, L duração, S gravações, W notas de trabalho, X observações sobre a obra, Y edição disponível, Z link da partitura.
