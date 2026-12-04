@@ -6,11 +6,16 @@ import "@fontsource-variable/jost/wght.css";
 import "@fontsource-variable/bodoni-moda/wght.css";
 import "./globals.css";
 
+const siteDescription =
+  "Brasil Orquestral: um guia de referência para performance de repertório brasileiro para orquestra";
+
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.NEXT_PUBLIC_SITE_URL ?? "https://obras.maestrothiagosantos.com.br"),
   title: "Brasil Orquestral",
-  description:
-    "Brasil Orquestral: plataforma de catalogação, pesquisa e difusão da música brasileira de concerto.",
+  description: siteDescription,
+  // Text shown when the link is shared (WhatsApp, redes sociais).
+  openGraph: { title: "Brasil Orquestral", description: siteDescription, siteName: "Brasil Orquestral", locale: "pt_BR", type: "website" },
+  twitter: { card: "summary", title: "Brasil Orquestral", description: siteDescription },
 };
 
 export default function RootLayout({
