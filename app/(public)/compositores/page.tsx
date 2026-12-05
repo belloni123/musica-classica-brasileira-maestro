@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ComposerAvatar } from "@/components/catalog/composer-avatar";
 import { createClient } from "@/lib/supabase/server";
-import { composerBirthplace, composerIndexLetter, sortComposers } from "@/lib/catalog/composers";
+import { composerEntryName, composerIndexLetter, composerLifeSpan, sortComposers } from "@/lib/catalog/composers";
 
 type ComposersPageProps = {
   searchParams: Promise<{ letra?: string }>;
@@ -20,6 +20,12 @@ type ComposerRow = {
   surname: string | null;
   birth_city: string | null;
   birth_state: string | null;
+  entry_name: string | null;
+  birth_date: string | null;
+  birth_date_text: string | null;
+  death_date_text: string | null;
+  death_date: string | null;
+  death_city: string | null;
   short_biography: string | null;
   photo_path: string | null;
   photo_url?: string | null;
@@ -38,7 +44,7 @@ async function fetchPublishedComposers(letter: string) {
   try {
     const supabase = await createClient();
     const composers: ComposerRow[] = [];
-    const publicColumns = "id,display_name,canonical_name,surname,slug,birth_year,death_year,birth_city,birth_state,short_biography";
+    const publicColumns = "id,display_name,canonical_name,surname,entry_name,slug,birth_date,birth_date_text,birth_year,birth_city,birth_state,death_date,death_date_text,death_year,death_city,short_biography";
     // Page before locale-aware sorting, so neither the 500-row cap nor accents lose entries.
     for (let offset = 0; ; offset += 500) {
       const withPhoto = await supabase.from("composers")
@@ -139,11 +145,10 @@ export default async function ComposersPage({ searchParams }: ComposersPageProps
                           <div className="flex items-start gap-4">
                             <ComposerAvatar className="h-20 w-20" name={composer.display_name} src={composer.photo_url} />
                             <div className="min-w-0">
-                              <h3 className="text-xl font-normal">{composer.display_name}</h3>
-                              <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-                                {composer.birth_year ?? "?"} - {composer.death_year ?? ""} ·{" "}
-                                {composerBirthplace(composer.birth_city, composer.birth_state)}
-                              </p>
+                              <h3 className="text-xl font-normal">{composerEntryName(composer)}</h3>
+                              {composerLifeSpan(composer) ? (
+                                <p className="mt-1 text-sm text-[var(--muted-foreground)]">{composerLifeSpan(composer)}</p>
+                              ) : null}
                               {composer.short_biography ? (
                                 <p className="mt-3 line-clamp-3 text-sm leading-6 text-[var(--muted-foreground)]">
                                   {composer.short_biography}
