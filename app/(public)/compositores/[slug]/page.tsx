@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { ComposerAvatar } from "@/components/catalog/composer-avatar";
 import { createClient } from "@/lib/supabase/server";
-import { composerBirthplace } from "@/lib/catalog/composers";
+import { composerEntryName, composerLifeSpan } from "@/lib/catalog/composers";
 import { WorkTitle } from "@/components/catalog/work-title";
 
 type PageProps = {
@@ -17,7 +17,7 @@ export default async function PublicComposerPage({ params }: PageProps) {
 
 
     const supabase = await createClient();
-    const publicColumns = "id,display_name,birth_year,death_year,birth_city,birth_state,short_biography,long_biography";
+    const publicColumns = "id,display_name,canonical_name,entry_name,birth_date,birth_year,birth_city,birth_state,death_date,death_year,death_city,short_biography,long_biography";
     const withPhoto = await supabase
       .from("composers")
       .select(`${publicColumns},photo_path`)
@@ -51,12 +51,11 @@ export default async function PublicComposerPage({ params }: PageProps) {
           <div className="max-w-3xl">
             <p className="mb-3 text-sm text-[var(--accent)]">Compositor</p>
             <h1 className="text-3xl font-semibold leading-tight text-[var(--foreground-strong)] sm:text-4xl md:text-5xl">
-              {composer.display_name}
+              {composerEntryName(composer)}
             </h1>
-            <p className="mt-4 text-lg text-[var(--muted-foreground)]">
-              {composer.birth_year ?? "?"} - {composer.death_year ?? ""} ·{" "}
-              {composerBirthplace(composer.birth_city, composer.birth_state)}
-            </p>
+            {composerLifeSpan(composer) ? (
+              <p className="mt-4 text-lg text-[var(--muted-foreground)]">{composerLifeSpan(composer)}</p>
+            ) : null}
           </div>
         </div>
         <Card className="max-w-4xl">

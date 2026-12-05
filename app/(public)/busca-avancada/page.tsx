@@ -12,7 +12,7 @@ import { hasInstrumentationCriteria, instrumentationCriteria, quantityMode, quan
 import { OrchestraInput } from "@/components/search/orchestra-input";
 import { FilterTags } from "@/components/search/filter-tags";
 import { filterTags } from "@/lib/catalog/filter-tags";
-import { brazilianStates, composerBirthplace, sortComposers } from "@/lib/catalog/composers";
+import { brazilianStates, composerEntryName, composerLifeSpan, sortComposers } from "@/lib/catalog/composers";
 import { brazilianRegions, orchestraTypes, compositionYearLabel } from "@/lib/catalog/options";
 
 import { SearchPagination } from "@/components/ui/search-pagination";
@@ -48,6 +48,10 @@ type ComposerResult = {
   death_year: number | null;
   birth_city: string | null;
   birth_state: string | null;
+  entry_name: string | null;
+  birth_date: string | null;
+  death_date: string | null;
+  death_city: string | null;
 };
 
 export const dynamic = "force-dynamic";
@@ -94,7 +98,7 @@ async function runComposerSearch(params: Record<string, string | undefined>) {
     const deathTo = cleanNumber(params.falecimento_ate);
     let request = supabase
       .from("composers")
-      .select("id,display_name,canonical_name,surname,slug,birth_year,death_year,birth_city,birth_state")
+      .select("id,display_name,canonical_name,surname,entry_name,slug,birth_date,birth_year,birth_city,birth_state,death_date,death_year,death_city")
       .eq("publication_status", "published")
       .order("display_name", { ascending: true })
       .order("id", { ascending: true })
@@ -425,9 +429,9 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
               {sortComposers(composers).slice(0, RESULT_LIMIT).map((composer) => (
                 <Link href={`/compositores/${composer.slug}`} key={composer.id}>
                   <Card className="transition-colors hover:border-[var(--border-strong)]">
-                    <h3 className="text-xl font-normal">{composer.display_name}</h3>
+                    <h3 className="text-xl font-normal">{composerEntryName(composer)}</h3>
                     <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-                      {[composer.birth_year || composer.death_year ? `${composer.birth_year ?? "?"}–${composer.death_year ?? ""}` : null, composerBirthplace(composer.birth_city, composer.birth_state)].filter(Boolean).join(" · ")}
+                      {composerLifeSpan(composer) || "Datas não informadas"}
                     </p>
                   </Card>
                 </Link>

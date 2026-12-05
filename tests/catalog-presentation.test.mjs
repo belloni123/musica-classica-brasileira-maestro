@@ -9,7 +9,7 @@ function load(path, dependencies = {}) {
   new Function('exports', 'require', code)(exports, id => dependencies[id]);
   return exports;
 }
-const { sortComposers, composerIndexLetter, composerBirthplace } = load('../lib/catalog/composers.ts');
+const { sortComposers, composerIndexLetter, composerBirthplace, composerEntryName, composerLifeSpan } = load('../lib/catalog/composers.ts');
 const { instrumentationCode, instrumentationCriteria, matchesInstrumentation, orchestralInstruments, sortInstrumentationRows } = load('../lib/catalog/instrumentation.ts');
 const composer = (display_name, surname = null) => ({ display_name, surname, canonical_name: 'Nome completo' });
 const row = (name, quantity = 2, overrides = {}) => ({ instruments: { name }, minimum_quantity: quantity, maximum_quantity: quantity, quantity_text: null, ...overrides });
@@ -22,6 +22,23 @@ test('surname heading controls ordering and letter filters, including accents an
   assert.equal(sortComposers(rows, 'A').length, 1);
   assert.equal(composerIndexLetter(composer('Heitor Villa-Lobos', 'Villa-Lobos')), 'V');
   assert.equal(sortComposers(rows, 'Z').length, 0);
+});
+test('entry name sorts by the last surname, as in the advisor pattern', () => {
+  const rows = [
+    { display_name: 'Sá Barreto, Homero de', entry_name: 'Barreto, Homero de Sá', canonical_name: 'x' },
+    { display_name: 'Meneleu Campos, Octavio', entry_name: 'Campos, Octávio Meneleu', canonical_name: 'x' },
+    { display_name: 'Álvares Lobo, Elias', entry_name: 'Lobo, Elias Álvares', canonical_name: 'x' },
+  ];
+  assert.deepEqual(sortComposers(rows).map(composerIndexLetter), ['B','C','L']);
+  assert.equal(composerEntryName(rows[0]), 'Barreto, Homero de Sá');
+  assert.equal(composerEntryName({ display_name: 'Levy, Alexandre', entry_name: null, canonical_name: 'x' }), 'Levy, Alexandre');
+});
+test('life span follows the advisor pattern and degrades to years or ?', () => {
+  assert.equal(composerLifeSpan({ birth_city: 'Juiz de Fora', birth_date: '1869-03-20', birth_year: 1869, death_city: 'Juiz de Fora', death_date: '1906-10-10', death_year: 1906 }),
+    '(Juiz de Fora, 20 de março de 1869 – Juiz de Fora, 10 de outubro de 1906)');
+  assert.equal(composerLifeSpan({ birth_city: 'Belém', birth_year: 1834, death_year: 1885 }), '(Belém, 1834 – 1885)');
+  assert.equal(composerLifeSpan({ death_year: 1832 }), '(? – 1832)');
+  assert.equal(composerLifeSpan({}), '');
 });
 test('birthplace displays city and UF without making up absent data', () => {
   assert.equal(composerBirthplace('Rio de Janeiro', 'Rio de Janeiro'), 'Rio de Janeiro — RJ');
