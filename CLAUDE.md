@@ -1,6 +1,6 @@
 # Brasil Orquestral — instruções para o Claude
 
-Leia `docs/claude-code.md` antes de trabalhar. Fale com o Thiago em português do Brasil, em linguagem simples.
+Leia `docs/claude-code.md` e `docs/ata.md` (mapa do projeto, decisões e pendências) antes de trabalhar. Ao fim de uma conversa longa, atualize a ata. Fale com o Thiago em português do Brasil, em linguagem simples.
 
 ## "Publique" / "faça o deploy"
 
