@@ -39,6 +39,8 @@ test('life span follows the advisor pattern and degrades to years or ?', () => {
   assert.equal(composerLifeSpan({ birth_city: 'Belém', birth_year: 1834, death_year: 1885 }), '(Belém, 1834 – 1885)');
   assert.equal(composerLifeSpan({ death_year: 1832 }), '(? – 1832)');
   assert.equal(composerLifeSpan({}), '');
+  assert.equal(composerLifeSpan({ birth_city: 'Vila Rica', birth_date: '1794-03-08', birth_year: 1794, birth_date_text: '8 ou 16 de março de 1794', death_city: 'Mariana', death_date: '1832-01-26', death_year: 1832 }),
+    '(Vila Rica, 8 ou 16 de março de 1794 – Mariana, 26 de janeiro de 1832)');
 });
 test('birthplace displays city and UF without making up absent data', () => {
   assert.equal(composerBirthplace('Rio de Janeiro', 'Rio de Janeiro'), 'Rio de Janeiro — RJ');

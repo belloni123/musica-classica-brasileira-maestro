@@ -50,6 +50,8 @@ type ComposerResult = {
   birth_state: string | null;
   entry_name: string | null;
   birth_date: string | null;
+  birth_date_text: string | null;
+  death_date_text: string | null;
   death_date: string | null;
   death_city: string | null;
 };
@@ -98,7 +100,7 @@ async function runComposerSearch(params: Record<string, string | undefined>) {
     const deathTo = cleanNumber(params.falecimento_ate);
     let request = supabase
       .from("composers")
-      .select("id,display_name,canonical_name,surname,entry_name,slug,birth_date,birth_year,birth_city,birth_state,death_date,death_year,death_city")
+      .select("id,display_name,canonical_name,surname,entry_name,slug,birth_date,birth_date_text,birth_year,birth_city,birth_state,death_date,death_date_text,death_year,death_city")
       .eq("publication_status", "published")
       .order("display_name", { ascending: true })
       .order("id", { ascending: true })

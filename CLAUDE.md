@@ -19,3 +19,13 @@ Quando o Thiago pedir para publicar, faça tudo, sem pedir comandos a ele:
 
 - **Nunca oferecer filtro ou opção "com cordas / sem cordas".** Repertório orquestral tem cordas, sempre. As cordas aparecem só como "cordas" na fórmula e "Cordas" na lista de instrumentos.
 - **Toda correção vale nos dois lugares: plataforma e planilha.** Título, duração, observações, gravações, links de material, fórmula ou retirada de obra: atualize o Supabase **e** a linha da obra na aba "Base de Dados" da planilha (`1ppUFSkFjlpehXG3xtXM9dcziFFaI1tRx_CF2c17GS_M`). Colunas úteis: B título, C subtítulo, K fórmula, L duração, S gravações, W notas de trabalho, X observações sobre a obra, Y edição disponível, Z link da partitura.
+- **Duas datas em conflito:** diante de duas datas fundamentadas por fontes importantes, ainda que conflitantes, esgotado o desempate, mantêm-se as duas (ex.: "8 ou 16 de março de 1794"; colunas `birth_date_text` / `death_date_text` em `composers`). Ordem de consulta para dados biográficos: ABM, Dicionário Cravo Albin, teses (Enciclopédia da Música Brasileira quando citada); conferir também no Musica Brasilis e no Arte de Toda Gente.
+- **Verbete do compositor:** "Valle, Francisco Magalhães do (Juiz de Fora, 20 de março de 1869 – Juiz de Fora, 10 de outubro de 1906)", em `composers.entry_name`, pelo último sobrenome. Fontes em `biography_source`, dúvidas em `notes`. Manter igual à aba "Compositores" da planilha.
+
+## Deveres de casa do Thiago
+
+Doc: `1zqmCKavYZUdbYpadKPJ7myL-RSuJZGAmuUUFncU-E5s` (Google Docs, "Brasil Orquestral – Deveres de casa do Thiago").
+
+- **No começo de toda conversa**, leia o doc (Drive `read_file_content`). O que tiver "Resposta:" preenchida: aplique no Supabase e na planilha e mova o item para "Resolvidas", com a data.
+- **Toda dúvida musical** que o Thiago precise resolver ou saber vai para "Abertas", numerada, com contexto e fontes, e uma linha "Resposta:".
+- Para editar o doc é preciso o conector Google Docs. Sem ele, liste no chat o que entraria ou sairia do doc.

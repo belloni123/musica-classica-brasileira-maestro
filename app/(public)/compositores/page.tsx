@@ -22,6 +22,8 @@ type ComposerRow = {
   birth_state: string | null;
   entry_name: string | null;
   birth_date: string | null;
+  birth_date_text: string | null;
+  death_date_text: string | null;
   death_date: string | null;
   death_city: string | null;
   short_biography: string | null;
@@ -42,7 +44,7 @@ async function fetchPublishedComposers(letter: string) {
   try {
     const supabase = await createClient();
     const composers: ComposerRow[] = [];
-    const publicColumns = "id,display_name,canonical_name,surname,entry_name,slug,birth_date,birth_year,birth_city,birth_state,death_date,death_year,death_city,short_biography";
+    const publicColumns = "id,display_name,canonical_name,surname,entry_name,slug,birth_date,birth_date_text,birth_year,birth_city,birth_state,death_date,death_date_text,death_year,death_city,short_biography";
     // Page before locale-aware sorting, so neither the 500-row cap nor accents lose entries.
     for (let offset = 0; ; offset += 500) {
       const withPhoto = await supabase.from("composers")

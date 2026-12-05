@@ -41,8 +41,8 @@ export function composerEntryName(composer: ComposerName) {
 }
 
 type ComposerLife = {
-  birth_date?: string | null; birth_year?: number | null; birth_city?: string | null;
-  death_date?: string | null; death_year?: number | null; death_city?: string | null;
+  birth_date?: string | null; birth_year?: number | null; birth_city?: string | null; birth_date_text?: string | null;
+  death_date?: string | null; death_year?: number | null; death_city?: string | null; death_date_text?: string | null;
 };
 
 const months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -53,14 +53,15 @@ function lifeDate(date?: string | null, year?: number | null) {
   return year ? String(year) : "";
 }
 
-function lifeEvent(city?: string | null, date?: string | null, year?: number | null) {
-  return [city?.trim(), lifeDate(date, year)].filter(Boolean).join(", ") || "?";
+// A text date ("8 ou 16 de março de 1794") keeps two well-founded but conflicting dates.
+function lifeEvent(city?: string | null, date?: string | null, year?: number | null, text?: string | null) {
+  return [city?.trim(), text?.trim() || lifeDate(date, year)].filter(Boolean).join(", ") || "?";
 }
 
 /** Life dates in the advisor's pattern: (Juiz de Fora, 20 de março de 1869 – Juiz de Fora, 10 de outubro de 1906). */
 export function composerLifeSpan(composer: ComposerLife) {
-  const birth = lifeEvent(composer.birth_city, composer.birth_date, composer.birth_year);
-  const death = lifeEvent(composer.death_city, composer.death_date, composer.death_year);
+  const birth = lifeEvent(composer.birth_city, composer.birth_date, composer.birth_year, composer.birth_date_text);
+  const death = lifeEvent(composer.death_city, composer.death_date, composer.death_year, composer.death_date_text);
   if (birth === "?" && death === "?") return "";
   return `(${birth} – ${death})`;
 }

@@ -17,7 +17,7 @@ export default async function PublicComposerPage({ params }: PageProps) {
 
 
     const supabase = await createClient();
-    const publicColumns = "id,display_name,canonical_name,entry_name,birth_date,birth_year,birth_city,birth_state,death_date,death_year,death_city,short_biography,long_biography";
+    const publicColumns = "id,display_name,canonical_name,entry_name,birth_date,birth_date_text,birth_year,birth_city,birth_state,death_date,death_date_text,death_year,death_city,short_biography,long_biography";
     const withPhoto = await supabase
       .from("composers")
       .select(`${publicColumns},photo_path`)
