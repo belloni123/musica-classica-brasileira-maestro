@@ -1,6 +1,8 @@
 import { SignInLinks } from "@/components/layout/sign-in-links";
 import { notFound } from "next/navigation";
 import { Card } from "@/components/ui/card";
+import { ExternalLink } from "@/components/ui/external-link";
+import { safeExternalUrl } from "@/lib/catalog/types";
 import { catalogResources, getCatalogResource } from "@/lib/catalog/resources";
 import { createClient } from "@/lib/supabase/server";
 
@@ -97,15 +99,10 @@ export default async function ResourcePage({ params }: PageProps) {
                   <p className="mt-1 text-sm text-[var(--muted-foreground)]">
                     {source.type} · {[source.city, source.state, source.country].filter(Boolean).join(", ") || "-"}
                   </p>
-                  {source.website ? (
-                    <a
-                      className="mt-2 block text-sm text-[var(--catalog-blue)]"
-                      href={source.website}
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      Site
-                    </a>
+                  {safeExternalUrl(source.website) ? (
+                    <p className="mt-2 text-sm">
+                      <ExternalLink href={safeExternalUrl(source.website)!}>Site</ExternalLink>
+                    </p>
                   ) : null}
                 </Card>
               ))}
