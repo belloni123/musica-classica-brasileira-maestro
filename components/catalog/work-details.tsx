@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { ExternalLink, TextWithLinks } from "@/components/ui/external-link";
 import { createClient } from "@/lib/supabase/server";
 import { firstRelated, safeExternalUrl, type WorkDetails } from "@/lib/catalog/types";
 import { instrumentationCode, sortInstrumentationRows } from "@/lib/catalog/instrumentation";
@@ -63,7 +64,7 @@ export async function CatalogWorkDetails({ workId, durationMinutes, formationTyp
       <div className="mt-6 border-t border-[var(--border)] pt-5">
         <h3 className="text-xl">Observações</h3>
         <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[var(--muted-foreground)]">
-          {data?.performance_notes || "Nenhuma observação informada."}
+          {data?.performance_notes ? <TextWithLinks text={data.performance_notes} /> : "Nenhuma observação informada."}
         </p>
       </div>
     </Card>
@@ -72,7 +73,7 @@ export async function CatalogWorkDetails({ workId, durationMinutes, formationTyp
       {recordings.data?.length ? <ul className="mt-3 grid gap-3">{recordings.data.map(recording => {
         const href = safeExternalUrl(recording.url);
         return <li key={recording.id}>
-          {href ? <a className="underline" href={href} target="_blank" rel="noopener noreferrer">{recordingPlatform(href)}</a> : null}
+          {href ? <ExternalLink href={href}>{recordingPlatform(href)}</ExternalLink> : null}
           {href && recording.description ? " · " : null}{recording.description}
         </li>;
       })}</ul> : <p className="mt-3 text-sm text-[var(--muted-foreground)]">Não foi encontrada gravação desta obra.</p>}
@@ -83,7 +84,7 @@ export async function CatalogWorkDetails({ workId, durationMinutes, formationTyp
         {mainSource && (
           <p className="mt-3 break-words">
             {mainSourceUrl
-              ? <a className="underline" href={mainSourceUrl} target="_blank" rel="noopener noreferrer">{mainSource}</a>
+              ? <ExternalLink href={mainSourceUrl}>{mainSource}</ExternalLink>
               : mainSource}
           </p>
         )}
@@ -92,7 +93,7 @@ export async function CatalogWorkDetails({ workId, durationMinutes, formationTyp
           <p className="text-sm">Partitura: {source.score_available ? "disponível" : "não confirmada"} · Partes: {source.parts_available ? "disponíveis" : "não confirmadas"}</p>
           {source.access_conditions?.trim() && <p>{source.access_conditions}</p>}
           <div className="flex gap-3">{[["Consulta",source.perusal_score_url],["Compra",source.purchase_url],["Locação",source.rental_url]].map(([label,url]) => {
-            const href = safeExternalUrl(url); return href ? <a key={label} className="underline" href={href} target="_blank" rel="noopener noreferrer">{label}</a> : null;
+            const href = safeExternalUrl(url); return href ? <ExternalLink key={label} href={href}>{label}</ExternalLink> : null;
           })}</div>
         </div>)}
       </Card>

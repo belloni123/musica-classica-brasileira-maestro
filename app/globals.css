@@ -93,3 +93,21 @@ textarea {
     transparent 16px
   );
 }
+
+/* Links to other sites (recordings, scores, sources): always look clickable. */
+.external-link {
+  color: #2f5f9e;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.external-link::after {
+  content: "\00a0↗";
+  font-size: 0.85em;
+}
+
+.external-link:hover {
+  color: var(--deep-blue);
+  text-decoration-thickness: 2px;
+}
