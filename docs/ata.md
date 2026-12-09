@@ -52,11 +52,19 @@ Leia junto com o `CLAUDE.md`. Aqui ficam o mapa do projeto, o que foi decidido c
 - Verbetes dos 27 compositores revistos nas fontes acima; removidos os cadastros duplicados de Miguez, Elias Álvares Lobo e Delgado de Carvalho. A obra publicada de Álvares Lobo estava no cadastro duplicado e foi transferida antes.
 - Resolvidos pelo Thiago: Carlos Gomes nasceu em 11/7/1836; Braga morreu em 14/3/1945; Sá Barreto morreu em 2/12/1924; Gama Malcher morreu em 17/1/1921; Castro Lobo nasceu em "8 ou 16 de março de 1794".
 
+### 07–08/12/2026
+
+- Links externos (gravações, material, sites) em azul, sublinhados e com ↗; endereços nas Observações viram links (sugestão de um usuário).
+- Corrigida a busca por instrumentação: a visão `catalog_instrumentation_search_works` não tinha `performing_forces`, e toda busca com instrumentação falhava desde 04/12. **Coluna nova pedida pela busca avançada precisa entrar também nessa visão.**
+- Busca avançada ganhou o filtro "Com gravação / Sem gravação" (função `works_with_recordings()`; gravação só em CD, sem link, também conta). Campos calculados do PostgREST não servem em `works`, que tem permissão por coluna.
+- Iara (Gama Malcher): link da montagem completa da ópera na coluna X da planilha (obra ainda fora da plataforma).
+- **Correções feitas pelo Thiago no painel:** ficam em `revision_history` (campo, valor anterior, valor novo, data). A cada publicação, passar para a planilha o que mudou desde a última conferência.
+
 ## Pendências do Claude
 
 As dúvidas musicais do Thiago ficam no Google Doc. Aqui ficam só as tarefas técnicas:
 
 1. **Números da busca a partir da fórmula** (passo 5 do plano Daniels, `docs/pendencias-thiago.md` item 9): a tabela `work_instrumentation` ainda é mantida à parte da fórmula.
-2. *O Triunfo da América* e *La sirinetta* têm fórmula na planilha, mas não no banco.
+2. *O Triunfo da América* e *La sirinetta* têm fórmula na planilha, mas não no banco. Sem instrumentação cadastrada também estão *A louca* (Álvares Lobo) e *Vozes Vespertinas* (Fróes); as quatro ficam fora da busca por instrumentação.
 3. Compositores sem obra publicada (em 05/12): Damião Barbosa de Araújo, João Gomes de Araújo, Gurjão, Macedo, Carlos de Mesquita, Henrique Alves de Mesquita, Elpídio Pereira e Araújo Vianna. Eles aparecem na lista; confirmar com o Thiago se ficam.
 4. Quando o conector Google Docs estiver ativo, passar a editar o doc de deveres de casa direto (hoje só leitura).
