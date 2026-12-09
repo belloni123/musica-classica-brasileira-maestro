@@ -60,3 +60,9 @@ As dúvidas musicais do Thiago ficam no Google Doc. Aqui ficam só as tarefas t�
 2. *O Triunfo da América* e *La sirinetta* têm fórmula na planilha, mas não no banco.
 3. Compositores sem obra publicada (em 05/12): Damião Barbosa de Araújo, João Gomes de Araújo, Gurjão, Macedo, Carlos de Mesquita, Henrique Alves de Mesquita, Elpídio Pereira e Araújo Vianna. Eles aparecem na lista; confirmar com o Thiago se ficam.
 4. Quando o conector Google Docs estiver ativo, passar a editar o doc de deveres de casa direto (hoje só leitura).
+
+## Editor de Reels (09/12)
+
+- Ferramenta à parte do site: `ferramentas/editor-de-video/index.html`, publicada como página do Claude (https://claude.ai/artifact/P1Q2PEdHAV5BGy6QizefnD, slug `b2373d4e-0b5f-4f87-9be7-4c8f4c2dcece`). Para mudar: edite o arquivo e republique com `publish_files` nesse slug.
+- Roda no aparelho do Thiago (WebCodecs + biblioteca mediabunny 1.66.3 do jsdelivr): o vídeo não é enviado, então não há limite de tamanho. Faz gancho no começo, corte de início/fim e de trechos, enquadramento 9:16, 4:5, 1:1 ou original, frase na tela e exportação em MP4 H.264 a 30 fps.
+- Próxima etapa combinada: legendas automáticas e sugestão de ganchos pela fala. Precisa de um modelo de transcrição; o huggingface.co está bloqueado na rede do ambiente.
