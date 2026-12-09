@@ -114,6 +114,14 @@ async function runComposerSearch(params: Record<string, string | undefined>) {
     if (birthTo !== null) request = request.lte("birth_year", birthTo);
     if (deathFrom !== null) request = request.gte("death_year", deathFrom);
     if (deathTo !== null) request = request.lte("death_year", deathTo);
+    if (isChecked(params.com_gravacao) || isChecked(params.sem_gravacao)) {
+      const recorded = await supabase.rpc("works_with_recordings");
+      if (recorded.error) throw recorded.error;
+      const ids = (recorded.data ?? []) as string[];
+      if (isChecked(params.com_gravacao)) request = request.in("id", ids);
+      else if (ids.length) request = request.not("id", "in", `(${ids.join(",")})`);
+    }
+
     const { data, error } = await request;
     if (error) throw error;
     return { composers: (data ?? []) as ComposerResult[], error: null };
@@ -404,6 +412,20 @@ export default async function AdvancedSearchPage({ searchParams }: AdvancedSearc
               <label className="flex items-center gap-2">
                 <input defaultChecked={isChecked(params.sem_coro)} name="sem_coro" type="checkbox" />
                 Sem coro
+              </label>
+            </div>
+          </details>
+
+          <details className="bg-[var(--panel-blue)] p-3" open={isChecked(params.com_gravacao) || isChecked(params.sem_gravacao)}>
+            <summary className="cursor-pointer text-sm font-semibold">Gravação</summary>
+            <div className="mt-4 grid gap-2 text-sm">
+              <label className="flex items-center gap-2">
+                <input defaultChecked={isChecked(params.com_gravacao)} name="com_gravacao" type="checkbox" />
+                Com gravação
+              </label>
+              <label className="flex items-center gap-2">
+                <input defaultChecked={isChecked(params.sem_gravacao)} name="sem_gravacao" type="checkbox" />
+                Sem gravação
               </label>
             </div>
           </details>

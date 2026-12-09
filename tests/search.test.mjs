@@ -23,6 +23,8 @@ test('reject inverted ranges and contradictory choir filters', () => {
   validateSearchRanges({duracao_de:'',duracao_ate:''});
   assert.throws(() => validateSearchRanges({duracao_de:'20',duracao_ate:'10'}));
   assert.throws(() => validateSearchRanges({coro:'on',sem_coro:'on'}));
+  assert.throws(() => validateSearchRanges({com_gravacao:'on',sem_gravacao:'on'}));
+  assert.doesNotThrow(() => validateSearchRanges({com_gravacao:'on'}));
 });
 test('normalize accents/hyphens and remove filter syntax', () => {
   assert.equal(searchPattern('João Villa-Lobos'), '%joao%villa%lobos%');

@@ -21,7 +21,7 @@ const textLabels: Record<string, string> = {
   solista_instrumental: "Solista",
   solista_vocal: "Voz",
 };
-const checkLabels: Record<string, string> = { solista: "Com solista", coro: "Com coro", sem_coro: "Sem coro" };
+const checkLabels: Record<string, string> = { solista: "Com solista", coro: "Com coro", sem_coro: "Sem coro", com_gravacao: "Com gravação", sem_gravacao: "Sem gravação" };
 
 function hrefWithout(path: string, params: Record<string, string | undefined>, remove: string[]) {
   const query = new URLSearchParams();

@@ -25,6 +25,7 @@ export function validateSearchRanges(params: Record<string, string | undefined>)
     if (from !== null && to !== null && from > to) throw new Error("O início do intervalo deve ser menor ou igual ao fim.");
   }
   if (params.coro && params.sem_coro) throw new Error("Escolha com coro ou sem coro, não ambos.");
+  if (params.com_gravacao && params.sem_gravacao) throw new Error("Escolha com gravação ou sem gravação, não ambos.");
 }
 
 export function pageNumber(value?: string) {
