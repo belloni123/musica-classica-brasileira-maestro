@@ -114,13 +114,6 @@ async function runComposerSearch(params: Record<string, string | undefined>) {
     if (birthTo !== null) request = request.lte("birth_year", birthTo);
     if (deathFrom !== null) request = request.gte("death_year", deathFrom);
     if (deathTo !== null) request = request.lte("death_year", deathTo);
-    if (isChecked(params.com_gravacao) || isChecked(params.sem_gravacao)) {
-      const recorded = await supabase.rpc("works_with_recordings");
-      if (recorded.error) throw recorded.error;
-      const ids = (recorded.data ?? []) as string[];
-      if (isChecked(params.com_gravacao)) request = request.in("id", ids);
-      else if (ids.length) request = request.not("id", "in", `(${ids.join(",")})`);
-    }
 
     const { data, error } = await request;
     if (error) throw error;
@@ -209,6 +202,17 @@ async function runAdvancedSearch(params: Record<string, string | undefined>) {
     if (isChecked(params.coro)) request = request.eq("has_choir", true);
     if (isChecked(params.sem_coro)) request = request.eq("has_choir", false);
     if (isChecked(params.solista)) request = request.eq("has_soloist", true);
+
+    const withRecording = isChecked(params.com_gravacao);
+    if (withRecording || isChecked(params.sem_gravacao)) {
+      // Both sources return work IDs. Apply the condition to the query, not the paginated results.
+      const recorded = await supabase.rpc("works_with_recordings");
+      if (recorded.error) throw new Error("Não foi possível consultar as gravações. Tente novamente.");
+      const ids = (recorded.data ?? []) as string[];
+      if (withRecording && ids.length === 0) return { works: [] as WorkResult[], error: null };
+      if (withRecording) request = request.in("id", ids);
+      else if (ids.length) request = request.not("id", "in", `(${ids.join(",")})`);
+    }
 
     const { data, error } = await request;
     if (error) {
