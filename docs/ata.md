@@ -56,6 +56,9 @@ Leia junto com o `CLAUDE.md`. Aqui ficam o mapa do projeto, o que foi decidido c
 
 - Links externos (gravações, material, sites) em azul, sublinhados e com ↗; endereços nas Observações viram links (sugestão de um usuário).
 - Corrigida a busca por instrumentação: a visão `catalog_instrumentation_search_works` não tinha `performing_forces`, e toda busca com instrumentação falhava desde 04/12. **Coluna nova pedida pela busca avançada precisa entrar também nessa visão.**
+- Busca avançada ganhou o filtro "Com gravação / Sem gravação" (função `works_with_recordings()`; gravação só em CD, sem link, também conta). Campos calculados do PostgREST não servem em `works`, que tem permissão por coluna.
+- Iara (Gama Malcher): link da montagem completa da ópera na coluna X da planilha (obra ainda fora da plataforma).
+- **Correções feitas pelo Thiago no painel:** ficam em `revision_history` (campo, valor anterior, valor novo, data). A cada publicação, passar para a planilha o que mudou desde a última conferência.
 
 ## Pendências do Claude
 
