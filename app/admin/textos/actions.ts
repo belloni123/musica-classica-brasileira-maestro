@@ -23,6 +23,7 @@ export async function saveSiteTexts(formData: FormData) {
     keys: rows.map((row) => row.key),
   }).catch(() => undefined);
 
+  revalidatePath("/");
   revalidatePath("/cadastro");
   revalidatePath("/minha-conta");
   revalidatePath("/admin/textos");
