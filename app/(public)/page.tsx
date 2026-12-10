@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth/session";
 import { Button } from "@/components/ui/button";
+import { CatalogCounts } from "@/components/catalog/catalog-counts";
 
-// A chamada "Ainda não tem cadastro?" depende de quem está vendo a página.
+// A chamada "Ainda não tem cadastro?" depende de quem está vendo a página,
+// e os números do catálogo são lidos a cada visita.
 export const dynamic = "force-dynamic";
 
 const introVideo = "https://player.vimeo.com/video/1247836653?h=e53ef1da29&dnt=1";
@@ -29,6 +31,7 @@ export default async function HomePage() {
           title="Apresentação do Brasil Orquestral"
         />
       </div>
+      <CatalogCounts />
       <div className="grid gap-4 text-[1.0625rem] leading-relaxed text-[var(--foreground)]">
         <h1 className="font-serif text-[1.9rem] leading-tight" id="apresentacao">Sobre o Brasil Orquestral</h1>
         {introduction.map((paragraph) => <p key={paragraph.slice(0, 32)}>{paragraph}</p>)}
