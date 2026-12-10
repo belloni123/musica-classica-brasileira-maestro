@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   // Text shown when the link is shared (WhatsApp, redes sociais).
   openGraph: { title: "Brasil Orquestral", description: siteDescription, siteName: "Brasil Orquestral", locale: "pt_BR", type: "website" },
   twitter: { card: "summary", title: "Brasil Orquestral", description: siteDescription },
+  // Fase de testes: o site é acessado só por link e não deve aparecer em buscadores.
+  // Não bloquear no robots.txt: o buscador precisa ler esta marca para tirar as páginas já indexadas.
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true } },
 };
 
 export default function RootLayout({
