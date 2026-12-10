@@ -28,7 +28,7 @@ export default async function AdminSiteTextsPage({ searchParams }: PageProps) {
         <div>
           <h1 className="text-3xl font-semibold">Textos do site</h1>
           <p className="mt-2 text-[var(--muted-foreground)]">
-            Mensagens que aparecem para quem se cadastra. Deixe um campo vazio para voltar ao texto padrão.
+            A apresentação da página inicial e as mensagens para quem se cadastra. Deixe um campo vazio para voltar ao texto padrão.
           </p>
         </div>
         <Card>
@@ -48,7 +48,7 @@ export default async function AdminSiteTextsPage({ searchParams }: PageProps) {
                 {siteTextLabels[key].label}
                 <span className="text-xs font-normal text-[var(--muted-foreground)]">{siteTextLabels[key].help}</span>
                 <textarea
-                  className="min-h-32 rounded-md border border-[var(--border-strong)] bg-white px-3 py-2 text-sm font-normal leading-6 outline-none focus-visible:shadow-[var(--focus-shadow)]"
+                  className={`${key === "home_intro" ? "min-h-96" : "min-h-32"} rounded-md border border-[var(--border-strong)] bg-white px-3 py-2 text-sm font-normal leading-6 outline-none focus-visible:shadow-[var(--focus-shadow)]`}
                   defaultValue={texts[key]}
                   maxLength={SITE_TEXT_MAX_LENGTH}
                   name={key}
