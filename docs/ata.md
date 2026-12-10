@@ -62,6 +62,8 @@ Leia junto com o `CLAUDE.md`. Aqui ficam o mapa do projeto, o que foi decidido c
 - **Correções feitas pelo Thiago no painel:** ficam em `revision_history` (campo, valor anterior, valor novo, data). A cada publicação, passar para a planilha o que mudou desde a última conferência.
 
 - **Gravações: preferir Spotify ou YouTube à Naxos** (a Naxos não toca de graça). Em 10/12 as 13 gravações só "CD Naxos" ganharam link do álbum no Spotify; a da *Sinfonia* de Oswald estava errada (o CD 8.574405 não tem Oswald) e foi trocada pela OSB (2009). A Naxos lançou a op. 43 em 2026 (8.574643, Minas Gerais/Mechetti), sem link no Spotify encontrado.
+- Texto de apresentação da página inicial passou a ser editável no painel (Textos do site → "Apresentação da página inicial"; parágrafos separados por linha em branco).
+- **Relatório de trabalho** (10/12), documento "Brasil Orquestral – Relatório de trabalho" no Claude Docs (https://claude.ai/artifact/D67KUrHHUAiNWQLq5bG1CX). Parte 1, interna: o que mudou e o que depende do Thiago, com contagens (44 obras sem duração, 19 fórmulas a revisar, 9 sem fórmula). Parte 2, externa, para a tese: o processo descrito como operação, com a parte técnica atribuída ao Felipe, **sem mencionar IA, código ou Git**. Ao atualizar, manter essas duas regras.
 
 ## Pendências do Claude
 
