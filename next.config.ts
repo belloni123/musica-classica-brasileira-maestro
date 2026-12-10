@@ -25,6 +25,11 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: [
           {
+            // Fase de testes: fora dos buscadores (vale também para imagens e PDFs).
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow, noarchive",
+          },
+          {
             key: "X-Content-Type-Options",
             value: "nosniff",
           },

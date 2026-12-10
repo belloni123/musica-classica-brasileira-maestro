@@ -64,6 +64,8 @@ Leia junto com o `CLAUDE.md`. Aqui ficam o mapa do projeto, o que foi decidido c
 - **Gravações: preferir Spotify ou YouTube à Naxos** (a Naxos não toca de graça). Em 10/12 as 13 gravações só "CD Naxos" ganharam link do álbum no Spotify; a da *Sinfonia* de Oswald estava errada (o CD 8.574405 não tem Oswald) e foi trocada pela OSB (2009). A Naxos lançou a op. 43 em 2026 (8.574643, Minas Gerais/Mechetti), sem link no Spotify encontrado.
 - Texto de apresentação da página inicial passou a ser editável no painel (Textos do site → "Apresentação da página inicial"; parágrafos separados por linha em branco).
 - **Relatório de trabalho** (10/12), documento "Brasil Orquestral – Relatório de trabalho" no Claude Docs (https://claude.ai/artifact/D67KUrHHUAiNWQLq5bG1CX). Parte 1, interna: o que mudou e o que depende do Thiago, com contagens (44 obras sem duração, 19 fórmulas a revisar, 9 sem fórmula). Parte 2, externa, para a tese: o processo descrito como operação, com a parte técnica atribuída ao Felipe, **sem mencionar IA, código ou Git**. Ao atualizar, manter essas duas regras.
+- **Site fora dos buscadores (10/12, pedido do Thiago):** fase de testes, acesso só por link. Marca `noindex` no `app/layout.tsx` e cabeçalho `X-Robots-Tag` no `next.config.ts`. Não bloquear no robots.txt (o Google precisa ler a marca para tirar o que já indexou). Retirar as duas marcas quando o Thiago liberar o site.
+- *Andante expressivo* (Nepomuceno): 5', composto em 1896 (versão para cordas do 2º mov. do Quarteto n. 2), estreado em fev/1902 em Petrópolis; ano corrigido de 1902 para 1896 no site e na planilha (linha 252).
 
 ## Pendências do Claude
 
