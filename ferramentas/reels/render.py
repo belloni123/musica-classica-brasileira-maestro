@@ -125,6 +125,13 @@ def quebrar(d, s, f, maxw):
     if cur: out.append(cur)
     return out
 
+_logos = {}
+def logo(nome, larg):
+    if nome not in _logos:
+        im = Image.open(os.path.join(AQUI, nome)).convert('RGBA')
+        w = int(W * larg); _logos[nome] = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+    return _logos[nome]
+
 _grad = None
 def sobreposicao(f, t, s):
     global _grad
@@ -149,6 +156,12 @@ def sobreposicao(f, t, s):
             yl = y + (len(ls) - 0.5) * fnt.size * 1.1 + 14
             fl = ESTILO['filete_largura'] * k
             d.rectangle((W/2 - fl/2, yl, W/2 + fl/2, yl + 2), fill=ESTILO['filete_cor'] + (al,))
+    for lg in R.get('logos', []):
+        if lg['a'] <= t < lg['b']:
+            k = max(0.0, min(1.0, (t - lg['a']) / 0.35, (lg['b'] - t) / 0.25))
+            im = logo(lg['img'], lg.get('largura', 0.78))
+            a = im.getchannel('A').point(lambda v: int(v * k))
+            f.paste(im, (int((W - im.width) / 2), int(H * lg.get('y', ESTILO['nome_y']) - im.height / 2 + (1 - k) * 14)), a)
     c = legenda(t) if s.get('cap', True) else None
     if c:
         for i, ln in enumerate(quebrar(d, c, F_LEG, W * 0.8)):

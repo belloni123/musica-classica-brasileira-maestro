@@ -200,16 +200,18 @@
    "y": 0.45
   },
   {
-   "a": 93.0,
-   "b": 97.2,
-   "texto": "Contraponto",
-   "tipo": "pessoa"
-  },
-  {
    "a": 109.2,
    "b": 115.3,
    "texto": "Link na bio",
    "tipo": "pessoa"
+  }
+ ],
+ "logos": [
+  {
+   "a": 93.0,
+   "b": 97.2,
+   "img": "marcas/contraponto.png",
+   "largura": 0.78
   }
  ]
 }
