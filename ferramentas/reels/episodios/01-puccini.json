@@ -1,47 +1,215 @@
-{"src":"/home/user/musica-classica-brasileira-maestro/puccini-sincronizado.mp4","start":2.55,"end":115.3,
- "imgdir":"/tmp/claude-0/s/937775272214/scratchpad/img/aic",
- "words":"/tmp/claude-0/s/937775272214/scratchpad/puccini2/meu.json",
- "fix":{"ida":"Aida","como isso":"comuns","só tão":"sótão","boheme":"Bohème","mimi":"Mimì","áreas":"árias","que gel da manina":"Che gelida manina"},
- "creditos":{
-  "boheme_cartaz.jpg":"Adolfo Hohenstein, cartaz de La Bohème (1896), domínio público, Wikimedia Commons",
-  "boheme_1895.jpg":"Adolfo Hohenstein, anúncio de La Bohème (1895), domínio público, Wikimedia Commons",
-  "verdi.jpg":"Ferdinand Mulnier, Giuseppe Verdi (c. 1872), CC0, Art Institute of Chicago",
-  "olimpo1.jpg":"François Verdier, Deuses no Olimpo, CC0, Art Institute of Chicago",
-  "caillebotte.jpg":"Gustave Caillebotte, Rua de Paris, dia de chuva (1877), CC0, Art Institute of Chicago",
-  "costureira.jpg":"Claude Hoin, Costureira, CC0, Art Institute of Chicago",
-  "pardon.jpg":"Gaston La Touche, Pardon na Bretanha (1896), CC0, Art Institute of Chicago",
-  "munch.jpg":"Edvard Munch, Moça à janela (1893), CC0, Art Institute of Chicago",
-  "moonrise.jpg":"George Inness, Nascer da lua (1891), CC0, Art Institute of Chicago",
-  "carnaval.jpg":"Henri de Toulouse-Lautrec, Carnaval (1894), CC0, Art Institute of Chicago"},
- "shots":[
-  {"a":2.55,"b":12.3,"type":"face"},
-  {"a":12.3,"b":15.6,"type":"image","img":"puccini_nome.jpg","fit":"cover","focus":[0.5,0.5]},
-  {"a":15.6,"b":20.6,"type":"face","zoom":1.12,"cy":0.40},
-  {"a":20.6,"b":23.2,"type":"image","img":"verdi.jpg","y":0.50},
-  {"a":23.2,"b":26.8,"type":"face"},
-  {"a":26.8,"b":30.2,"type":"image","img":"olimpo1.jpg","y":0.46},
-  {"a":30.2,"b":33.6,"type":"image","img":"caillebotte.jpg","y":0.46},
-  {"a":33.6,"b":39.8,"type":"face","zoom":1.12,"cy":0.40},
-  {"a":39.8,"b":43.7,"type":"image","img":"boheme_cartaz_limpo.jpg","fit":"cover","focus":[0.5,0.5]},
-  {"a":43.7,"b":47.7,"type":"image","img":"boheme_1895.jpg","y":0.46},
-  {"a":47.7,"b":50.3,"type":"image","img":"costureira.jpg","y":0.50},
-  {"a":50.3,"b":53.9,"type":"image","img":"pardon.jpg","y":0.46},
-  {"a":53.9,"b":59.5,"type":"image","img":"munch.jpg","focus":[0.6,0.45]},
-  {"a":59.5,"b":64.4,"type":"face","zoom":1.12,"cy":0.40},
-  {"a":64.4,"b":68.6,"type":"card","cap":false},
-  {"a":68.6,"b":78.7,"type":"face"},
-  {"a":78.7,"b":84.4,"type":"image","img":"moonrise.jpg","y":0.50},
-  {"a":84.4,"b":87.4,"type":"face","zoom":1.12,"cy":0.40},
-  {"a":87.4,"b":89.0,"type":"image","img":"carnaval.jpg","focus":[0.5,0.4]},
-  {"a":89.0,"b":115.3,"type":"face"}
+{
+ "src": "/home/user/musica-classica-brasileira-maestro/puccini-sincronizado.mp4",
+ "start": 2.55,
+ "end": 115.3,
+ "imgdir": "/tmp/claude-0/s/937775272214/scratchpad/img/aic",
+ "words": "/tmp/claude-0/s/937775272214/scratchpad/puccini2/meu.json",
+ "fix": {
+  "ida": "Aida",
+  "como isso": "comuns",
+  "só tão": "sótão",
+  "boheme": "Bohème",
+  "mimi": "Mimì",
+  "áreas": "árias",
+  "que gel da manina": "Che gelida manina"
+ },
+ "creditos": {
+  "boheme_cartaz.jpg": "Adolfo Hohenstein, cartaz de La Bohème (1896), domínio público, Wikimedia Commons",
+  "boheme_1895.jpg": "Adolfo Hohenstein, anúncio de La Bohème (1895), domínio público, Wikimedia Commons",
+  "verdi.jpg": "Ferdinand Mulnier, Giuseppe Verdi (c. 1872), CC0, Art Institute of Chicago",
+  "olimpo1.jpg": "François Verdier, Deuses no Olimpo, CC0, Art Institute of Chicago",
+  "caillebotte.jpg": "Gustave Caillebotte, Rua de Paris, dia de chuva (1877), CC0, Art Institute of Chicago",
+  "costureira.jpg": "Claude Hoin, Costureira, CC0, Art Institute of Chicago",
+  "pardon.jpg": "Gaston La Touche, Pardon na Bretanha (1896), CC0, Art Institute of Chicago",
+  "munch.jpg": "Edvard Munch, Moça à janela (1893), CC0, Art Institute of Chicago",
+  "moonrise.jpg": "George Inness, Nascer da lua (1891), CC0, Art Institute of Chicago",
+  "carnaval.jpg": "Henri de Toulouse-Lautrec, Carnaval (1894), CC0, Art Institute of Chicago"
+ },
+ "shots": [
+  {
+   "a": 2.55,
+   "b": 12.3,
+   "type": "face"
+  },
+  {
+   "a": 12.3,
+   "b": 20.6,
+   "type": "face",
+   "zoom": 1.12,
+   "cy": 0.4
+  },
+  {
+   "a": 20.6,
+   "b": 23.2,
+   "type": "image",
+   "img": "verdi.jpg",
+   "y": 0.5
+  },
+  {
+   "a": 23.2,
+   "b": 26.8,
+   "type": "face"
+  },
+  {
+   "a": 26.8,
+   "b": 30.2,
+   "type": "image",
+   "img": "olimpo1.jpg",
+   "y": 0.46
+  },
+  {
+   "a": 30.2,
+   "b": 33.6,
+   "type": "image",
+   "img": "caillebotte.jpg",
+   "y": 0.46
+  },
+  {
+   "a": 33.6,
+   "b": 39.8,
+   "type": "face",
+   "zoom": 1.12,
+   "cy": 0.4
+  },
+  {
+   "a": 39.8,
+   "b": 43.7,
+   "type": "image",
+   "img": "boheme_cartaz_limpo.jpg",
+   "fit": "cover",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "a": 43.7,
+   "b": 47.7,
+   "type": "image",
+   "img": "boheme_1895.jpg",
+   "y": 0.46
+  },
+  {
+   "a": 47.7,
+   "b": 50.3,
+   "type": "image",
+   "img": "costureira.jpg",
+   "y": 0.5
+  },
+  {
+   "a": 50.3,
+   "b": 53.9,
+   "type": "image",
+   "img": "pardon.jpg",
+   "y": 0.46
+  },
+  {
+   "a": 53.9,
+   "b": 59.5,
+   "type": "image",
+   "img": "munch.jpg",
+   "focus": [
+    0.6,
+    0.45
+   ]
+  },
+  {
+   "a": 59.5,
+   "b": 64.4,
+   "type": "face",
+   "zoom": 1.12,
+   "cy": 0.4
+  },
+  {
+   "a": 64.4,
+   "b": 68.6,
+   "type": "card",
+   "cap": false
+  },
+  {
+   "a": 68.6,
+   "b": 78.7,
+   "type": "face"
+  },
+  {
+   "a": 78.7,
+   "b": 84.4,
+   "type": "image",
+   "img": "moonrise.jpg",
+   "y": 0.5
+  },
+  {
+   "a": 84.4,
+   "b": 87.4,
+   "type": "face",
+   "zoom": 1.12,
+   "cy": 0.4
+  },
+  {
+   "a": 87.4,
+   "b": 89.0,
+   "type": "image",
+   "img": "carnaval.jpg",
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "a": 89.0,
+   "b": 115.3,
+   "type": "face"
+  }
  ],
- "nomes":[
-  {"a":12.4,"b":15.5,"texto":"Giacomo Puccini","tipo":"pessoa"},
-  {"a":20.9,"b":22.0,"texto":"Aida","tipo":"obra"},
-  {"a":22.0,"b":23.2,"texto":"Verdi","tipo":"pessoa"},
-  {"a":39.9,"b":43.6,"texto":"La Bohème","tipo":"obra"},
-  {"a":47.9,"b":50.2,"texto":"Mimì","tipo":"pessoa"},
-  {"a":64.5,"b":68.5,"texto":"Che gelida manina","tipo":"obra","y":0.45},
-  {"a":93.0,"b":97.2,"texto":"Contraponto","tipo":"pessoa"},
-  {"a":109.2,"b":115.3,"texto":"Link na bio","tipo":"pessoa"}
- ]}
+ "nomes": [
+  {
+   "a": 12.4,
+   "b": 15.5,
+   "texto": "Giacomo Puccini",
+   "tipo": "pessoa"
+  },
+  {
+   "a": 20.9,
+   "b": 22.0,
+   "texto": "Aida",
+   "tipo": "obra"
+  },
+  {
+   "a": 22.0,
+   "b": 23.2,
+   "texto": "Verdi",
+   "tipo": "pessoa"
+  },
+  {
+   "a": 39.9,
+   "b": 43.6,
+   "texto": "La Bohème",
+   "tipo": "obra"
+  },
+  {
+   "a": 47.9,
+   "b": 50.2,
+   "texto": "Mimì",
+   "tipo": "pessoa"
+  },
+  {
+   "a": 64.5,
+   "b": 68.5,
+   "texto": "Che gelida manina",
+   "tipo": "obra",
+   "y": 0.45
+  },
+  {
+   "a": 93.0,
+   "b": 97.2,
+   "texto": "Contraponto",
+   "tipo": "pessoa"
+  },
+  {
+   "a": 109.2,
+   "b": 115.3,
+   "texto": "Link na bio",
+   "tipo": "pessoa"
+  }
+ ]
+}
