@@ -23,16 +23,42 @@
   "pardon.jpg": "Gaston La Touche, Pardon na Bretanha (1896), CC0, Art Institute of Chicago",
   "munch.jpg": "Edvard Munch, Moça à janela (1893), CC0, Art Institute of Chicago",
   "moonrise.jpg": "George Inness, Nascer da lua (1891), CC0, Art Institute of Chicago",
-  "carnaval.jpg": "Henri de Toulouse-Lautrec, Carnaval (1894), CC0, Art Institute of Chicago"
+  "carnaval.jpg": "Henri de Toulouse-Lautrec, Carnaval (1894), CC0, Art Institute of Chicago",
+  "puccini.jpg": "Aimé Dupont, Giacomo Puccini (c. 1908), domínio público, Library of Congress / Wikimedia Commons",
+  "lucca_casa.jpg": "Casa natal de Giacomo Puccini, Lucca, Wikimedia Commons (conferir licença)",
+  "cena_mao.jpg": "La Bohème, Teatro Nacional Sérvio (SNP), Svitlana Dekar e Saša Štulić, foto M. Polzović, Wikimedia Commons (conferir licença)",
+  "partitura.jpg": "Puccini, partitura autógrafa de La Bohème, domínio público"
  },
  "shots": [
   {
    "a": 2.55,
-   "b": 12.3,
+   "b": 7.4,
    "type": "face"
   },
   {
+   "a": 7.4,
+   "b": 12.3,
+   "type": "image",
+   "img": "lucca_casa.jpg",
+   "fit": "cover",
+   "focus": [
+    0.5,
+    0.5
+   ]
+  },
+  {
    "a": 12.3,
+   "b": 15.7,
+   "type": "image",
+   "img": "puccini.jpg",
+   "fit": "cover",
+   "focus": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "a": 15.7,
    "b": 20.6,
    "type": "face",
    "zoom": 1.12,
@@ -105,7 +131,7 @@
   },
   {
    "a": 53.9,
-   "b": 59.5,
+   "b": 56.6,
    "type": "image",
    "img": "munch.jpg",
    "focus": [
@@ -114,11 +140,11 @@
    ]
   },
   {
-   "a": 59.5,
+   "a": 56.6,
    "b": 64.4,
-   "type": "face",
-   "zoom": 1.12,
-   "cy": 0.4
+   "type": "image",
+   "img": "cena_mao.jpg",
+   "y": 0.46
   },
   {
    "a": 64.4,
@@ -128,8 +154,19 @@
   },
   {
    "a": 68.6,
-   "b": 78.7,
+   "b": 75.6,
    "type": "face"
+  },
+  {
+   "a": 75.6,
+   "b": 78.7,
+   "type": "image",
+   "img": "partitura.jpg",
+   "fit": "cover",
+   "focus": [
+    0.5,
+    0.55
+   ]
   },
   {
    "a": 78.7,
@@ -163,10 +200,11 @@
  ],
  "nomes": [
   {
-   "a": 12.4,
-   "b": 15.5,
+   "a": 12.5,
+   "b": 15.6,
    "texto": "Giacomo Puccini",
-   "tipo": "pessoa"
+   "tipo": "pessoa",
+   "y": 0.86
   },
   {
    "a": 20.9,
