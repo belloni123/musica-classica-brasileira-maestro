@@ -1,0 +1,228 @@
+{
+ "fala": "/tmp/claude-0/s/937775272214/scratchpad/nimrod/fala.mp4",
+ "fala_x": 0.53,
+ "fala_fps": 25,
+ "regencia": "/tmp/claude-0/s/937775272214/scratchpad/nimrod/regencia_vertical.mp4",
+ "words": "/tmp/claude-0/s/937775272214/scratchpad/nimrod/fala.json",
+ "imgdir": "/tmp/claude-0/s/937775272214/scratchpad/img/elgar",
+ "fix": {
+  "variações enigma": "*Variações Enigma*",
+  "sonata patética": "*Sonata Patética*",
+  "nimrod": "*Nimrod*",
+  "dia ano": "dia do ano"
+ },
+ "pausa": 0.3,
+ "falas": [
+  [
+   1.55,
+   11.85
+  ],
+  [
+   16.75,
+   23.25
+  ],
+  [
+   24.05,
+   28.0
+  ],
+  [
+   28.85,
+   33.5
+  ],
+  [
+   34.1,
+   36.3
+  ],
+  [
+   36.85,
+   44.35
+  ],
+  [
+   45.2,
+   51.45
+  ],
+  [
+   54.75,
+   55.9
+  ],
+  [
+   56.3,
+   57.85
+  ],
+  [
+   60.15,
+   70.25
+  ],
+  [
+   70.85,
+   78.4
+  ],
+  [
+   79.2,
+   80.2
+  ],
+  {
+   "silencio": 3.6
+  },
+  [
+   96.75,
+   98.15
+  ],
+  [
+   103.35,
+   105.1
+  ],
+  [
+   109.65,
+   113.95
+  ],
+  [
+   114.75,
+   120.75
+  ],
+  [
+   125.85,
+   130.3
+  ]
+ ],
+ "musica": {
+  "entra": 2.9,
+  "regencia_ini": 93.9,
+  "sob_voz": 0.22,
+  "livre": 1.7
+ },
+ "shots": [
+  {
+   "a": 0,
+   "b": 2.9,
+   "type": "face"
+  },
+  {
+   "a": 2.9,
+   "b": 10.6,
+   "type": "rege"
+  },
+  {
+   "a": 10.6,
+   "b": 14.5,
+   "type": "image",
+   "img": "Edward_Elgar_1857_-_1934.jpg",
+   "fit": "cover",
+   "focus": [
+    0.45,
+    0.4
+   ]
+  },
+  {
+   "a": 14.5,
+   "b": 17.4,
+   "type": "image",
+   "img": "worcester.jpg",
+   "scale": 1.0,
+   "y": 0.45
+  },
+  {
+   "a": 17.4,
+   "b": 21.7,
+   "type": "image",
+   "img": "elgar_pensativo.jpg",
+   "scale": 0.86,
+   "y": 0.45
+  },
+  {
+   "a": 21.7,
+   "b": 26.6,
+   "type": "image",
+   "img": "jaeger.png",
+   "scale": 0.62,
+   "y": 0.48
+  },
+  {
+   "a": 26.6,
+   "b": 43.4,
+   "type": "rege"
+  },
+  {
+   "a": 43.4,
+   "b": 46.8,
+   "type": "image",
+   "img": "elgar_velho.jpg",
+   "scale": 1.0,
+   "y": 0.45
+  },
+  {
+   "a": 46.8,
+   "b": 51.5,
+   "type": "rege"
+  },
+  {
+   "a": 51.5,
+   "b": 57.2,
+   "type": "image",
+   "img": "partitura_assinada.jpg",
+   "scale": 1.0,
+   "y": 0.45
+  },
+  {
+   "a": 57.2,
+   "b": 69.8,
+   "type": "rege"
+  },
+  {
+   "a": 69.8,
+   "b": 89.0,
+   "type": "face"
+  },
+  {
+   "a": 89.0,
+   "b": 99,
+   "type": "rege"
+  }
+ ],
+ "nomes": [
+  {
+   "a": 10.75,
+   "b": 13.6,
+   "texto": "Edward Elgar"
+  },
+  {
+   "a": 22.9,
+   "b": 26.4,
+   "texto": "August Jaeger"
+  },
+  {
+   "a": 26.75,
+   "b": 29.0,
+   "texto": "Beethoven",
+   "y": 0.08
+  },
+  {
+   "a": 40.95,
+   "b": 43.3,
+   "texto": "Sonata Patética",
+   "tipo": "obra",
+   "y": 0.08
+  },
+  {
+   "a": 52.3,
+   "b": 56.9,
+   "texto": "Variações Enigma",
+   "tipo": "obra"
+  },
+  {
+   "a": 65.15,
+   "b": 69.6,
+   "texto": "Nimrod",
+   "tipo": "obra",
+   "y": 0.08
+  }
+ ],
+ "creditos": {
+  "Edward_Elgar_1857_-_1934.jpg": "Edward Elgar, domínio público, Wikimedia Commons",
+  "jaeger.png": "August Jaeger, foto enviada pelo Thiago (antiga, domínio público)",
+  "elgar_pensativo.jpg": "Edward Elgar, retrato antigo, enviado pelo Thiago",
+  "elgar_velho.jpg": "Edward Elgar em idade avançada, enviado pelo Thiago",
+  "worcester.jpg": "Catedral de Worcester (foto moderna, conferir licença)",
+  "partitura_assinada.jpg": "Primeira página das Variações Enigma assinada por músicos, foto histórica"
+ }
+}
