@@ -38,7 +38,7 @@
   ],
   [
    45.2,
-   51.8
+   50.55
   ],
   [
    54.75,
@@ -163,51 +163,72 @@
   },
   {
    "a": 40.75,
-   "b": 45.6,
+   "b": 44.35,
    "type": "image",
    "img": "Beethoven_-_Sonata_Pathetique.jpg",
    "scale": 1.0,
    "y": 0.45
   },
   {
-   "a": 45.6,
-   "b": 49.6,
+   "a": 44.35,
+   "b": 48.35,
    "type": "image",
    "img": "elgar_velho.jpg",
    "scale": 1.0,
    "y": 0.45
   },
   {
-   "a": 49.6,
-   "b": 54.3,
+   "a": 48.35,
+   "b": 53.05,
    "type": "rege"
   },
   {
-   "a": 54.3,
-   "b": 60.35,
+   "a": 53.05,
+   "b": 59.1,
    "type": "image",
    "img": "partitura_assinada.jpg",
    "scale": 1.0,
    "y": 0.45
   },
   {
-   "a": 60.35,
-   "b": 73.55,
+   "a": 59.1,
+   "b": 63.65,
    "type": "rege"
   },
   {
-   "a": 73.55,
-   "b": 86.85,
+   "a": 63.65,
+   "b": 68.7,
+   "type": "image",
+   "img": "nimrod_partitura.jpg",
+   "fit": "cover",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "zoom": 4.2,
+   "focus_fim": [
+    0.505,
+    0.258
+   ]
+  },
+  {
+   "a": 68.7,
+   "b": 72.3,
    "type": "rege"
   },
   {
-   "a": 86.85,
-   "b": 91.85,
+   "a": 72.3,
+   "b": 85.6,
+   "type": "rege"
+  },
+  {
+   "a": 85.6,
+   "b": 90.6,
    "type": "face"
   },
   {
-   "a": 91.85,
-   "b": 103.35,
+   "a": 90.6,
+   "b": 102.1,
    "type": "rege"
   }
  ],
@@ -229,22 +250,15 @@
   },
   {
    "a": 42.8,
-   "b": 45.5,
+   "b": 44.25,
    "texto": "Sonata Patética",
    "tipo": "obra"
   },
   {
-   "a": 55.1,
-   "b": 60.05,
+   "a": 53.85,
+   "b": 58.8,
    "texto": "Variações Enigma",
    "tipo": "obra"
-  },
-  {
-   "a": 68.65,
-   "b": 73.35,
-   "texto": "Nimrod",
-   "tipo": "obra",
-   "y": 0.08
   }
  ],
  "creditos": {
@@ -257,6 +271,8 @@
   "Joseph_Karl_Stieler's_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg": "Joseph Karl Stieler, Beethoven (1820), domínio público, Wikimedia Commons",
   "Beethoven_-_Sonata_Pathetique.jpg": "Beethoven, Grande Sonate pathétique, primeira edição (1799), domínio público, Wikimedia Commons",
   "beethoven_estudio.jpg": "Beethoven compondo no seu escritório, gravura antiga, enviada pelo Thiago",
-  "beethoven_stieler.jpg": "Joseph Karl Stieler, Beethoven (1820), domínio público"
- }
+  "beethoven_stieler.jpg": "Joseph Karl Stieler, Beethoven (1820), domínio público",
+  "nimrod_partitura.jpg": "Elgar, Variações Enigma, partitura (Novello, 1899), variação IX (Nimrod), domínio público"
+ },
+ "fim_escuro": 2.0
 }

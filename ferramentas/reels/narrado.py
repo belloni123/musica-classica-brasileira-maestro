@@ -116,9 +116,12 @@ def abrir(n):
     if n not in cache: cache[n] = Image.open(os.path.join(R['imgdir'], n)).convert('RGB')
     return cache[n]
 def quadro_imagem(s, p):
-    im = abrir(s['img']); iw, ih = im.size; ar = iw / ih; z = 1.0 + 0.07 * p
+    im = abrir(s['img']); iw, ih = im.size; ar = iw / ih
+    pe = p * p * (3 - 2 * p)  # movimento suave
+    z = 1.0 + (s['zoom'] - 1.0) * pe if 'zoom' in s else 1.0 + 0.07 * p
     if s.get('fit') == 'cover':
         k = max(W / iw, H / ih) * z; cw, ch = W / k, H / k; fx, fy = s.get('focus', [0.5, 0.45])
+        if 'focus_fim' in s: fx, fy = fx + (s['focus_fim'][0] - fx) * pe, fy + (s['focus_fim'][1] - fy) * pe
         cx = min(max(fx * iw, cw / 2), iw - cw / 2); cy = min(max(fy * ih, ch / 2), ih - ch / 2)
         return im.transform((W, H), Image.EXTENT, (cx - cw/2, cy - ch/2, cx + cw/2, cy + ch/2), Image.BICUBIC)
     ch_ = s['img'] + '#fundo'
@@ -148,6 +151,8 @@ def sobrepor(f, t):
             fl = 140 * k; yl = y + fn.size * 0.62
             d.rectangle((W/2 - fl/2, yl, W/2 + fl/2, yl + 2), fill=DOURADO + (al,))
     c = legenda(t)
+    if c and any(n['a'] <= t < n['b'] and n['texto'].lower() in c.replace('*', '').lower() for n in R.get('nomes', [])):
+        c = None  # o nome já está escrito na tela: não repetir na legenda
     if c:
         lay = camada_legenda(c); f.paste(lay, (0, int(H * R.get('legenda_y', 0.80)) - 100), lay)
     return f
@@ -225,7 +230,8 @@ for i in range(int(TOTAL * FPS)):
     if s is not s_ant: origem = ant
     if s['type'] == 'image' and origem is not None and (t - s['a']) * FPS < 5:
         f = Image.blend(origem, f, (t - s['a']) * FPS / 5)
-    if R.get('fim_escuro') and t > TOTAL - 0.8: f = Image.blend(f, PRETO, (t - TOTAL + 0.8) / 0.8)
+    fe = R.get('fim_escuro', 0)
+    if fe and t > TOTAL - fe: f = Image.blend(f, PRETO, min(1.0, (t - TOTAL + fe) / fe))
     ant = f; s_ant = s
     enc.stdin.write(sobrepor(f, t).tobytes())
     if i % 600 == 0: print(f'{t:6.1f}s', flush=True)
