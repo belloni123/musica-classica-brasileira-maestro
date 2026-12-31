@@ -77,10 +77,11 @@
   ]
  ],
  "musica": {
-  "entra": 2.9,
-  "regencia_ini": 82.35,
+  "entra": 0.0,
+  "regencia_ini": 79.45,
   "sob_voz": 0.22,
-  "livre": 1.7
+  "livre": 1.7,
+  "fade_in": 0.8
  },
  "shots": [
   {

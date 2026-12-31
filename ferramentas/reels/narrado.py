@@ -198,7 +198,7 @@ tt = np.arange(N) / SR; g = np.full(N, M.get('livre', 1.0), np.float32)
 for s0, s1, _ in spans:
     if s1 > M['entra']: g[(tt > s0 - 0.25) & (tt < s1 + 0.35)] = M.get('sob_voz', 0.22)
 k = int(0.5 * SR); cs = np.concatenate([[0], np.cumsum(np.pad(g, (k // 2, k - k // 2), mode='edge'), dtype=np.float64)]); g = ((cs[k:] - cs[:-k]) / k)[:N].astype(np.float32)
-g *= np.clip((tt - M['entra']) / 0.25, 0, 1) * np.clip((TOTAL - tt) / R.get('cauda', 2.5), 0, 1) ** 1.5
+g *= np.clip((tt - M['entra']) / M.get('fade_in', 0.25), 0, 1) * np.clip((TOTAL - tt) / R.get('cauda', 2.5), 0, 1) ** 1.5
 mus *= g[:, None]
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-4] ** 2) + 1e-12)
 mus *= (rms(voz) / rms(mus_src[m0:m0 + n])) * M.get('ganho', 1.0)
