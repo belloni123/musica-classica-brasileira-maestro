@@ -2,92 +2,83 @@
  "fala": "/tmp/claude-0/s/937775272214/scratchpad/nimrod/fala.mp4",
  "fala_x": 0.53,
  "fala_fps": 25,
- "regencia": "/tmp/claude-0/s/937775272214/scratchpad/nimrod/regencia_vertical.mp4",
+ "regencia": "/tmp/claude-0/s/937775272214/scratchpad/nimrod/regencia_vertical2.mp4",
  "words": "/tmp/claude-0/s/937775272214/scratchpad/nimrod/fala.json",
  "imgdir": "/tmp/claude-0/s/937775272214/scratchpad/img/elgar",
  "fix": {
   "variações enigma": "*Variações Enigma*",
   "sonata patética": "*Sonata Patética*",
-  "nimrod": "*Nimrod*",
-  "dia ano": "dia do ano"
+  "nimrod": "*Nimrod*"
  },
  "pausa": 0.3,
  "falas": [
   [
    1.55,
-   11.85
+   12.1
   ],
   [
    16.75,
-   23.25
+   23.45
   ],
   [
    24.05,
-   28.0
+   28.3
   ],
   [
    28.85,
-   33.5
+   33.75
   ],
   [
    34.1,
-   36.3
+   36.75
   ],
   [
    36.85,
-   44.35
+   44.75
   ],
   [
    45.2,
-   51.45
+   51.8
   ],
   [
    54.75,
-   55.9
+   56.15
   ],
   [
    56.3,
-   57.85
+   58.2
   ],
   [
    60.15,
-   70.25
+   70.6
   ],
   [
    70.85,
-   78.4
+   78.75
   ],
   [
    79.2,
-   80.2
+   80.45
   ],
   {
    "silencio": 3.6
   },
   [
-   96.75,
-   98.15
-  ],
-  [
-   103.35,
-   105.1
-  ],
-  [
-   109.65,
-   113.95
+   107.95,
+   114.25
   ],
   [
    114.75,
-   120.75
+   121.05
   ],
   [
    125.85,
-   130.3
+   131.4
   ]
  ],
  "musica": {
   "entra": 2.9,
-  "regencia_ini": 93.9,
+  "regencia_ini": 82.35,
   "sob_voz": 0.22,
   "livre": 1.7
  },
@@ -99,12 +90,12 @@
   },
   {
    "a": 2.9,
-   "b": 10.6,
+   "b": 10.85,
    "type": "rege"
   },
   {
-   "a": 10.6,
-   "b": 14.5,
+   "a": 10.85,
+   "b": 14.75,
    "type": "image",
    "img": "Edward_Elgar_1857_-_1934.jpg",
    "fit": "cover",
@@ -114,131 +105,142 @@
    ]
   },
   {
-   "a": 14.5,
-   "b": 17.4,
+   "a": 14.75,
+   "b": 17.85,
    "type": "image",
    "img": "worcester.jpg",
    "scale": 1.0,
    "y": 0.45
   },
   {
-   "a": 17.4,
-   "b": 21.7,
+   "a": 17.85,
+   "b": 22.45,
    "type": "image",
    "img": "elgar_pensativo.jpg",
    "scale": 0.86,
    "y": 0.45
   },
   {
-   "a": 21.7,
-   "b": 26.6,
+   "a": 22.45,
+   "b": 27.6,
    "type": "image",
    "img": "jaeger.png",
    "scale": 0.62,
    "y": 0.48
   },
   {
-   "a": 26.6,
-   "b": 29.1,
+   "a": 27.6,
+   "b": 30.55,
    "type": "rege"
   },
   {
-   "a": 29.1,
-   "b": 35.9,
+   "a": 30.55,
+   "b": 33.75,
    "type": "image",
-   "img": "Joseph_Karl_Stieler's_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg",
+   "img": "beethoven_stieler.jpg",
    "fit": "cover",
    "focus": [
-    0.5,
-    0.35
+    0.55,
+    0.3
    ]
   },
   {
-   "a": 35.9,
-   "b": 38.9,
+   "a": 33.75,
+   "b": 37.35,
+   "type": "image",
+   "img": "beethoven_estudio.jpg",
+   "fit": "cover",
+   "focus": [
+    0.4,
+    0.5
+   ]
+  },
+  {
+   "a": 37.35,
+   "b": 40.75,
    "type": "rege"
   },
   {
-   "a": 38.9,
-   "b": 43.4,
+   "a": 40.75,
+   "b": 45.6,
    "type": "image",
    "img": "Beethoven_-_Sonata_Pathetique.jpg",
    "scale": 1.0,
    "y": 0.45
   },
   {
-   "a": 43.4,
-   "b": 46.8,
+   "a": 45.6,
+   "b": 49.6,
    "type": "image",
    "img": "elgar_velho.jpg",
    "scale": 1.0,
    "y": 0.45
   },
   {
-   "a": 46.8,
-   "b": 51.5,
+   "a": 49.6,
+   "b": 54.3,
    "type": "rege"
   },
   {
-   "a": 51.5,
-   "b": 57.2,
+   "a": 54.3,
+   "b": 60.35,
    "type": "image",
    "img": "partitura_assinada.jpg",
    "scale": 1.0,
    "y": 0.45
   },
   {
-   "a": 57.2,
-   "b": 69.8,
+   "a": 60.35,
+   "b": 73.55,
    "type": "rege"
   },
   {
-   "a": 69.8,
-   "b": 84.6,
+   "a": 73.55,
+   "b": 86.85,
    "type": "rege"
   },
   {
-   "a": 84.6,
-   "b": 89.0,
+   "a": 86.85,
+   "b": 91.85,
    "type": "face"
   },
   {
-   "a": 89.0,
-   "b": 99,
+   "a": 91.85,
+   "b": 103.35,
    "type": "rege"
   }
  ],
  "nomes": [
   {
-   "a": 10.75,
-   "b": 13.6,
+   "a": 11.0,
+   "b": 13.85,
    "texto": "Edward Elgar"
   },
   {
-   "a": 22.9,
-   "b": 26.4,
+   "a": 23.65,
+   "b": 27.4,
    "texto": "August Jaeger"
   },
   {
-   "a": 29.3,
-   "b": 32.4,
+   "a": 30.75,
+   "b": 33.65,
    "texto": "Beethoven"
   },
   {
-   "a": 40.95,
-   "b": 43.3,
+   "a": 42.8,
+   "b": 45.5,
    "texto": "Sonata Patética",
    "tipo": "obra"
   },
   {
-   "a": 52.3,
-   "b": 56.9,
+   "a": 55.1,
+   "b": 60.05,
    "texto": "Variações Enigma",
    "tipo": "obra"
   },
   {
-   "a": 65.15,
-   "b": 69.6,
+   "a": 68.65,
+   "b": 73.35,
    "texto": "Nimrod",
    "tipo": "obra",
    "y": 0.08
@@ -252,6 +254,8 @@
   "worcester.jpg": "Catedral de Worcester (foto moderna, conferir licença)",
   "partitura_assinada.jpg": "Primeira página das Variações Enigma assinada por músicos, foto histórica",
   "Joseph_Karl_Stieler's_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg": "Joseph Karl Stieler, Beethoven (1820), domínio público, Wikimedia Commons",
-  "Beethoven_-_Sonata_Pathetique.jpg": "Beethoven, Grande Sonate pathétique, primeira edição (1799), domínio público, Wikimedia Commons"
+  "Beethoven_-_Sonata_Pathetique.jpg": "Beethoven, Grande Sonate pathétique, primeira edição (1799), domínio público, Wikimedia Commons",
+  "beethoven_estudio.jpg": "Beethoven compondo no seu escritório, gravura antiga, enviada pelo Thiago",
+  "beethoven_stieler.jpg": "Joseph Karl Stieler, Beethoven (1820), domínio público"
  }
 }
