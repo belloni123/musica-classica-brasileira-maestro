@@ -53,3 +53,12 @@ A fala conta a história. A tela mostra imagens reais e escreve só o que o púb
 4. Buscar as imagens e anotar as licenças.
 5. Escrever `episodios/<nome>.json` com os trechos (`shots`), os nomes e as correções de grafia (`fix`).
 6. Rodar `python3 render.py episodios/<nome>.json saida.mp4`.
+
+## Vídeo horizontal de regência
+
+Para usar em Reel um vídeo de concerto gravado na horizontal:
+
+1. `python3 seguir_regente.py video.mp4 track.json`: acha onde está o regente em cada momento, pela cor da pele na faixa de cima da imagem.
+2. `python3 recorte_vertical.py video.mp4 track.json vertical.mp4`: recorta em 9:16 acompanhando o regente, com movimento suave.
+
+Planos gerais de trás da orquestra não servem para o recorte: use só os trechos em que o regente aparece de frente.
