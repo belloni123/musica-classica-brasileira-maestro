@@ -139,8 +139,32 @@
   },
   {
    "a": 26.6,
-   "b": 43.4,
+   "b": 29.1,
    "type": "rege"
+  },
+  {
+   "a": 29.1,
+   "b": 35.9,
+   "type": "image",
+   "img": "Joseph_Karl_Stieler's_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg",
+   "fit": "cover",
+   "focus": [
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "a": 35.9,
+   "b": 38.9,
+   "type": "rege"
+  },
+  {
+   "a": 38.9,
+   "b": 43.4,
+   "type": "image",
+   "img": "Beethoven_-_Sonata_Pathetique.jpg",
+   "scale": 1.0,
+   "y": 0.45
   },
   {
    "a": 43.4,
@@ -191,17 +215,15 @@
    "texto": "August Jaeger"
   },
   {
-   "a": 26.75,
-   "b": 29.0,
-   "texto": "Beethoven",
-   "y": 0.08
+   "a": 29.3,
+   "b": 32.4,
+   "texto": "Beethoven"
   },
   {
    "a": 40.95,
    "b": 43.3,
    "texto": "Sonata Patética",
-   "tipo": "obra",
-   "y": 0.08
+   "tipo": "obra"
   },
   {
    "a": 52.3,
@@ -223,6 +245,8 @@
   "elgar_pensativo.jpg": "Edward Elgar, retrato antigo, enviado pelo Thiago",
   "elgar_velho.jpg": "Edward Elgar em idade avançada, enviado pelo Thiago",
   "worcester.jpg": "Catedral de Worcester (foto moderna, conferir licença)",
-  "partitura_assinada.jpg": "Primeira página das Variações Enigma assinada por músicos, foto histórica"
+  "partitura_assinada.jpg": "Primeira página das Variações Enigma assinada por músicos, foto histórica",
+  "Joseph_Karl_Stieler's_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg": "Joseph Karl Stieler, Beethoven (1820), domínio público, Wikimedia Commons",
+  "Beethoven_-_Sonata_Pathetique.jpg": "Beethoven, Grande Sonate pathétique, primeira edição (1799), domínio público, Wikimedia Commons"
  }
 }
